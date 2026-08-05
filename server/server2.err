@@ -1,0 +1,28 @@
+Me error: PrismaClientKnownRequestError: 
+Invalid `prisma.admin.findUnique()` invocation:
+
+
+Database `grover` does not exist
+    at ei.handleRequestError (C:\Users\saads\OneDrive\Desktop\grover clothing\grover\server\node_modules\@prisma\client\runtime\library.js:121:7268)
+    at ei.handleAndLogRequestError (C:\Users\saads\OneDrive\Desktop\grover clothing\grover\server\node_modules\@prisma\client\runtime\library.js:121:6593)
+    at ei.request (C:\Users\saads\OneDrive\Desktop\grover clothing\grover\server\node_modules\@prisma\client\runtime\library.js:121:6300)
+    at async a (C:\Users\saads\OneDrive\Desktop\grover clothing\grover\server\node_modules\@prisma\client\runtime\library.js:130:9551)
+    at async file:///C:/Users/saads/OneDrive/Desktop/grover%20clothing/grover/server/src/routes/auth.js:50:19 {
+  code: 'P1003',
+  meta: { modelName: 'Admin', database_name: 'grover' },
+  clientVersion: '6.19.3'
+}
+Me error: PrismaClientKnownRequestError: 
+Invalid `prisma.admin.findUnique()` invocation:
+
+
+Database `grover` does not exist
+    at ei.handleRequestError (C:\Users\saads\OneDrive\Desktop\grover clothing\grover\server\node_modules\@prisma\client\runtime\library.js:121:7268)
+    at ei.handleAndLogRequestError (C:\Users\saads\OneDrive\Desktop\grover clothing\grover\server\node_modules\@prisma\client\runtime\library.js:121:6593)
+    at ei.request (C:\Users\saads\OneDrive\Desktop\grover clothing\grover\server\node_modules\@prisma\client\runtime\library.js:121:6300)
+    at async a (C:\Users\saads\OneDrive\Desktop\grover clothing\grover\server\node_modules\@prisma\client\runtime\library.js:130:9551)
+    at async file:///C:/Users/saads/OneDrive/Desktop/grover%20clothing/grover/server/src/routes/auth.js:50:19 {
+  code: 'P1003',
+  meta: { modelName: 'Admin', database_name: 'grover' },
+  clientVersion: '6.19.3'
+}

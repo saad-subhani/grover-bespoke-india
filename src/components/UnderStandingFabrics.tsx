@@ -1,0 +1,152 @@
+import { motion } from 'framer-motion';
+import { Play } from 'lucide-react';
+import { useRef } from 'react';
+import { useParallax } from './useParallax';
+
+export default function UnderstandingFabric() {
+  const scissorsContainerRef = useRef<HTMLDivElement>(null);
+  const scissorsImgRef = useRef<HTMLDivElement>(null);
+
+  const tailorContainerRef = useRef<HTMLDivElement>(null);
+  const tailorImgRef = useRef<HTMLDivElement>(null);
+
+  useParallax(scissorsContainerRef, [{ ref: scissorsImgRef }]);
+  useParallax(tailorContainerRef, [{ ref: tailorImgRef }]);
+
+  return (
+    <section className="w-full min-h-screen bg-white py-24 px-6 md:px-12 lg:px-24 mb-[200px] overflow-hidden">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-12 items-stretch">
+        
+        {/* LEFT COLUMN: Text & Secondary Image */}
+        <div className="lg:col-span-5 flex flex-col justify-between h-full pt-4">
+          
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+
+          >
+            {/* Overline */}
+            <span className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-6 block">
+              What Suits You Best
+            </span>
+            
+            {/* Heading */}
+            <h2 className="heading-h2 mb-12">
+              <span className="block">Understanding</span>
+              <span className="block italic mt-2">the Fabric.</span>
+            </h2>
+
+            {/* Paragraph with leading horizontal line */}
+            <div className="flex gap-6 items-start">
+              <div className="w-16 md:w-20 border-t border-gray-300 mt-3 shrink-0"></div>
+              <div className="text-[15px] md:text-[16px] leading-relaxed text-gray-500 font-sans space-y-6">
+                <p>
+                  Each fabric has its own character. Some are softer, some more 
+                  structured, and some are designed for specific seasons or occasions.
+                </p>
+                <p>
+                  Our team helps you understand the differences so you can make a choice 
+                  that feels right for you.
+                </p>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Secondary Bottom Image */}
+          <motion.div
+            ref={scissorsContainerRef}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="relative w-4/5 max-w-sm aspect-[5/4] bg-gray-100 overflow-hidden"
+          >
+            <div ref={scissorsImgRef} className="absolute top-0 left-0 w-full h-[115%]">
+              <img 
+                src="/collections/scissors.png" // Replace with actual image path
+                alt="Tailor cutting fabric" 
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </motion.div>
+
+        </div>
+
+        {/* RIGHT COLUMN: Main Media & Thumbnails */}
+        <div className="lg:col-span-7 flex items-center gap-6 lg:gap-8">
+          
+          {/* Main Large Image/Video Container */}
+          <motion.div 
+            ref={tailorContainerRef}
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1, ease: "easeOut" }}
+            className="relative w-full aspect-[3/4] md:aspect-[4/5] bg-[#F5F5F5] overflow-hidden group"
+          >
+            <div ref={tailorImgRef} className="absolute top-0 left-0 w-full h-[115%]">
+              <img 
+                src="/collections/tailor.png" // Replace with actual image path
+                alt="Tailor measuring client" 
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+            </div>
+            
+            {/* Center Play Button */}
+            <button className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 md:w-24 md:h-24 bg-white rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition-transform duration-300 z-10">
+              {/* Added fill-current to make the inside of the lucide icon solid black */}
+              <Play className="w-8 h-8 text-black ml-1 fill-current" strokeWidth={1} />
+            </button>
+            
+            {/* Subtle dark overlay to make play button pop slightly */}
+            <div className="absolute inset-0 bg-black/5 pointer-events-none z-0"></div>
+          </motion.div>
+
+          {/* Vertical Video Thumbnails */}
+          <motion.div 
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="hidden sm:flex flex-col gap-5 shrink-0"
+          >
+            {/* Active Thumbnail (Black Border) */}
+            <div className="w-16 h-16 rounded-full border-[3px] border-gray-900 p-[2px] relative cursor-pointer group">
+              <div className="w-full h-full rounded-full overflow-hidden relative">
+                <img src="/collections/tailor.png" alt="Thumbnail 1" className="w-full h-full object-cover" />
+                <div className="absolute inset-0 bg-black/30 flex items-center justify-center group-hover:bg-black/40 transition-colors">
+                  <Play className="w-5 h-5 text-white fill-current ml-0.5" strokeWidth={1} />
+                </div>
+              </div>
+            </div>
+
+            {/* Inactive Thumbnail 1 */}
+            <div className="w-16 h-16 rounded-full border-[3px] border-transparent p-[2px] relative cursor-pointer group opacity-80 hover:opacity-100 transition-opacity">
+              <div className="w-full h-full rounded-full overflow-hidden relative">
+                <img src="/collections/thumb2.png" alt="Thumbnail 2" className="w-full h-full object-cover" />
+                <div className="absolute inset-0 bg-black/30 flex items-center justify-center group-hover:bg-black/40 transition-colors">
+                  <Play className="w-5 h-5 text-white fill-current ml-0.5" strokeWidth={1} />
+                </div>
+              </div>
+            </div>
+
+            {/* Inactive Thumbnail 2 */}
+            <div className="w-16 h-16 rounded-full border-[3px] border-transparent p-[2px] relative cursor-pointer group opacity-80 hover:opacity-100 transition-opacity">
+              <div className="w-full h-full rounded-full overflow-hidden relative">
+                <img src="/collections/thumb3.png" alt="Thumbnail 3" className="w-full h-full object-cover" />
+                <div className="absolute inset-0 bg-black/30 flex items-center justify-center group-hover:bg-black/40 transition-colors">
+                  <Play className="w-5 h-5 text-white fill-current ml-0.5" strokeWidth={1} />
+                </div>
+              </div>
+            </div>
+            
+          </motion.div>
+
+        </div>
+        
+      </div>
+    </section>
+  );
+}

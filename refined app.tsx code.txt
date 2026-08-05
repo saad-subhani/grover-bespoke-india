@@ -1,0 +1,2661 @@
+import { motion } from "framer-motion"
+import Navbar from "./components/navbar"
+import HeroVideo from "./assets/GettyImages-1140447999.mp4"
+import grovershop from "./assets/grovershop.jpg"
+import men1 from "./assets/men1.jpg"
+import men2 from "./assets/men2.jpg"
+import men3 from "./assets/men3.jpg"
+import men4 from "./assets/men4.jpg"
+import men5 from "./assets/men5.jpg"
+import men6 from "./assets/men6.jpg"
+import layermen1 from "./assets/layer-men1.jpg"
+import layermen2 from "./assets/layer-men2.jpg"
+import women1 from "./assets/women1.jpg"
+import women2 from "./assets/women2.jpg"
+import women3 from "./assets/women3.jpg"
+import women4 from "./assets/women4.jpg"
+import women5 from "./assets/women5.jpg"
+import women6 from "./assets/women6.jpg"
+import layerwomen1 from "./assets/layer-women1.jpg"
+import suit1 from "./assets/suit1.jpg"
+import suit2 from "./assets/suit2.jpg"
+import suit3 from "./assets/suit3.jpg"
+import tailor1 from "./assets/tailor1.png"
+import tailor2 from "./assets/tailor2.png"
+import client1 from "./assets/client1.jpg"
+import client2 from "./assets/client2.jpg"
+import client3 from "./assets/client3.jpg"
+import client4 from "./assets/client4.jpg"
+import cloth1 from "./assets/cloth1.png"
+import cloth2 from "./assets/cloth2.png"
+import cloth3 from "./assets/cloth3.png"
+import cloth4 from "./assets/cloth4.png"
+import cloth5 from "./assets/cloth5.png"
+import model1 from "./assets/model1.jpg"
+import model2 from "./assets/model2.jpg"
+import model3 from "./assets/model3.jpg"
+import icon1 from "./assets/icon1.png"
+import icon2 from "./assets/icon2.png"
+import icon3 from "./assets/icon3.png"
+import icon4 from "./assets/icon4.png"
+
+
+
+function App() {
+  return (
+    <div className="relative w-full overflow-hidden">
+
+     {/* HERO SECTION */}
+      <section className="relative h-screen w-full overflow-hidden">
+
+        {/* Background Video */}
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute inset-0 h-full w-full object-cover"
+        >
+          <source src={HeroVideo} type="video/mp4" />
+        </video>
+
+        {/* Dark Overlay */}
+        <div className="absolute inset-0 bg-black/35"></div>
+
+        {/* Navbar */}
+        <Navbar />
+
+        {/* Hero Content */}
+        <div className="relative z-10 flex h-screen flex-col items-center justify-center px-4 text-center text-white">
+
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
+            className="
+              -mt-[50px]
+
+              max-w-[1200px]
+
+              text-[72px]
+              md:text-[98px]
+
+              leading-[1]
+
+              tracking-[-0.02em]
+
+              text-center
+
+              text-white
+            "
+            style={{
+              fontFamily: "EditorsNote",
+              fontWeight: 200,
+              WebkitFontSmoothing: "antialiased",
+              MozOsxFontSmoothing: "grayscale",
+            }}
+          >
+            Tailored for the
+            <br />
+            Moments{" "}
+            
+            <span
+              style={{
+                fontStyle: "italic",
+                fontWeight: 300,
+              }}
+            >
+              That Matter
+            </span>
+
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut", delay: 0.5 }}
+            className="
+              mt-[20px]
+
+              max-w-[900px]
+
+              text-center
+
+              text-[17px]
+
+              leading-[25px]
+
+              tracking-[-0.01em]
+
+              text-white
+            "
+            style={{
+              fontFamily: "Open Sans",
+              fontWeight: 500,
+              WebkitFontSmoothing: "antialiased",
+              MozOsxFontSmoothing: "grayscale",
+            }}
+          >
+            Suits made with care, precision, and years of experience, designed
+            <br />
+            to fit you perfectly and feel like your own.
+          </motion.p>
+
+          {/* Buttons */}
+         <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut", delay: 0.8 }}
+            className="
+              mt-[52px]
+
+              flex
+
+              items-center
+              justify-center
+
+              gap-[10px]
+            "
+          >
+
+            {/* BUTTON 1 */}
+            <motion.button
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="
+                h-[52px]
+                w-[210px]
+
+                rounded-full
+
+                bg-white
+
+                text-black
+
+                transition-all
+                duration-300
+
+                hover:bg-[#f2f2f2]
+              "
+              style={{
+                fontFamily: "Open Sans",
+                fontSize: "16px",
+                fontWeight: 600,
+                letterSpacing: "-0.01em",
+              }}
+            >
+              Book Appointment
+            </motion.button>
+
+            {/* BUTTON 2 */}
+            <motion.button
+              whileHover={{
+                scale: 1.02,
+                backgroundColor: "rgba(255,255,255,0.08)",
+              }}
+              whileTap={{ scale: 0.98 }}
+              className="
+                h-[52px]
+                w-[210px]
+
+                rounded-full
+
+                border-[2px]
+                border-white
+
+                text-white
+
+                backdrop-blur-[3px]
+
+                transition-all
+                duration-300
+              "
+              style={{
+                fontFamily: "Open Sans",
+                fontSize: "17px",
+                fontWeight: 600,
+                letterSpacing: "-0.01em",
+              }}
+            >
+              Explore Craft
+            </motion.button>
+
+          </motion.div>
+
+        </div>
+
+      </section>
+
+      {/* SECOND SECTION */}
+      <section className="bg-[#fefcf9] px-20 py-32">
+
+        <div className="mx-auto grid max-w-8xl grid-cols-2 items-center gap-20">
+
+          {/* Left Image */}
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1, ease: "easeOut" }}
+          >
+            <img
+              src={grovershop}
+              alt="Store"
+              className="h-[800px] max-w-[700px] object-cover transition-transform duration-700 hover:scale-105"
+            />
+          </motion.div>
+
+          {/* Right Content */}
+            <motion.div
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1, ease: "easeOut" }}
+              className="max-w-[720px]"
+            >
+
+              {/* SMALL LABEL */}
+              <motion.p
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.3 }}
+                className="
+                  mb-[26px]
+
+                  text-[14px] 
+
+                  tracking-[0.20em]
+
+                  text-[#8f8f8f]
+                "
+                style={{
+                  fontFamily: "Open Sans",
+                  fontWeight: 600,
+                }}
+              >
+                Who We Are
+              </motion.p>
+
+              {/* HEADING */}
+              <motion.h2
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, delay: 0.4 }}
+                className="
+                  text-[72px]
+
+                  leading-[0.98]
+
+                  tracking-[-0.03em]
+
+                  text-black
+                "
+                style={{
+                  fontFamily: "EditorsNote",
+                  fontWeight: 200,
+                }}
+              >
+                Crafting Class. Defining
+                <br />
+                Style.
+                <span className="italic"> Since 1962</span>
+              </motion.h2>
+
+              {/* PARAGRAPH 1 */}
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, delay: 0.6 }}
+                className="
+                  mt-[45px]
+
+                  max-w-[700px]
+
+                  text-[17px]
+
+                  leading-[1.8]
+
+                  tracking-[-0.03em]
+
+                  text-[#8f8f8f]
+                "
+                style={{
+                  fontFamily: "Open Sans",
+                  fontWeight: 600,
+                }}
+              >
+                Grover is synonymous with all things classy and sophisticated
+                with its offering of clothing range that is simply class-apart.
+                Refined tastes make for the core of this suiting and tailoring legend.
+              </motion.p>
+
+              {/* PARAGRAPH 2 */}
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, delay: 0.7 }}
+                className="
+                  mt-[20px]
+
+                  max-w-[720px]
+
+                  text-[17px]
+
+                  leading-[2]
+
+                  tracking-[-0.06em]
+
+                  text-[#8f8f8f]
+                "
+                style={{
+                  fontFamily: "Open Sans",
+                  fontWeight: 600,
+                }}
+              >
+                Established in the year 1962, Grover has nearly six decades of experience of dressing with finesse to its credit. A Brainchild of RS Grover, this tailoring house changed the face of fine clothing. The reigns of the brand were taken over by O P grover and then eventually by Yogesh grover (Bobby Grover), who took the legacy several miles forward. Today, Grover is a complete brand in itself that personifies class & Style.
+              </motion.p>
+
+              {/* BUTTON */}
+              <motion.button
+                whileHover={{
+                  scale: 1.03,
+                  backgroundColor: "black",
+                  color: "white",
+                }}
+                whileTap={{ scale: 0.97 }}
+                className="
+                  mt-[52px]
+
+                  h-[56px]
+                  w-[200px]
+
+                  rounded-full
+
+                  border-[1.2px]
+                  border-black
+
+                  text-black
+
+                  transition-all
+                  duration-300
+                "
+                style={{
+                  fontFamily: "Open Sans",
+                  fontSize: "15px",
+                  fontWeight: 600,
+                }}
+              >
+                More About Us
+              </motion.button>
+
+            </motion.div>
+              </div>
+      </section>
+      
+      <div className="bg-[#fdfbf8] px-20 py-20">
+        <div className="h-px w-full bg-[#cdc6be]"></div>
+      </div>
+
+
+
+      {/* HOW IT WORKS SECTION */}
+      <section className="bg-[#fdfbf8] px-6 py-32 mt-[-60px]">
+
+        <div className="mx-auto max-w-4xl text-center">
+
+          {/* Small Title */}
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="
+                  mb-[30px]
+
+                  text-[14px] 
+
+                  text-[#8f8f8f]
+                "
+                style={{
+                  fontFamily: "Open Sans",
+                  fontWeight: 700,
+                }}
+          >
+            How It Works
+          </motion.p>
+
+          {/* Main Heading */}
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="
+              text-[90px]
+
+              leading-[0.95]
+
+              tracking-[0.04em]
+
+              font-[extralight]
+
+              letter-spacing: -2px;
+
+              text-black
+            "
+            style={{
+              fontFamily: "EditorsNote",
+              WebkitFontSmoothing: "antialiased",
+              MozOsxFontSmoothing: "grayscale",
+            }}
+          >
+            How It All Comes{" "}
+            
+            <span
+              className="italic font-[normal]"
+              style={{
+                fontFamily: "EditorsNote",
+              }}
+            >
+              Together
+            </span>
+
+          </motion.h2>
+
+          {/* Timeline */}
+          <div className="mt-14 flex flex-col items-center">
+
+            {/* STEP 1 */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              className="flex flex-col items-center"
+            >
+
+              <div className="flex h-12 w-12 items-center justify-center rounded-full border border-black text-sm text-gray-600" style={{fontFamily: "EditorsNote", fontStyle:"italic",}}>
+                01
+              </div>
+
+              <h3
+                className="mt-6 text-3xl text-black"
+                style={{ fontFamily: "EditorsNote" }}
+              >
+                Consultation
+              </h3>
+
+              <p
+                className="
+                  mt-[12px]
+                  
+                  mb-[12px]
+
+                  max-w-[520px]
+
+                  text-center
+
+                  text-[18px]
+
+                  leading-[1.5]
+
+                  tracking-[-0.03em]
+
+                  text-[#9a9a9a]
+
+                  font-[400]
+                "
+                style={{
+                  fontFamily: "Open Sans",
+                }}
+              >
+                We start by getting to know you, your style,
+                your needs, and where you'll be wearing the outfit.
+              </p>
+
+            </motion.div>
+
+            {/* LINE */}
+            <motion.div
+              initial={{ height: 0 }}
+              whileInView={{ height: 80 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1, delay: 0.6 }}
+              className="h-20 w-px bg-gray-300 mb-[12px]"
+            ></motion.div>
+
+            {/* STEP 2 */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.8 }}
+              className="flex flex-col items-center"
+            >
+
+              <div className="flex h-12 w-12 items-center justify-center rounded-full border border-black text-sm text-gray-600" style={{fontFamily: "EditorsNote", fontStyle:"italic",}}>
+                02
+              </div>
+
+              <h3
+                className="mt-6 text-3xl text-black"
+                style={{ fontFamily: "EditorsNote" }}
+              >
+                Fabric & Measurements
+              </h3>
+
+             <p
+                className="
+                  mt-[12px]
+                  
+                  mb-[12px]
+
+                  max-w-[520px]
+
+                  text-center
+
+                  text-[18px]
+
+                  leading-[1.5]
+
+                  tracking-[-0.03em]
+
+                  text-[#9a9a9a]
+
+                  font-[400]
+                "
+                style={{
+                  fontFamily: "Open Sans",
+                }}
+              >
+                Choose premium fabrics you love while we take
+                precise measurements for perfect fit.
+              </p>
+
+            </motion.div>
+
+            {/* LINE */}
+            <motion.div
+              initial={{ height: 0 }}
+              whileInView={{ height: 80 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1, delay: 0.6 }}
+              className="h-20 w-px bg-gray-300 mb-[12px]"
+            ></motion.div>
+
+            {/* STEP 3 */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 1.2 }}
+              className="flex flex-col items-center"
+            >
+
+              <div className="flex h-12 w-12 items-center justify-center rounded-full border border-black text-sm text-gray-600" style={{fontFamily: "EditorsNote", fontStyle:"italic",}}>
+                03
+              </div>
+
+              <h3
+                className="mt-6 text-3xl text-black"
+                style={{ fontFamily: "EditorsNote" }}
+              >
+                Trial & Adjustments
+              </h3>
+
+              <p
+                className="
+                  mt-[12px]
+                  
+                  mb-[12px]
+
+                  max-w-[520px]
+
+                  text-center
+
+                  text-[18px]
+
+                  leading-[1.5]
+
+                  tracking-[-0.03em]
+
+                  text-[#9a9a9a]
+
+                  font-[400]
+                "
+                style={{
+                  fontFamily: "Open Sans",
+                }}
+              >
+                You try the outfit, and we make the necessary
+                changes to get the fit just right.
+              </p>
+
+            </motion.div>
+
+            {/* LINE */}
+            <motion.div
+              initial={{ height: 0 }}
+              whileInView={{ height: 80 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1, delay: 0.6 }}
+              className="h-20 w-px bg-gray-300 mb-[12px]"
+            ></motion.div>
+
+            {/* STEP 4 */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 1.6 }}
+              className="flex flex-col items-center"
+            >
+
+              <div className="flex h-12 w-12 items-center justify-center rounded-full border border-black text-sm text-gray-600" style={{fontFamily: "EditorsNote", fontStyle:"italic",}}>
+                04
+              </div>
+
+              <h3
+                className="mt-6 text-3xl text-black"
+                style={{ fontFamily: "EditorsNote" }}
+              >
+                Final Delivery
+              </h3>
+
+              <p
+                className="
+                  mt-[12px]
+                  
+                  mb-[12px]
+
+                  max-w-[520px]
+
+                  text-center
+
+                  text-[18px]
+
+                  leading-[1.5]
+
+                  tracking-[-0.03em]
+
+                  text-[#9a9a9a]
+
+                  font-[400]
+                "
+                style={{
+                  fontFamily: "Open Sans",
+                }}
+              >
+                Receive a finished outfit that feels comfortable,
+                sharp, and uniquely yours every time.
+              </p>
+
+            </motion.div>
+
+            {/* BUTTON */}
+            <motion.button
+              whileHover={{ scale: 1.05, backgroundColor: "black", color: "white" }}
+              whileTap={{ scale: 0.95 }}
+              className="mt-16 rounded-full border border-black px-10 py-4 transition"
+            >
+              Start Your Journey
+            </motion.button>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    {/* MEN'S COLLECTION SECTION */}
+  <section className="bg-white px-6 py-32">
+
+    <div className="mx-auto max-w-7xl">
+
+      {/* Small Heading */}
+      <motion.p
+        initial={{ opacity: 0, y: 10 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        className="
+                    text-center
+                    mb-[15px]
+
+                    text-[14px] 
+
+                    text-[#8f8f8f]
+                  "
+                  style={{
+                    fontFamily: "Open Sans",
+                    fontWeight: 700,
+                  }}
+            >
+        Browse Collection
+      </motion.p>
+
+      {/* Main Title */}
+      <motion.h2
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8, delay: 0.2 }}
+        className="
+          mt-6
+
+          text-center
+
+          text-[72px]
+
+          leading-[0.95]
+
+          tracking-[-0.03em]
+
+          font-[300]
+
+          text-black
+        "
+        style={{
+          fontFamily: "EditorsNote",
+          WebkitFontSmoothing: "antialiased",
+          MozOsxFontSmoothing: "grayscale",
+        }}
+      >
+        Men’s{" "}
+
+        <span
+          className="italic font-[300]"
+          style={{
+            fontFamily: "EditorsNote",
+          }}
+        >
+          Collection
+        </span>
+      </motion.h2>
+
+      {/* Subtitle */}
+      <motion.p
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8, delay: 0.4 }}
+                className="
+                  mx-auto
+                  text-center
+                
+                  mt-[22px]
+                  
+                  mb-[-22px]
+
+                  max-w-[520px]
+
+                  text-[18px]
+
+                  leading-[1.5]
+
+                  tracking-[-0.07em]
+
+                  text-[#9a9a9a]
+
+                  font-[500]
+                "
+                style={{
+                  fontFamily: "Open Sans",
+                }}
+              >
+        Timeless styles with a focus on fit, structure,
+        and everyday confidence.
+      </motion.p>
+
+    {/* Gallery Layout */}
+      <div className="mt-20 grid grid-cols-1 gap-4 lg:grid-cols-4">
+
+        {/* LEFT LARGE IMAGE */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1 }}
+          className="lg:col-span-1 h-[760px] overflow-hidden"
+        >
+
+          <motion.img
+            whileHover={{ scale: 1.05 }}
+            transition={{ duration: 0.7 }}
+            src={men3}
+            alt="Women Suit"
+            className="h-full w-full object-cover object-top"
+          />
+
+        </motion.div>
+
+        {/* CENTER GRID */}
+        <div className="grid grid-cols-2 gap-4 lg:col-span-2">
+
+          {/* TOP LEFT */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1, delay: 0.2 }}
+            className="h-[370px] overflow-hidden"
+          >
+
+            <motion.img
+              whileHover={{ scale: 1.05 }}
+              transition={{ duration: 0.7 }}
+              src={men4}
+              alt="men suit"
+              className="h-full w-full object-cover object-top"
+            />
+
+          </motion.div>
+
+          {/* TOP RIGHT */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1, delay: 0.3 }}
+            className="h-[370px] overflow-hidden"
+          >
+
+            <motion.img
+              whileHover={{ scale: 1.05 }}
+              transition={{ duration: 0.7 }}
+              src={men6}
+              alt="men suit"
+              className="h-full w-full object-cover object-top"
+            />
+
+          </motion.div>
+
+          {/* BOTTOM LEFT */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1, delay: 0.4 }}
+            className="h-[370px] overflow-hidden"
+          >
+
+            <motion.img
+              whileHover={{ scale: 1.05 }}
+              transition={{ duration: 0.7 }}
+              src={men2}
+              alt="men suit"
+              className="h-full w-full object-cover object-top"
+            />
+
+          </motion.div>
+
+          {/* BOTTOM RIGHT */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1, delay: 0.5 }}
+            className="h-[370px] overflow-hidden"
+          >
+
+            <motion.img
+              whileHover={{ scale: 1.05 }}
+              transition={{ duration: 0.7 }}
+              src={men5}
+              alt="men suit"
+              className="h-full w-full object-cover object-top"
+            />
+
+          </motion.div>
+
+        </div>
+
+        {/* RIGHT LARGE IMAGE */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1, delay: 0.6 }}
+          className="lg:col-span-1 h-[760px] overflow-hidden"
+        >
+
+          <motion.img
+            whileHover={{ scale: 1.05 }}
+            transition={{ duration: 0.7 }}
+            src={men1}
+            alt="Women Suit"
+            className="h-full w-full object-cover object-top"
+          />
+
+        </motion.div>
+
+      </div>
+
+      {/* Button */}
+      <div className="mt-16 flex justify-center">
+
+        <button className="rounded-full border border-black px-12 py-4 transition hover:bg-black hover:text-white">
+          View Collection
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  {/* FEATURE IMAGE SECTION */}
+<section className="relative flex justify-center overflow-hidden bg-white">
+
+  {/* Background Blurred Image */}
+  <img
+    src={layermen1}
+    alt="Blur Background"
+    className="absolute inset-0 h-full w-full scale-110 object-cover blur-md opacity-100"
+  />
+
+  {/* Optional Dark Overlay */}
+  <div className="absolute inset-0 bg-black/5"></div>
+
+  {/* Front Image */}
+  <motion.div
+    initial={{ opacity: 0, y: 50 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 1.2 }}
+    className="relative z-10"
+  >
+
+    <img
+      src={layermen2}
+      alt="Fashion"
+      className="h-[700px] object-cover"
+    />
+
+  </motion.div>
+
+</section>
+
+
+  {/* WOMEN'S COLLECTION SECTION */}
+  <section className="bg-[#ffffff] px-6 py-32">
+
+    <div className="mx-auto max-w-7xl">
+
+      {/* Small Heading */}
+      <motion.p
+        initial={{ opacity: 0, y: 10 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+         className="
+                    text-center
+                    mb-[15px]
+
+                    text-[14px] 
+
+                    text-[#8f8f8f]
+                  "
+                  style={{
+                    fontFamily: "Open Sans",
+                    fontWeight: 700,
+                  }}
+            >
+        Browse Collection
+      </motion.p>
+
+      {/* Main Title */}
+      <motion.h2
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8, delay: 0.2 }}
+       className="
+          mt-6
+
+          text-center
+
+          text-[72px]
+
+          leading-[0.95]
+
+          tracking-[-0.03em]
+
+          font-[300]
+
+          text-black
+        "
+        style={{
+          fontFamily: "EditorsNote",
+          WebkitFontSmoothing: "antialiased",
+          MozOsxFontSmoothing: "grayscale",
+        }}
+      >
+        Women’s
+        <span className="italic"> Collection</span>
+      </motion.h2>
+
+      {/* Subtitle */}
+      <motion.p
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8, delay: 0.4 }}
+        className="mx-auto mt-6 max-w-2xl text-center text-lg text-gray-500"
+      >
+        Modern, comfortable, and tailored to suit your
+        style and personality.
+      </motion.p>
+
+      {/* Gallery Layout */}
+      <div className="mt-20 grid grid-cols-1 gap-4 lg:grid-cols-4">
+
+        {/* LEFT LARGE IMAGE */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1 }}
+          className="lg:col-span-1 h-[760px] overflow-hidden"
+        >
+
+          <motion.img
+            whileHover={{ scale: 1.05 }}
+            transition={{ duration: 0.7 }}
+            src={women6}
+            alt="Women Suit"
+            className="h-full w-full object-cover object-top"
+          />
+
+        </motion.div>
+
+        {/* CENTER GRID */}
+        <div className="grid grid-cols-2 gap-4 lg:col-span-2">
+
+          {/* TOP LEFT */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1, delay: 0.2 }}
+            className="h-[370px] overflow-hidden"
+          >
+
+            <motion.img
+              whileHover={{ scale: 1.05 }}
+              transition={{ duration: 0.7 }}
+              src={women4}
+              alt="Women Suit"
+              className="h-full w-full object-cover object-top"
+            />
+
+          </motion.div>
+
+          {/* TOP RIGHT */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1, delay: 0.3 }}
+            className="h-[370px] overflow-hidden"
+          >
+
+            <motion.img
+              whileHover={{ scale: 1.05 }}
+              transition={{ duration: 0.7 }}
+              src={women2}
+              alt="Women Suit"
+              className="h-full w-full object-cover object-top"
+            />
+
+          </motion.div>
+
+          {/* BOTTOM LEFT */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1, delay: 0.4 }}
+            className="h-[370px] overflow-hidden"
+          >
+
+            <motion.img
+              whileHover={{ scale: 1.05 }}
+              transition={{ duration: 0.7 }}
+              src={women3}
+              alt="Women Suit"
+              className="h-full w-full object-cover object-top"
+            />
+
+          </motion.div>
+
+          {/* BOTTOM RIGHT */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1, delay: 0.5 }}
+            className="h-[370px] overflow-hidden"
+          >
+
+            <motion.img
+              whileHover={{ scale: 1.05 }}
+              transition={{ duration: 0.7 }}
+              src={women1}
+              alt="Women Suit"
+              className="h-full w-full object-cover object-top"
+            />
+
+          </motion.div>
+
+        </div>
+
+        {/* RIGHT LARGE IMAGE */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1, delay: 0.6 }}
+          className="lg:col-span-1 h-[760px] overflow-hidden"
+        >
+
+          <motion.img
+            whileHover={{ scale: 1.05 }}
+            transition={{ duration: 0.7 }}
+            src={women5}
+            alt="Women Suit"
+            className="h-full w-full object-cover object-top"
+          />
+
+        </motion.div>
+
+      </div>
+
+      {/* Button */}
+      <div className="mt-16 flex justify-center">
+
+        <button className="rounded-full border border-black px-12 py-4 transition hover:bg-black hover:text-white">
+          View Collection
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+    {/* FEATURE IMAGE SECTION */}
+    <section className="relative flex justify-center overflow-hidden bg-white">
+
+  {/* Background Blurred Image */}
+  <img
+    src={layerwomen1}
+    alt="Blur Background"
+    className="absolute inset-0 h-full w-full scale-110 object-cover blur-md opacity-100"
+  />
+
+  {/* Optional Dark Overlay */}
+  <div className="absolute inset-0 bg-black/5"></div>
+
+  {/* Front Image */}
+  <motion.div
+    initial={{ opacity: 0, y: 50 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 1.2 }}
+    className="relative z-10"
+  >
+
+    <img
+      src={layerwomen1}
+      alt="Fashion"
+      className="h-[700px] object-cover"
+    />
+
+  </motion.div>
+
+</section>
+
+    {/* FOR EVERY OCCASION SECTION */}
+<section className="bg-[#ffffff] px-[14px] py-28">
+
+  <div className="mx-auto max-w-[1850px]">
+
+    {/* Top Row */}
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.8 }}
+      className="mb-16 flex items-center justify-between"
+    >
+
+      {/* Left Content */}
+      <div className="ml-20">
+
+        <p className="mb-4 text-sm font-medium text-gray-500">
+          Let’s Explore
+        </p>
+
+        <h2
+          className="
+            text-[72px]
+
+            leading-[0.95]
+
+            tracking-[-0.04em]
+
+            font-[300]
+
+            text-black
+          "
+          style={{
+            fontFamily: "EditorsNote",
+            WebkitFontSmoothing: "antialiased",
+            MozOsxFontSmoothing: "grayscale",
+          }}
+        >
+          For Every
+
+          <span className="italic font-[300]">
+            {" "}Occasion
+          </span>
+
+        </h2>
+
+      </div>
+
+      {/* Button */}
+      <motion.button
+        whileHover={{ scale: 1.05, backgroundColor: "black", color: "white" }}
+        whileTap={{ scale: 0.95 }}
+        className="rounded-full border border-black px-10 py-4 transition mr-20"
+      >
+        Explore Collections
+      </motion.button>
+
+    </motion.div>
+
+    {/* Cards Grid */}
+    <div className="grid grid-cols-1 gap-[8px] md:grid-cols-3">
+
+      {/* CARD 1 */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+      >
+
+        <div className="overflow-hidden">
+
+          <motion.img
+            whileHover={{ scale: 1.03 }}
+            transition={{ duration: 0.7 }}
+            src={suit2}
+            alt="Business Wear"
+            className="
+              h-[765px]
+              w-full
+              object-cover
+            "
+          />
+
+        </div>
+
+        <h3
+          className="
+            mt-[18px]
+
+            text-[34px]
+
+            tracking-[-0.03em]
+
+            text-black
+          "
+          style={{
+            fontFamily: "EditorsNote",
+          }}
+        >
+          Business Wear
+        </h3>
+
+      </motion.div>
+
+      {/* CARD 2 */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8, delay: 0.15 }}
+      >
+
+        <div className="overflow-hidden">
+
+          <motion.img
+            whileHover={{ scale: 1.03 }}
+            transition={{ duration: 0.7 }}
+            src={suit1}
+            alt="Evening Wear"
+            className="
+              h-[765px]
+              w-full
+              object-cover
+            "
+          />
+
+        </div>
+
+        <h3
+          className="
+            mt-[18px]
+
+            text-[34px]
+
+            tracking-[-0.03em]
+
+            text-black
+          "
+          style={{
+            fontFamily: "EditorsNote",
+          }}
+        >
+          Evening Wear
+        </h3>
+
+      </motion.div>
+
+      {/* CARD 3 */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8, delay: 0.3 }}
+      >
+
+        <div className="overflow-hidden">
+
+          <motion.img
+            whileHover={{ scale: 1.03 }}
+            transition={{ duration: 0.7 }}
+            src={suit3}
+            alt="Wedding Wear"
+            className="
+              h-[765px]
+              w-full
+              object-cover
+            "
+          />
+
+        </div>
+
+        <h3
+          className="
+            mt-[18px]
+
+            text-[34px]
+
+            tracking-[-0.03em]
+
+            text-black
+          "
+          style={{
+            fontFamily: "EditorsNote",
+          }}
+        >
+          Wedding Wear
+        </h3>
+
+      </motion.div>
+
+    </div>
+
+  </div>
+
+</section>
+
+{/* CRAFTSMANSHIP SECTION */}
+<section className="bg-[#ffffff] py-28 overflow-hidden mt-[-70px]">
+
+  <div className="grid grid-cols-1 items-center lg:grid-cols-[1fr_1.2fr_1fr]">
+
+    {/* LEFT IMAGE */}
+    <motion.div
+      initial={{ opacity: 0, x: -50 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 1 }}
+      className="h-[760px] overflow-hidden"
+    >
+
+      <img
+        src={tailor2}
+        alt="Craftsmanship"
+        className="h-full w-full object-cover"
+      />
+
+    </motion.div>
+
+    {/* CENTER CONTENT */}
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 1 }}
+      className="relative flex h-[760px] flex-col items-center justify-center bg-[#f8f8f8] px-20 text-center"
+    >
+    
+     
+      {/* Small Heading */}
+      <motion.p
+        initial={{ opacity: 0, y: 10 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6, delay: 0.3 }}
+        className="mb-6 text-sm font-medium text-gray-500"
+      >
+        Craftsmanship
+      </motion.p>
+
+      {/* Main Heading */}
+      <motion.h2
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8, delay: 0.4 }}
+        className="max-w-md text-6xl leading-tight text-black md:text-7xl"
+        style={{ fontFamily: "Cormorant Garamond" }}
+      >
+        Attention
+        <br />
+        in every detail
+      </motion.h2>
+
+      {/* Paragraph */}
+      <motion.p
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8, delay: 0.6 }}
+        className="mt-10 max-w-md text-lg leading-9 text-gray-500"
+      >
+
+        Every outfit is made by experienced hands,
+        with care taken at every step, from cutting
+        the fabric to the final finishing touches.
+
+      </motion.p>
+
+      {/* Scroll Text */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1, delay: 1 }}
+        className="mt-24 flex flex-col items-center text-gray-400"
+      >
+
+        <p className="rotate-90 text-[10px] tracking-[0.5em]">
+          SCROLL NOW
+        </p>
+
+        <motion.div
+          animate={{ y: [0, 10, 0] }}
+          transition={{ duration: 1.5, repeat: Infinity }}
+          className="mt-20 text-2xl"
+        >
+          ↓
+        </motion.div>
+
+      </motion.div>
+
+    </motion.div>
+
+    {/* RIGHT IMAGE */}
+    <motion.div
+      initial={{ opacity: 0, x: 50 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 1 }}
+      className="h-[760px] overflow-hidden"
+    >
+
+      <img
+        src={tailor1}
+        alt="Tailor"
+        className="h-full w-full object-cover"
+      />
+
+    </motion.div>
+
+  </div>
+
+</section>
+
+<section className="bg-[#ffffff] py-28 overflow-hidden mt-[-100px]">
+
+  {/* Testimonials */}
+      <motion.p
+        initial={{ opacity: 0, y: 10 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        className="
+                    text-center
+                    mb-[15px]
+
+                    text-[14px] 
+
+                    text-[#8f8f8f]
+                  "
+                  style={{
+                    fontFamily: "Open Sans",
+                    fontWeight: 700,
+                  }}
+            >
+        Testimonials
+      </motion.p>
+
+      {/* Main Title */}
+      <motion.h2
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8, delay: 0.2 }}
+        className="
+          mt-6
+
+          text-center
+
+          text-[72px]
+
+          leading-[0.95]
+
+          tracking-[-0.03em]
+
+          font-[300]
+
+          text-black
+        "
+        style={{
+          fontFamily: "EditorsNote",
+          WebkitFontSmoothing: "antialiased",
+          MozOsxFontSmoothing: "grayscale",
+        }}
+      >
+        Our clients say{" "}
+
+        <span
+          className="italic font-[300]"
+          style={{
+            fontFamily: "EditorsNote",
+          }}
+        >
+          it best
+        </span>
+      </motion.h2>
+  
+  {/* TESTIMONIAL GRID */}
+  <div
+    className="
+      mt-[90px]
+
+      grid
+      grid-cols-[0.82fr_1.18fr_1.18fr_0.82fr]
+
+      gap-[18px]
+
+      items-start
+    "
+  >
+
+    {/* LEFT IMAGE */}
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.8 }}
+      className="-ml-[170px]"
+    >
+
+      <div className="overflow-hidden">
+
+        <motion.img
+          whileHover={{ scale: 1.03 }}
+          transition={{ duration: 0.7 }}
+          src={client3}
+          alt="Client"
+          className="
+            h-[640px]
+            w-[500px]
+
+            object-cover
+            object-center
+          "
+        />
+
+      </div>
+
+      <div className="mt-[24px] pl-[170px]">
+
+        
+
+      </div>
+
+    </motion.div>
+
+    {/* CENTER IMAGE */}
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.8, delay: 0.2 }}
+    >
+
+      <div className="overflow-hidden">
+
+        <motion.img
+          whileHover={{ scale: 1.03 }}
+          transition={{ duration: 0.7 }}
+          src={client4}
+          alt="Client"
+          className="
+            h-[640px]
+            w-full
+
+            object-cover
+            object-center
+          "
+        />
+
+      </div>
+
+      <div className="mt-[24px]">
+
+        <h3
+          className="
+            text-[24px]
+            leading-none
+            text-black
+          "
+          style={{
+            fontFamily: "Open Sans",
+            fontWeight: 600,
+          }}
+        >
+          Mr. Karan Kathuria
+        </h3>
+
+        <p
+          className="
+            mt-[10px]
+            text-[18px]
+            text-[#8e8e8e]
+          "
+          style={{ fontFamily: "Open Sans" }}
+        >
+          New Delhi
+        </p>
+
+      </div>
+
+    </motion.div>
+
+    {/* TESTIMONIAL CARD */}
+    <motion.div
+      initial={{ opacity: 0, scale: 0.95 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 1, delay: 0.4 }}
+    >
+
+      <div className="relative overflow-hidden">
+
+        {/* BACKGROUND IMAGE */}
+        <motion.img
+          whileHover={{ scale: 1.03 }}
+          transition={{ duration: 0.7 }}
+          src={client2}
+          alt="Client"
+          className="
+            h-[640px]
+            w-full
+
+            object-cover
+            object-center
+            grayscale
+          "
+        />
+
+        {/* BOX */}
+        <div className="absolute inset-0 flex items-center justify-center">
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.6 }}
+            className="
+              h-[70%]
+              w-[78%]
+
+              bg-[#ffffff]
+
+              px-[22px]
+              py-[92px]
+
+              text-center
+            "
+          >
+
+            <p
+              className="
+                text-[17px]
+
+                leading-[1.80]
+
+                italic
+
+                text-[#666666]
+              "
+              style={{
+                fontFamily: "Open Sans",
+                fontWeight: 600,
+              }}
+            >
+
+              "Amazing selection.."
+
+              <br />
+
+              Amazing service.. Have been visiting
+              Grover's for all my custom tailoring
+              needs since the last 10 years and all
+              I can say is that this is the best
+              collection and tailoring services I've
+              seen in my life."
+
+            </p>
+
+          </motion.div>
+
+        </div>
+
+      </div>
+
+      <div className="mt-[24px]">
+
+        <h3
+          className="
+            text-[24px]
+            leading-none
+            text-black
+          "
+          style={{
+            fontFamily: "Open Sans",
+            fontWeight: 600,
+          }}
+        >
+          Mr. Sam Relph
+        </h3>
+
+        <p
+          className="
+            mt-[10px]
+            text-[18px]
+            text-[#8e8e8e]
+          "
+          style={{ fontFamily: "Open Sans" }}
+        >
+          Turkey
+        </p>
+
+      </div>
+
+    </motion.div>
+
+    {/* RIGHT IMAGE */}
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.8, delay: 0.6 }}
+      className="-mr-[170px]"
+    >
+
+      <div className="overflow-hidden">
+
+        <motion.img
+          whileHover={{ scale: 1.03 }}
+          transition={{ duration: 0.7 }}
+          src={client1}
+          alt="Client"
+          className="
+            h-[640px]
+            w-[500px]
+
+            object-cover
+            object-center
+          "
+        />
+
+      </div>
+
+      <div className="mt-[24px] pr-[170px]">
+
+        <h3
+          className="
+            text-[24px]
+            leading-none
+            text-black
+          "
+          style={{
+            fontFamily: "Open Sans",
+            fontWeight: 600,
+          }}
+        >
+          Mr. Francis Taylor
+        </h3>
+
+        <p
+          className="
+            mt-[10px]
+            text-[18px]
+            text-[#8e8e8e]
+          "
+          style={{ fontFamily: "Open Sans" }}
+        >
+          New Delhi
+        </p>
+
+      </div>
+
+    </motion.div>
+
+  </div>
+</section>
+
+
+{/* FABRIC SWATCHES SECTION */}
+
+<section className="bg-[#f8f8f8] py-32 overflow-hidden">
+
+  <div className="mx-auto max-w-7xl px-6 text-center">
+
+    {/* Small Heading */}
+      <motion.p
+        initial={{ opacity: 0, y: 10 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+         className="
+                    text-center
+                    mb-[15px]
+
+                    text-[14px] 
+
+                    text-[#8f8f8f]
+                  "
+                  style={{
+                    fontFamily: "Open Sans",
+                    fontWeight: 700,
+                  }}
+            >
+        Sample Swatches
+      </motion.p>
+
+      {/* Main Title */}
+      <motion.h2
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8, delay: 0.2 }}
+       className="
+          mt-6
+
+          text-center
+
+          text-[72px]
+
+          leading-[0.95]
+
+          font-[300]
+
+          text-black
+        "
+        style={{
+          fontFamily: "EditorsNote",
+          WebkitFontSmoothing: "antialiased",
+          MozOsxFontSmoothing: "grayscale",
+        }}
+      >
+        Discover The Best In <br/>
+        <span className="italic"> Fabric Swatches</span>
+      </motion.h2>
+
+      {/* Subtitle */}
+      <motion.p
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8, delay: 0.4 }}
+        className="mx-auto mt-6 max-w-2xl text-center text-lg text-[#8f8f8f] tracking-[-0.03em] font-[500]"
+      >
+        Explore our premium fabric swatches to discover
+        the perfect texture, color, and quality.
+      </motion.p>
+
+    {/* Button */}
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.8, delay: 0.6 }}
+      className="mt-10"
+    >
+
+      <motion.button
+        whileHover={{ scale: 1.05, backgroundColor: "black", color: "white" }}
+        whileTap={{ scale: 0.95 }}
+        className="rounded-full border border-black px-17 py-4 transition font-[500]"
+      >
+        View All
+      </motion.button>
+
+    </motion.div>
+
+  </div>
+
+  {/* FABRIC SWATCH GRID */}
+{/* FABRIC SWATCH GRID */}
+<div className="mt-[90px] overflow-hidden">
+
+  <div
+    className="
+      flex
+      items-center
+      justify-start
+
+      gap-[52px]
+
+      min-w-max
+    "
+  >
+
+    {/* SWATCH 1 */}
+    <motion.div
+      initial={{ opacity: 0, scale: 0.85, rotate: -4 }}
+      whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.8 }}
+      className="
+        relative
+        flex
+
+        h-[350px]
+        w-[130px]
+        shrink-0
+        items-center
+        justify-center
+
+      "
+    >
+
+      <motion.img
+        whileHover={{ scale: 1.06 }}
+        transition={{ duration: 0.5 }}
+        src={cloth1}
+        alt="Fabric"
+        className="
+          h-full
+          w-full
+
+          object-contain
+        "
+      />
+
+    </motion.div>
+
+    {/* SWATCH 2 */}
+    <motion.div
+      initial={{ opacity: 0, scale: 0.85, rotate: 4 }}
+      whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.8, delay: 0.1 }}
+      className="
+        relative
+        flex
+
+        h-[350px]
+        w-[350px]
+        shrink-0
+
+        items-center
+        justify-center
+      "
+    >
+
+      <motion.img
+        whileHover={{ scale: 1.06 }}
+        transition={{ duration: 0.5 }}
+        src={cloth2}
+        alt="Fabric"
+        className="
+          h-full
+          w-full
+
+          object-contain
+        "
+      />
+
+    </motion.div>
+
+    {/* SWATCH 3 */}
+    <motion.div
+      initial={{ opacity: 0, scale: 0.85, rotate: -4 }}
+      whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.8, delay: 0.2 }}
+      className="
+        relative
+        flex
+
+        h-[350px]
+        w-[350px]
+        shrink-0
+
+        items-center
+        justify-center
+      "
+    >
+
+      <motion.img
+        whileHover={{ scale: 1.06 }}
+        transition={{ duration: 0.5 }}
+        src={cloth3}
+        alt="Fabric"
+        className="
+          h-full
+          w-full
+
+          object-contain
+
+        "
+      />
+
+    </motion.div>
+
+    {/* SWATCH 4 */}
+    <motion.div
+      initial={{ opacity: 0, scale: 0.85, rotate: 4 }}
+      whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.8, delay: 0.3 }}
+      className="
+        relative
+        flex
+
+        h-[350px]
+        w-[350px]
+        shrink-0
+
+        items-center
+        justify-center
+      "
+    >
+
+      <motion.img
+        whileHover={{ scale: 1.06 }}
+        transition={{ duration: 0.5 }}
+        src={cloth4}
+        alt="Fabric"
+        className="
+          h-full
+          w-full
+
+          object-contain
+
+        "
+      />
+
+    </motion.div>
+
+    {/* SWATCH 5 */}
+    <motion.div
+      initial={{ opacity: 0, scale: 0.85, rotate: -4 }}
+      whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.8, delay: 0.4 }}
+      className="
+        relative
+        flex
+
+        h-[350px]
+        w-[163px]
+        shrink-0
+
+        items-center
+        justify-center
+
+      "
+    >
+
+      <motion.img
+        whileHover={{ scale: 1.06 }}
+        transition={{ duration: 0.5 }}
+        src={cloth5}
+        alt="Fabric"
+        className="
+          h-full
+          w-full
+
+          
+          object-contain
+
+        "
+      />
+
+    </motion.div>
+
+  </div>
+
+</div>
+
+</section>
+
+{/* BOOK APPOINTMENT SECTION */}
+<section className="bg-[#141312] py-32 text-white">
+
+  <div className="relative mx-auto flex max-w-7xl items-center justify-center px-6">
+
+    {/* LEFT IMAGE */}
+    <motion.div
+      initial={{ opacity: 0, x: -100, rotate: -10 }}
+      whileInView={{ opacity: 1, x: 0, rotate: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 1.2, ease: "easeOut" }}
+      className="absolute left-0 right-5 top-10 hidden lg:block"
+    >
+
+      <img
+        src={model1}
+        alt="Fashion"
+        className="h-[350px] w-[280px] rounded-xl object-cover"
+      />
+
+    </motion.div>
+
+    {/* RIGHT TOP IMAGE */}
+    <motion.div
+      initial={{ opacity: 0, x: 100, rotate: 10 }}
+      whileInView={{ opacity: 1, x: 0, rotate: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 1.2, ease: "easeOut" }}
+      className="absolute right-0 top-[-200px] hidden lg:block"
+    >
+
+      <img
+        src={model3}
+        alt="Fashion"
+        className="h-[350px] w-[300px] rounded-xl object-cover"
+      />
+
+    </motion.div>
+
+    {/* RIGHT BOTTOM IMAGE */}
+    <motion.div
+      initial={{ opacity: 0, y: 100, rotate: -5 }}
+      whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 1.2, ease: "easeOut", delay: 0.2 }}
+      className="absolute bottom-[-100px] right-32 hidden lg:block"
+    >
+
+      <img
+        src={model2}
+        alt="Fashion"
+        className="h-[230px] w-[180px] rounded-xl object-cover"
+      />
+
+    </motion.div>
+
+    {/* CENTER CONTENT */}
+    <motion.div
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 1 }}
+      className="max-w-3xl text-center"
+    >
+
+     {/* Small Heading */}
+      <motion.p
+        initial={{ opacity: 0, y: 10 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6, delay: 0.3 }}
+        className="
+          text-center
+          mt-[20px]
+          text-[14px]
+          leading-[22px]
+
+          tracking-[-0.02em]
+
+          text-[#8f8f8f]
+        "
+        style={{
+          fontFamily: "Open Sans",
+          fontWeight: 700,
+        }}
+      >
+        Book Your Appointment
+      </motion.p>
+
+     {/* Main Heading */}
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+          className="
+            mt-[18px]
+
+            text-[78px]
+            leading-[1.02]
+
+            tracking-[-0.03em]
+
+            text-white
+          "
+          style={{
+            fontFamily: "EditorsNote",
+            fontWeight: 300,
+          }}
+        >
+          A better fit starts with
+          <br />
+          <span
+            className="italic"
+            style={{
+              fontFamily: "EditorsNote",
+              fontWeight: 300,
+            }}
+          >
+            a simple step.
+          </span>
+        </motion.h2>
+
+      {/* Paragraph */}
+      <motion.p
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8, delay: 0.6 }}
+        className="mx-auto mt-8 max-w-xl text-lg leading-9 text-white "
+      >
+
+        We follow a simple and thoughtful process
+        to make sure your outfit fits just right
+        and feels comfortable from day one.
+
+      </motion.p>
+
+      {/* Button */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8, delay: 0.8 }}
+        className="mt-12"
+      >
+
+        <motion.button
+          whileHover={{ scale: 1.05, backgroundColor: "white", color: "black" }}
+          whileTap={{ scale: 0.95 }}
+          className="rounded-full border border-white px-10 py-4 transition"
+        >
+
+          Book Your Appointment
+
+        </motion.button>
+
+      </motion.div>
+
+    </motion.div>
+
+  </div>
+</section>
+
+{/* BOTTOM FEATURES SECTION */}
+<section className="bg-[#f9f9f9]">
+  <div className="mx-auto flex max-w-7xl items-center">
+
+    {/* LEFT SMALL LINE */}
+    <div className="h-16 w-px bg-gray-300" />
+
+    {/* FEATURE 1 */}
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6 }}
+      className="flex flex-1 items-center justify-center gap-6 py-10"
+    >
+      <img
+        src={icon4}
+        alt="Icon"
+        className="h-12 w-12 object-contain mix-blend-multiply"
+      />
+
+      <p
+        className="text-[24px] text-black"
+        style={{ fontFamily: "EditorsNote" }}
+      >
+        Bespoke Designs
+      </p>
+    </motion.div>
+
+    {/* SMALL DIVIDER */}
+    <div className="h-16 w-px bg-gray-300" />
+
+    {/* FEATURE 2 */}
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, delay: 0.1 }}
+      className="flex flex-1 items-center justify-center gap-6 py-10"
+    >
+      <img
+        src={icon3}
+        alt="Icon"
+        className="h-12 w-12 object-contain mix-blend-multiply"
+      />
+
+      <p
+        className="text-[24px] text-black"
+        style={{ fontFamily: "EditorsNote" }}
+      >
+        Premium Fabric
+      </p>
+    </motion.div>
+
+    {/* SMALL DIVIDER */}
+    <div className="h-16 w-px bg-gray-300" />
+
+    {/* FEATURE 3 */}
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, delay: 0.2 }}
+      className="flex flex-1 items-center justify-center gap-6 py-10"
+    >
+      <img
+        src={icon2}
+        alt="Icon"
+        className="h-12 w-12 object-contain mix-blend-multiply"
+      />
+
+      <p
+        className="text-[24px] text-black"
+        style={{ fontFamily: "EditorsNote" }}
+      >
+        Perfect Fit
+      </p>
+    </motion.div>
+
+    {/* SMALL DIVIDER */}
+    <div className="h-16 w-px bg-gray-300" />
+
+    {/* FEATURE 4 */}
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, delay: 0.3 }}
+      className="flex flex-1 items-center justify-center gap-6 py-10"
+    >
+      <img
+        src={icon1}
+        alt="Icon"
+        className="h-12 w-12 object-contain mix-blend-multiply"
+      />
+
+      <p
+        className="text-[24px] text-black"
+        style={{ fontFamily: "EditorsNote" }}
+      >
+        Expert Tailoring
+      </p>
+    </motion.div>
+
+    {/* RIGHT SMALL LINE */}
+    <div className="h-16 w-px bg-gray-300" />
+
+  </div>
+</section>
+
+{/* FOOTER SECTION */}
+<motion.footer
+  initial={{ opacity: 0 }}
+  whileInView={{ opacity: 1 }}
+  viewport={{ once: true }}
+  transition={{ duration: 1 }}
+  className="bg-white border-t border-[#ece7df]"
+>
+
+  {/* TOP FOOTER */}
+  <div className="mx-auto max-w-7xl px-10 py-24">
+
+    <div className="grid grid-cols-1 gap-16 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+
+      {/* LEFT INFO */}
+      <div className="pr-10">
+
+        {/* LOGO */}
+        <div className="flex flex-col items-start mb-8">
+
+          <h2
+            className="text-[52px] leading-none text-black"
+            style={{ fontFamily: "Cormorant Garamond" }}
+          >
+            Grover
+          </h2>
+
+          <p className="ml-14 text-[10px] tracking-[0.3em] text-black uppercase -mt-1">
+            Bespoke
+          </p>
+
+        </div>
+
+        {/* DESCRIPTION */}
+        <p className="mt-8 text-[17px] leading-[1.8] text-[#4b4b4b] font-light">
+          Established in 1962, Grover brings 60+ years of
+          bespoke tailoring expertise, crafting premium custom
+          formal, ethnic, casual, and luxury wear.
+        </p>
+
+        {/* CONTACT INFO */}
+        <div className="mt-12 space-y-6 text-[#7a7a7a]">
+
+          {/* EMAIL 1 */}
+          <div className="flex items-center gap-4">
+            <i className="fa-solid fa-envelope text-black w-5"></i>
+            <p className="text-[16px] text-gray-500">
+              groverbespoke@gmail.com
+            </p>
+          </div>
+
+          {/* EMAIL 2 */}
+          <div className="flex items-center gap-4">
+            <i className="fa-solid fa-envelope text-black w-5"></i>
+            <p className="text-[16px] text-gray-500">
+              studiogrover@gmail.com
+            </p>
+          </div>
+
+          {/* ADDRESS */}
+          <div className="flex items-start gap-4">
+            <i className="fa-solid fa-city text-black w-5 mt-1"></i>
+            <p className="text-[16px] leading-relaxed text-gray-500">
+              47A, Khan Market, New Delhi – 110003, India.
+            </p>
+          </div>
+
+          {/* PHONE */}
+          <div className="flex items-center gap-4">
+            <div className="w-5 h-5 flex items-center justify-center bg-[#25D366] rounded-full">
+              <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.414 0 .004 5.412.001 12.048c0 2.12.553 4.189 1.604 6.04L0 24l6.108-1.604a11.782 11.782 0 005.94 1.601h.005c6.634 0 12.044-5.414 12.048-12.05a11.82 11.82 0 00-3.526-8.513z" />
+              </svg>
+            </div>
+            <p className="text-[16px] text-gray-500">
+              +91 7777011110 , +91 9810026788
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+      {/* IMPORTANT LINKS */}
+      <div className="lg:border-l lg:border-[#eee] lg:pl-12">
+
+        <h3 className="text-[18px] font-semibold text-black mb-10">
+          Important links
+        </h3>
+
+        <div className="space-y-5 text-[#595959]">
+
+          <p className="cursor-pointer text-[17px] hover:text-black font-light transition-colors">
+            Home
+          </p>
+
+          <p className="cursor-pointer text-[17px] hover:text-black font-light transition-colors">
+            About us
+          </p>
+
+          <p className="cursor-pointer text-[17px] hover:text-black font-light transition-colors">
+            Order Online
+          </p>
+
+          <p className="cursor-pointer text-[17px] hover:text-black font-light transition-colors">
+            Sample Swatches
+          </p>
+
+        </div>
+
+      </div>
+
+      {/* MEN'S BESPOKE */}
+      <div className="lg:border-l lg:border-[#eee] lg:pl-12">
+
+        <h3 className="text-[18px] font-semibold text-black mb-10">
+          Men’s Bespoke
+        </h3>
+
+        <div className="space-y-5 text-[#595959]">
+
+          <p className="cursor-pointer text-[17px] hover:text-black font-light transition-colors">Suits</p>
+
+          <p className="cursor-pointer text-[17px] hover:text-black font-light transition-colors">Overcoats</p>
+
+          <p className="cursor-pointer text-[17px] hover:text-black font-light transition-colors">Blazers</p>
+
+          <p className="cursor-pointer text-[17px] hover:text-black font-light transition-colors">Shirts & Trousers</p>
+
+          <p className="cursor-pointer text-[17px] hover:text-black font-light transition-colors">Tuxedos</p>
+
+          <p className="cursor-pointer text-[17px] hover:text-black font-light transition-colors">Ethnic Wear</p>
+
+        </div>
+
+      </div>
+
+      {/* WOMEN'S BESPOKE */}
+      <div className="lg:border-l lg:border-[#eee] lg:pl-12">
+
+        <h3 className="text-[18px] font-semibold text-black mb-10">
+          Women’s Bespoke
+        </h3>
+
+        <div className="space-y-5 text-[#595959]">
+
+          <p className="cursor-pointer text-[17px] hover:text-black font-light transition-colors">
+            Ladies Overcoats
+          </p>
+
+          <p className="cursor-pointer text-[17px] hover:text-black font-light transition-colors">
+            Ladies Formal Dresses
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  {/* BOTTOM FOOTER */}
+  <div className="bg-[#f9f8f6] border-t border-[#eee]">
+
+    <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-10 py-8 lg:flex-row">
+
+      {/* COPYRIGHT */}
+      <div className="flex flex-wrap items-center gap-3 text-[15px] text-[#7a7a7a]">
+
+        <p>
+          © Copyrights 2026 Grover Tailors. All Rights Reserved.
+        </p>
+
+        <span className="text-[#ddd]">|</span>
+
+        <p>
+          Design & Development by
+          <span className="text-[#7a7a7a]">
+            {" "}Neonbox Studios
+          </span>
+        </p>
+
+      </div>
+
+      {/* SOCIAL ICONS */}
+      <div className="flex items-center gap-4">
+
+        <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d6cfc5] text-[#7a7a7a] text-[14px] cursor-pointer hover:bg-black hover:text-white transition">
+
+          <i className="fa-brands fa-facebook-f"></i>
+
+        </div>
+
+        <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d6cfc5] text-[#7a7a7a] text-[18px] cursor-pointer hover:bg-black hover:text-white transition">
+
+          <i className="fa-brands fa-instagram"></i>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</motion.footer>
+
+    </div>
+
+
+
+    
+  )
+}
+
+export default App

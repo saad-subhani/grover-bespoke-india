@@ -1,0 +1,1035 @@
+Stitchd Core API
+ 1.0.0 
+OAS 3.1
+/openapi.json
+API for Stitchd Core application
+
+Authorize
+Auth
+
+
+POST
+/api/v1/auth/register
+Register
+
+
+POST
+/api/v1/auth/login
+Login
+
+
+POST
+/api/v1/auth/refresh
+Refresh
+
+
+POST
+/api/v1/auth/logout
+Logout
+
+
+GET
+/api/v1/auth/me
+Me
+
+
+
+PATCH
+/api/v1/auth/me
+Update Me
+
+
+
+POST
+/api/v1/auth/forgot-password
+Forgot Password
+
+
+POST
+/api/v1/auth/verify-reset-token
+Verify Reset Token
+
+
+POST
+/api/v1/auth/reset-password
+Reset Password
+
+Media
+
+
+GET
+/api/v1/media/proxy
+Proxy Image
+
+
+POST
+/api/v1/media/download
+Download Image
+
+
+
+POST
+/api/v1/media/upload
+Upload Image
+
+
+Category
+
+
+GET
+/api/v1/category
+Get Category List
+
+
+POST
+/api/v1/category
+Create Category
+
+
+GET
+/api/v1/category/{category_key}/allowed-styles
+Get Category Allowed Styles
+
+
+PUT
+/api/v1/category/{category_key}/allowed-styles
+Put Category Allowed Styles
+
+
+
+GET
+/api/v1/category/{category_key}/allowed-style-groups
+Get Category Allowed Style Groups
+
+
+PUT
+/api/v1/category/{category_key}/allowed-style-groups
+Put Category Allowed Style Groups
+
+
+
+GET
+/api/v1/category/{category_key}/allowed-style-options
+Get Category Allowed Style Options
+
+
+PUT
+/api/v1/category/{category_key}/allowed-style-options
+Put Category Allowed Style Options
+
+
+
+GET
+/api/v1/category/{category_id}
+Get Category Detail
+
+
+PUT
+/api/v1/category/{category_id}
+Set Category Detail
+
+
+PATCH
+/api/v1/category/{category_id}
+Patch Category Detail
+
+
+DELETE
+/api/v1/category/{category_id}
+Delete Category Detail
+
+Product
+
+
+GET
+/api/v1/product
+Get Product List
+
+
+
+POST
+/api/v1/product
+Create Product
+
+
+
+GET
+/api/v1/product/for-dashboard-pricing
+List Products For Dashboard Pricing
+
+
+
+GET
+/api/v1/product/{product_key}/styles/nested
+Get Product Styles Nested
+
+
+GET
+/api/v1/product/{product_key}/related/links
+Get Product Related Links
+
+
+
+GET
+/api/v1/product/{product_key}/related
+Get Product Related
+
+
+
+PUT
+/api/v1/product/{product_key}/related
+Put Product Related
+
+
+
+GET
+/api/v1/product/{product_id}
+Get Product Detail
+
+
+
+PUT
+/api/v1/product/{product_id}
+Set Product Detail
+
+
+
+PATCH
+/api/v1/product/{product_id}
+Patch Product Detail
+
+
+
+DELETE
+/api/v1/product/{product_id}
+Delete Product Detail
+
+
+
+GET
+/api/v1/product/{product_key}/allowed-styles
+Get Product Allowed Styles
+
+
+PUT
+/api/v1/product/{product_key}/allowed-styles
+Put Product Allowed Styles
+
+
+
+GET
+/api/v1/product/{product_key}/allowed-style-groups
+Get Product Allowed Style Groups
+
+
+PUT
+/api/v1/product/{product_key}/allowed-style-groups
+Put Product Allowed Style Groups
+
+
+
+GET
+/api/v1/product/{product_key}/allowed-style-options
+Get Product Allowed Style Options
+
+
+PUT
+/api/v1/product/{product_key}/allowed-style-options
+Put Product Allowed Style Options
+
+
+
+GET
+/api/v1/product/{product_key}/customization/styles
+Get Product Customization Styles
+
+Product Vendor Pricing
+
+
+GET
+/api/v1/product/{product_key}/pricing
+List Product Pricing
+
+
+POST
+/api/v1/product/{product_key}/pricing
+Create Product Pricing
+
+
+
+PATCH
+/api/v1/product/{product_key}/pricing/{pricing_id}
+Patch Product Pricing
+
+
+
+DELETE
+/api/v1/product/{product_key}/pricing/{pricing_id}
+Delete Product Pricing
+
+
+Fabric
+
+
+GET
+/api/v1/fabric
+Get Fabric List
+
+
+POST
+/api/v1/fabric
+Create Fabric
+
+
+GET
+/api/v1/fabric/bulk-upload/template
+Get Fabric Bulk Upload Template
+
+
+POST
+/api/v1/fabric/bulk-upload
+Bulk Upload Fabrics
+
+
+GET
+/api/v1/fabric/{fabric_key}
+Get Fabric Detail
+
+
+PUT
+/api/v1/fabric/{fabric_key}
+Set Fabric Detail
+
+
+PATCH
+/api/v1/fabric/{fabric_key}
+Patch Fabric Detail
+
+
+DELETE
+/api/v1/fabric/{fabric_key}
+Delete Fabric Detail
+
+Faq
+
+
+GET
+/api/v1/faq
+Get Faq List
+
+
+POST
+/api/v1/faq
+Create Faq
+
+
+GET
+/api/v1/faq/{faq_id}
+Get Faq Detail
+
+
+PUT
+/api/v1/faq/{faq_id}
+Set Faq Detail
+
+
+PATCH
+/api/v1/faq/{faq_id}
+Patch Faq Detail
+
+
+DELETE
+/api/v1/faq/{faq_id}
+Delete Faq Detail
+
+Image
+
+
+GET
+/api/v1/image
+Get Image List
+
+
+POST
+/api/v1/image
+Create Image
+
+
+POST
+/api/v1/image/{image_id}/fabric-render
+Fabric Render Image
+
+
+
+GET
+/api/v1/image/{image_id}
+Get Image Detail
+
+
+PUT
+/api/v1/image/{image_id}
+Set Image Detail
+
+
+PATCH
+/api/v1/image/{image_id}
+Patch Image Detail
+
+
+DELETE
+/api/v1/image/{image_id}
+Delete Image Detail
+
+Style
+
+
+GET
+/api/v1/style
+Get Style List
+
+
+POST
+/api/v1/style
+Create Style
+
+
+GET
+/api/v1/style/{style_key}/children
+Get Style Children
+
+
+GET
+/api/v1/style/{style_key}
+Get Style Detail
+
+
+PUT
+/api/v1/style/{style_key}
+Set Style Detail
+
+
+PATCH
+/api/v1/style/{style_key}
+Patch Style Detail
+
+
+DELETE
+/api/v1/style/{style_key}
+Delete Style Detail
+
+Admin Users
+
+
+GET
+/api/v1/admin/users
+Admin List Users
+
+
+
+GET
+/api/v1/admin/users/{user_id}
+Admin Get User
+
+
+
+PATCH
+/api/v1/admin/users/{user_id}
+Admin Patch User
+
+
+Reviews
+
+
+GET
+/api/v1/reviews/products
+List Product Reviews
+
+
+
+POST
+/api/v1/reviews/products
+Create Product Review
+
+
+
+GET
+/api/v1/reviews/products/{review_id}
+Get Product Review
+
+
+
+PATCH
+/api/v1/reviews/products/{review_id}
+Patch Product Review
+
+
+
+DELETE
+/api/v1/reviews/products/{review_id}
+Delete Product Review
+
+
+
+GET
+/api/v1/reviews/vendors
+List Vendor Reviews
+
+
+
+POST
+/api/v1/reviews/vendors
+Create Vendor Review
+
+
+
+GET
+/api/v1/reviews/vendors/{review_id}
+Get Vendor Review
+
+
+
+PATCH
+/api/v1/reviews/vendors/{review_id}
+Patch Vendor Review
+
+
+
+DELETE
+/api/v1/reviews/vendors/{review_id}
+Delete Vendor Review
+
+
+User Category
+
+
+GET
+/api/v1/user-category
+Get User Category List
+
+
+POST
+/api/v1/user-category
+Create User Category
+
+
+GET
+/api/v1/user-category/me
+List My User Categories
+
+
+
+POST
+/api/v1/user-category/me
+Create My User Category
+
+
+
+GET
+/api/v1/user-category/me/{user_category_id}
+Get My User Category Detail
+
+
+
+PATCH
+/api/v1/user-category/me/{user_category_id}
+Patch My User Category
+
+
+
+DELETE
+/api/v1/user-category/me/{user_category_id}
+Delete My User Category
+
+
+
+GET
+/api/v1/user-category/{user_category_id}
+Get User Category Detail
+
+
+PUT
+/api/v1/user-category/{user_category_id}
+Update User Category
+
+
+PATCH
+/api/v1/user-category/{user_category_id}
+Patch User Category
+
+
+DELETE
+/api/v1/user-category/{user_category_id}
+Delete User Category
+
+Customer Cart
+
+
+GET
+/api/v1/customer_cart/me
+Get My Cart List
+
+
+
+POST
+/api/v1/customer_cart/me
+Add To My Cart
+
+
+
+DELETE
+/api/v1/customer_cart/me
+Clear My Cart
+
+
+
+POST
+/api/v1/customer_cart/me/razorpay-order
+Create My Cart Razorpay Order
+
+
+
+GET
+/api/v1/customer_cart/me/checkout-intent/{razorpay_order_id}
+Get My Checkout Intent Status
+
+
+
+GET
+/api/v1/customer_cart/me/cart/{cart_id}
+Get My Cart Item Detail
+
+
+
+PATCH
+/api/v1/customer_cart/me/cart/{cart_id}
+Update My Cart Item Detail
+
+
+
+DELETE
+/api/v1/customer_cart/me/cart/{cart_id}
+Delete My Cart Item Detail
+
+
+
+GET
+/api/v1/customer_cart/{customer_id}
+Get Customer Cart List
+
+
+POST
+/api/v1/customer_cart/{customer_id}
+Add To Customer Cart
+
+
+DELETE
+/api/v1/customer_cart/{customer_id}
+Clear Customer Cart
+
+
+GET
+/api/v1/customer_cart/{customer_id}/cart/{cart_id}
+Get Cart Item Detail
+
+
+PATCH
+/api/v1/customer_cart/{customer_id}/cart/{cart_id}
+Update Cart Item Detail
+
+
+DELETE
+/api/v1/customer_cart/{customer_id}/cart/{cart_id}
+Delete Cart Item Detail
+
+Customer Wishlist
+
+
+GET
+/api/v1/customer_wishlist/me
+Get My Wishlist
+
+
+
+POST
+/api/v1/customer_wishlist/me
+Create My Wishlist
+
+
+
+DELETE
+/api/v1/customer_wishlist/me/product/{wishlist_id}
+Delete My Wishlist Detail
+
+
+
+GET
+/api/v1/customer_wishlist/{customer_id}
+Get Customer Wishlist
+
+
+POST
+/api/v1/customer_wishlist/{customer_id}
+Create Customer Wishlist
+
+
+DELETE
+/api/v1/customer_wishlist/{customer_id}/product/{wishlist_id}
+Delete Wishlist Detail
+
+Customer Measurement
+
+
+GET
+/api/v1/customer_measurement/me
+Get My Measurements
+
+
+
+POST
+/api/v1/customer_measurement/me
+Create My Measurement
+
+
+
+GET
+/api/v1/customer_measurement/me/measurement/{measurement_id}
+Get My Measurement Detail
+
+
+
+PATCH
+/api/v1/customer_measurement/me/measurement/{measurement_id}
+Update My Measurement Detail
+
+
+
+DELETE
+/api/v1/customer_measurement/me/measurement/{measurement_id}
+Delete My Measurement Detail
+
+
+
+POST
+/api/v1/customer_measurement/me/measurement/estimate-from-images
+Estimate My Measurements From Images
+
+
+
+POST
+/api/v1/customer_measurement/me/measurement/estimate-size
+Estimate My Size
+
+
+
+POST
+/api/v1/customer_measurement/me/measurement/estimate-measurement
+Estimate My Measurement
+
+
+
+GET
+/api/v1/customer_measurement/{customer_id}
+Get Customer Measurements
+
+
+POST
+/api/v1/customer_measurement/{customer_id}
+Create Customer Measurement
+
+
+GET
+/api/v1/customer_measurement/{customer_id}/measurement/{measurement_id}
+Get Measurement Detail
+
+
+PATCH
+/api/v1/customer_measurement/{customer_id}/measurement/{measurement_id}
+Update Measurement Detail
+
+
+DELETE
+/api/v1/customer_measurement/{customer_id}/measurement/{measurement_id}
+Delete Measurement Detail
+
+Customer Address
+
+
+GET
+/api/v1/customer_address/me
+Get My Addresses
+
+
+
+POST
+/api/v1/customer_address/me
+Create My Address
+
+
+
+GET
+/api/v1/customer_address/me/address/{address_id}
+Get My Address Detail
+
+
+
+PATCH
+/api/v1/customer_address/me/address/{address_id}
+Update My Address Detail
+
+
+
+DELETE
+/api/v1/customer_address/me/address/{address_id}
+Delete My Address Detail
+
+
+
+GET
+/api/v1/customer_address/{customer_id}
+Get Customer Addresses
+
+
+POST
+/api/v1/customer_address/{customer_id}
+Create Customer Address
+
+
+GET
+/api/v1/customer_address/{customer_id}/address/{address_id}
+Get Address Detail
+
+
+PATCH
+/api/v1/customer_address/{customer_id}/address/{address_id}
+Update Address Detail
+
+
+DELETE
+/api/v1/customer_address/{customer_id}/address/{address_id}
+Delete Address Detail
+
+Health
+
+
+GET
+/api/v1/health
+Get Health
+
+
+GET
+/api/v1/health/db-test
+Db Test
+
+Payments (Razorpay)
+
+
+POST
+/api/v1/payments/razorpay/webhook
+Razorpay Webhook
+
+Booking
+
+
+POST
+/api/v1/booking/me
+Create My Booking
+
+
+
+GET
+/api/v1/booking/me
+List My Bookings
+
+
+
+POST
+/api/v1/booking/{booking_id}/payment-requests
+Post Booking Payment Request
+
+
+
+POST
+/api/v1/booking/{booking_id}/payment-requests/{request_id}/razorpay-order
+Post Booking Payment Request Razorpay Order
+
+
+
+PATCH
+/api/v1/booking/{booking_id}/payment-requests/{request_id}
+Patch Booking Payment Request
+
+
+
+GET
+/api/v1/booking/{booking_id}
+Get Booking Detail
+
+
+
+PATCH
+/api/v1/booking/{booking_id}/shipments/{shipment_id}
+Patch Booking Shipment
+
+
+
+POST
+/api/v1/booking/{booking_id}/payments
+Post Booking Payment
+
+
+
+GET
+/api/v1/booking/{booking_id}/messages
+List Booking Messages
+
+
+
+POST
+/api/v1/booking/{booking_id}/messages
+Post Booking Message
+
+
+Booking (Staff)
+
+
+GET
+/api/v1/booking/staff
+Staff List Bookings
+
+
+
+PATCH
+/api/v1/booking/staff/{booking_id}
+Staff Patch Booking
+
+
+Chat & messages
+
+
+PATCH
+/api/v1/messages/{message_id}
+Patch a message
+
+
+
+DELETE
+/api/v1/messages/{message_id}
+Soft-delete a message
+
+
+
+POST
+/api/v1/messages/{message_id}/read
+Mark message read
+
+
+
+GET
+/api/v1/chat/by-entity
+Get chat by entity type and id
+
+
+
+GET
+/api/v1/chat/{chat_id}
+Get chat by id
+
+
+
+PATCH
+/api/v1/chat/{chat_id}
+Update chat metadata (staff)
+
+
+
+GET
+/api/v1/chat/{chat_id}/messages
+List messages in a chat
+
+
+
+POST
+/api/v1/chat/{chat_id}/messages
+Post a message
+
+
+
+GET
+/api/v1/chat/{chat_id}/messages/sections
+List distinct message sections
+
+
+
+Schemas
+Body_bulk_upload_fabrics_api_v1_fabric_bulk_upload_postExpand allobject
+Body_estimate_my_measurement_api_v1_customer_measurement_me_measurement_estimate_measurement_postExpand allobject
+Body_estimate_my_measurements_from_images_api_v1_customer_measurement_me_measurement_estimate_from_images_postExpand allobject
+Body_estimate_my_size_api_v1_customer_measurement_me_measurement_estimate_size_postExpand allobject
+Body_upload_image_api_v1_media_upload_postExpand allobject
+BookingCreateExpand allobject
+BookingLineItemCreateExpand allobject
+BookingMessageCreateExpand allobject
+BookingPaymentCreateExpand allobject
+BookingShipmentUpdateExpand allobject
+BookingStaffUpdateExpand allobject
+BookingVendorPaymentRequestCreateExpand allobject
+BookingVendorPaymentRequestPatchExpand allobject
+CartCheckoutIntentCreateExpand allobject
+CategoryAllowedStyleEntryExpand allobject
+CategoryAllowedStyleGroupEntryExpand allobject
+CategoryAllowedStyleGroupsPutExpand allobject
+CategoryAllowedStyleOptionEntryExpand allobject
+CategoryAllowedStyleOptionsPutExpand allobject
+CategoryAllowedStylesPutExpand allobject
+CategoryCreateExpand allobject
+CategoryUpdateExpand allobject
+ChatPatchExpand allobject
+CustomerAddressCreateExpand allobject
+CustomerAddressUpdateExpand allobject
+CustomerCartCreateExpand allobject
+CustomerCartUpdateExpand allobject
+CustomerMeasurementCreateExpand allobject
+CustomerMeasurementUpdateExpand allobject
+CustomerWishlistCreateExpand allobject
+FabricCreateExpand allobject
+FabricUpdateExpand allobject
+FaqCreateExpand allobject
+FaqUpdateExpand allobject
+ForgotPasswordRequestExpand allobject
+HTTPValidationErrorExpand allobject
+ImageCreateExpand allobject
+ImageFabricGenerateRequestExpand allobject
+ImageUpdateExpand allobject
+LoginRequestExpand allobject
+MediaDownloadRequestExpand allobject
+MessageCreateExpand allobject
+MessageMarkReadExpand allobject
+MessagePatchExpand allobject
+MetaObjectDetailsExpand allobject
+ProductAllowedStyleEntryExpand allobject
+ProductAllowedStyleGroupEntryExpand allobject
+ProductAllowedStyleGroupsPutExpand allobject
+ProductAllowedStyleOptionEntryExpand allobject
+ProductAllowedStyleOptionsPutExpand allobject
+ProductAllowedStylesPutExpand allobject
+ProductCreateExpand allobject
+ProductRelatedEntryPutExpand allobject
+ProductRelatedPutExpand allobject
+ProductReviewCreateExpand allobject
+ProductReviewUpdateExpand allobject
+ProductUpdateExpand allobject
+ProductVendorPricingCreateExpand allobject
+ProductVendorPricingUpdateExpand allobject
+RegisterRequestExpand allobject
+ResetPasswordRequestExpand allobject
+StyleCreateExpand allobject
+StyleUpdateExpand allobject
+UpdateAuthMeRequestExpand allobject
+UserCategoryCreateExpand allobject
+UserCategoryCreateMeExpand allobject
+UserCategorySelfPatchExpand allobject
+UserCategoryUpdateExpand allobject
+ValidationErrorExpand allobject
+VendorReviewCreateExpand allobject
+VendorReviewUpdateExpand allobject
+VerifyResetTokenRequestExpand allobject

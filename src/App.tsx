@@ -1,0 +1,111 @@
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { AnimatePresence } from "framer-motion";
+import { useEffect } from "react";
+import { ReactLenis, useLenis } from "lenis/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { CartProvider } from "./context/CartContext";
+import SideCart from "./components/SideCart";
+import Home from "./pages/home";
+import AboutUs from "./pages/AboutUs";
+import Collection from "./pages/Collection";
+import Swatches from "./pages/Swatches";
+import BookAppointment from "./pages/BookAppointment";
+import BusinessWear from "./pages/BusinessWear";
+import DetailPage from "./pages/DetailPage";
+import BlogListing from "./pages/BlogListing";
+import BlogDetail from "./pages/BlogDetail";
+import OrderOnline from "./pages/OrderOnline";
+import Cart from "./pages/Cart";
+import Checkout from "./pages/Checkout";
+import ThankYou from "./pages/ThankYou";
+import DashboardLogin from "./pages/dashboard/Login";
+import Dashboard from "./pages/dashboard/Dashboard";
+import DashboardOrders from "./pages/dashboard/Orders";
+import DashboardAppointments from "./pages/dashboard/Appointments";
+import DashboardProducts from "./pages/dashboard/Products";
+import DashboardProductForm from "./pages/dashboard/ProductForm";
+import DashboardCategories from "./pages/dashboard/Categories";
+import ProtectedRoute from "./components/ProtectedRoute";
+import { PageTransition } from "./components/design-system";
+
+gsap.registerPlugin(ScrollTrigger);
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  const lenis = useLenis();
+
+  useEffect(() => {
+    lenis?.scrollTo(0, { immediate: true });
+  }, [pathname, lenis]);
+
+  return null;
+}
+
+function GsapLenisSync() {
+  const lenis = useLenis();
+
+  useEffect(() => {
+    if (!lenis) return;
+
+    const onScroll = () => ScrollTrigger.update();
+    lenis.on("scroll", onScroll);
+    ScrollTrigger.refresh();
+
+    return () => {
+      lenis.off("scroll", onScroll);
+      ScrollTrigger.getAll().forEach((t) => t.kill());
+    };
+  }, [lenis]);
+
+  return null;
+}
+
+function AnimatedRoutes() {
+  const location = useLocation();
+
+  return (
+    <AnimatePresence mode="wait">
+      <Routes location={location} key={location.pathname}>
+        <Route path="/" element={<PageTransition><Home /></PageTransition>} />
+        <Route path="/about" element={<PageTransition><AboutUs /></PageTransition>} />
+        <Route path="/category/:gender" element={<PageTransition><Collection /></PageTransition>} />
+        <Route path="/category/:gender/:categorySlug" element={<PageTransition><BusinessWear /></PageTransition>} />
+        <Route path="/swatches" element={<PageTransition><Swatches /></PageTransition>} />
+        <Route path="/enquire-now" element={<PageTransition><BookAppointment /></PageTransition>} />
+        <Route path="/detail-page/:slug" element={<PageTransition><DetailPage /></PageTransition>} />
+        <Route path="/blog-listing" element={<PageTransition><BlogListing /></PageTransition>} />
+        <Route path="/blog-detail" element={<PageTransition><BlogDetail /></PageTransition>} />
+        <Route path="/order-online" element={<PageTransition><OrderOnline /></PageTransition>} />
+        <Route path="/cart" element={<PageTransition><Cart /></PageTransition>} />
+        <Route path="/checkout" element={<PageTransition><Checkout /></PageTransition>} />
+        <Route path="/thank-you" element={<PageTransition><ThankYou /></PageTransition>} />
+        <Route path="/dashboard/login" element={<DashboardLogin />} />
+        <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+        <Route path="/dashboard/orders" element={<ProtectedRoute><DashboardOrders /></ProtectedRoute>} />
+        <Route path="/dashboard/appointments" element={<ProtectedRoute><DashboardAppointments /></ProtectedRoute>} />
+        <Route path="/dashboard/products" element={<ProtectedRoute><DashboardProducts /></ProtectedRoute>} />
+        <Route path="/dashboard/products/new" element={<ProtectedRoute><DashboardProductForm /></ProtectedRoute>} />
+        <Route path="/dashboard/products/:id/edit" element={<ProtectedRoute><DashboardProductForm /></ProtectedRoute>} />
+        <Route path="/dashboard/categories" element={<ProtectedRoute><DashboardCategories /></ProtectedRoute>} />
+      </Routes>
+    </AnimatePresence>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <CartProvider>
+        <ReactLenis root>
+          <ScrollToTop />
+          <GsapLenisSync />
+          <SideCart />
+          <AnimatedRoutes />
+        </ReactLenis>
+      </CartProvider>
+    </BrowserRouter>
+  );
+}
+
+export default App;

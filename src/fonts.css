@@ -1,0 +1,29 @@
+@font-face {
+  font-family: "EditorsNote";
+  src: url("./fonts/EditorsNote-Light-iF664322be5b734.otf")
+    format("opentype");
+  font-weight: 300;
+}
+
+@font-face {
+  font-family: "EditorsNote";
+  src: url("./fonts/EditorsNote-LightItalic-iF664322be6092b.otf")
+    format("opentype");
+  font-weight: 300;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "EditorsNote";
+  src: url("./fonts/EditorsNote-Thin-iF664322be7fa2e.otf")
+    format("opentype");
+  font-weight: 200;
+}
+
+@font-face {
+  font-family: "EditorsNote";
+  src: url("./fonts/EditorsNote-Italic-iF664322be57316.otf")
+    format("opentype");
+  font-weight: 400;
+  font-style: italic;
+}
