@@ -484,17 +484,17 @@
   .mobile-menu-sidebar {
     position: fixed;
     top: 0;
-    right: 0;
+    left: 0;
     z-index: 90;
     display: flex;
     width: min(84vw, 340px);
     height: 100vh;
     flex-direction: column;
-    background: var(--color-paper-cool);
+    background: #ffffff;
     color: var(--color-ink);
     padding: 1.25rem;
-    box-shadow: -24px 0 60px rgb(0 0 0 / 0.18);
-    transform: translateX(100%);
+    box-shadow: 24px 0 60px rgb(0 0 0 / 0.18);
+    transform: translateX(-100%);
     transition: transform 260ms ease;
   }
 
@@ -561,6 +561,11 @@
 }
 
 @media (max-width: 767px) {
+  .heading-h2 {
+    font-size: 42px !important;
+    line-height: 50px;
+  }
+
   .container-page,
   .container-wide {
     width: min(100% - 24px, 100%);

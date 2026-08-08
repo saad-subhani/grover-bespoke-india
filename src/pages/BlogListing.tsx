@@ -8,6 +8,7 @@ import menCasual from "../assets/men1.jpg";
 import officeWear from "../assets/model2.jpg";
 import fabricCloseup from "../assets/cloth3.png";
 import streetStyle from "../assets/client1.jpg";
+import { usePageMeta } from "../lib/usePageMeta";
 import tailoringHands from "../assets/tailor1.png";
 import sketching from "../assets/tailor2.png";
 import formalSuit from "../assets/suit1.jpg";
@@ -63,6 +64,10 @@ const posts = [
 ];
 
 export default function BlogListing() {
+  usePageMeta(
+    "Fashion Insights | Grover Bespoke Blog",
+    "More than 100+ pulse insights about trending fashion, styling tips and bespoke tailoring guides from Grover Bespoke."
+  );
   return (
     <PageShell>
       <div className="bg-paper-cool">

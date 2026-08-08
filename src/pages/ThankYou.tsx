@@ -3,8 +3,10 @@ import { Check, Home, Package } from "lucide-react";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import { PageHeader, PageShell } from "../components/design-system";
+import { usePageMeta } from "../lib/usePageMeta";
 
 export default function ThankYou() {
+  usePageMeta("Thank You | Grover Bespoke", "Thank you for choosing Grover Bespoke. We will be in touch with you shortly.");
   const { state } = useLocation();
   const navigate = useNavigate();
   const ref = state?.reference as string | undefined;

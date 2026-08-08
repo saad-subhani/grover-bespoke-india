@@ -33,18 +33,34 @@ function Navbar({ variant = "dark" }: NavbarProps) {
       variants={motionVariants.fadeUp}
       initial="hidden"
       animate="show"
-      className={cn("relative z-10 py-5", isLight ? "text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]" : "text-ink")}
+      className={cn("relative z-50 py-5", isLight ? "text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]" : "text-ink")}
     >
       <Container size="wide" className="flex items-center justify-between gap-6">
-        <Link to="/" aria-label="Grover Bespoke home">
-          <img
-            src={logo}
-            alt="Grover Bespoke"
-            className="h-9 w-auto object-contain md:h-10"
-          />
-        </Link>
+        
+        {/* HAMBURGER - Mobile Left */}
+        <button
+          type="button"
+          className="mobile-menu-button order-1 lg:hidden"
+          aria-label="Open menu"
+          aria-expanded={isMenuOpen}
+          onClick={() => setIsMenuOpen(true)}
+        >
+          <img src={hamburger} alt="" aria-hidden="true" className={isLight ? "invert brightness-0" : ""} />
+        </button>
 
-        <ul className="hidden items-center gap-7 lg:flex">
+        {/* LOGO - Mobile Center, Desktop Left */}
+        <div className="order-2 flex-1 flex justify-center lg:order-1 lg:flex-none lg:justify-start">
+          <Link to="/" aria-label="Grover Bespoke home">
+            <img
+              src={logo}
+              alt="Grover Bespoke"
+              className="h-9 w-auto object-contain md:h-10"
+            />
+          </Link>
+        </div>
+
+        {/* DESKTOP NAV - Desktop Center/Right */}
+        <ul className="hidden items-center gap-7 lg:flex lg:order-2">
           {navItems.map((item) => (
             <motion.li
               key={item.label}
@@ -57,10 +73,11 @@ function Navbar({ variant = "dark" }: NavbarProps) {
           ))}
         </ul>
 
+        {/* CART - Mobile Right, Desktop Right */}
         <button
           type="button"
           onClick={openSideCart}
-          className={`relative ${isLight ? "text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]" : "text-ink"}`}
+          className={`relative order-3 lg:hidden ${isLight ? "text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]" : "text-ink"}`}
           aria-label="Open cart"
         >
           <ShoppingBag className="h-5 w-5" strokeWidth={1.5} />
@@ -71,23 +88,16 @@ function Navbar({ variant = "dark" }: NavbarProps) {
           )}
         </button>
 
+        {/* ENQUIRE NOW - Hidden on small screens */}
         <Button
           as={Link}
           to="/enquire-now"
           variant={isLight ? "lightOutline" : "outline"}
+          className="hidden sm:inline-flex lg:order-4 order-4"
         >
           Enquire Now
         </Button>
 
-        <button
-          type="button"
-          className="mobile-menu-button lg:hidden"
-          aria-label="Open menu"
-          aria-expanded={isMenuOpen}
-          onClick={() => setIsMenuOpen(true)}
-        >
-          <img src={hamburger} alt="" aria-hidden="true" />
-        </button>
       </Container>
 
       <div className={cn("mobile-menu-overlay lg:hidden", isMenuOpen && "is-open")} onClick={() => setIsMenuOpen(false)} />

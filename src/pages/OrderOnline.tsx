@@ -13,6 +13,7 @@ import men from "../assets/men.png";
 import shirts from "../assets/shirts.png";
 import suits from "../assets/suits.png";
 import teleBooking from "../assets/tele-booking.png";
+import { usePageMeta } from "../lib/usePageMeta";
 import trouser from "../assets/trouser.png";
 import tuxedos from "../assets/tuxedos.png";
 import womenOvercoat from "../assets/women-overcoat.png";
@@ -76,6 +77,10 @@ function CheckBadge() {
 
 export default function OrderOnline() {
   const [firstName, setFirstName] = useState("");
+  usePageMeta(
+    "Order Online | Grover Bespoke",
+    "Order bespoke tailored clothing online at Grover Bespoke. Tell us your measurements and preferences - we craft a perfect fit for you."
+  );
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [contactNumber, setContactNumber] = useState("");

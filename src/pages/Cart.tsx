@@ -4,9 +4,11 @@ import { useCart } from "../context/CartContext";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import { PageHeader, PageShell } from "../components/design-system";
+import { usePageMeta } from "../lib/usePageMeta";
 
 export default function Cart() {
   const { items, subtotal, updateQuantity, removeItem } = useCart();
+  usePageMeta("Shopping Cart | Grover Bespoke", "Review the bespoke items in your shopping cart before checkout at Grover Bespoke.");
 
   if (items.length === 0) {
     return (

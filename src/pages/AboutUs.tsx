@@ -17,6 +17,7 @@ import scatter4 from "../assets/about/Mask group (6).png";
 import buttonCenter from "../assets/button.png";
 import BookingSection from "../components/BookingSection";
 import { useParallax } from "../components/useParallax";
+import { usePageMeta } from "../lib/usePageMeta";
 
 const message = `"Grover was founded on a simple belief good clothing truly changes how you feel. we remain committed to creating pieces that fit well, feel right, and stand the test of time."`;
 
@@ -29,6 +30,10 @@ const slides = [
 export default function AboutUs() {
   const [activeAccordion, setActiveAccordion] = useState<number | null>(0);
   const [currentSlide, setCurrentSlide]       = useState(0);
+  usePageMeta(
+    "About Us | Grover Bespoke",
+    "Grover was founded on a simple belief - good clothing truly changes how you feel. Learn about our story, our founder and our bespoke tailoring approach."
+  );
 
   const rootsTailorContainerRef = useRef<HTMLDivElement>(null);
   const rootsTailorRef = useRef<HTMLDivElement>(null);

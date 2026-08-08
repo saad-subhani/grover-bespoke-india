@@ -37,9 +37,14 @@ import cloth4 from "../assets/cloth4.png"
 
 import BookingSection from "../components/BookingSection";
 import Footer from "../components/footer";
+import { usePageMeta } from "../lib/usePageMeta";
 
 export default function Home() {
   const [showPreloader, setShowPreloader] = useState(true)
+  usePageMeta(
+    "Grover Bespoke | Custom Tailoring & Bespoke Clothing",
+    "Grover Bespoke - custom tailored suits, blazers, ethnic wear and formal clothing for men and women. Premium fabrics, bespoke fits and a simple appointment process."
+  )
 
   const craftsmanshipRef = useRef<HTMLElement>(null)
   const { scrollYProgress: craftScroll } = useScroll({
@@ -241,7 +246,7 @@ export default function Home() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 1, ease: "easeOut" }}
-            className="relative h-[620px] w-full overflow-hidden"
+            className="relative h-[620px] w-full overflow-hidden order-2 lg:order-1"
           >
             <div 
               ref={whoWeAreImgRef}
@@ -255,15 +260,17 @@ export default function Home() {
             </div>
           </motion.div>
 
-          {/* Right Content */}
+          {/* Right Content Wrapper */}
+          <div className="contents lg:block lg:order-2 max-w-[700px]">
+            
+            {/* Heading Block */}
             <motion.div
               initial={{ opacity: 0, x: 50 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 1, ease: "easeOut" }}
-              className="max-w-[700px]"
+              className="order-1 lg:order-none text-center lg:text-left"
             >
-
               {/* SMALL LABEL */}
               <motion.p
                 initial={{ opacity: 0, y: 10 }}
@@ -272,11 +279,8 @@ export default function Home() {
                 transition={{ duration: 0.6, delay: 0.3 }}
                 className="
                   mb-[12px]
-
                   text-[14px] 
-
                   tracking-[0.20em]
-
                   text-[#8f8f8f]
                 "
                 style={{
@@ -299,7 +303,16 @@ export default function Home() {
                 <br />
                 <span className="italic">Style. Since 1962</span>
               </motion.h2>
+            </motion.div>
 
+            {/* Paragraphs and Button Block */}
+            <motion.div
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
+              className="order-3 lg:order-none text-center lg:text-left"
+            >
               {/* PARAGRAPH 1 */}
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
@@ -308,16 +321,12 @@ export default function Home() {
                 transition={{ duration: 0.8, delay: 0.6 }}
                 className="
                   mt-[20px]
-
                   max-w-[700px]
-
                   text-[14px]
-
                   leading-[1.8]
-
                   tracking-[-0.03em]
-
                   text-[#8f8f8f]
+                  mx-auto lg:mx-0
                 "
                 style={{
                   fontFamily: "Open Sans",
@@ -337,16 +346,12 @@ export default function Home() {
                 transition={{ duration: 0.8, delay: 0.7 }}
                 className="
                   mt-[20px]
-
                   max-w-[720px]
-
                   text-[14px]
-
                   leading-[2]
-
                   tracking-[-0.06em]
-
                   text-[#8f8f8f]
+                  mx-auto lg:mx-0
                 "
                 style={{
                   fontFamily: "Open Sans",
@@ -356,25 +361,26 @@ export default function Home() {
                 Established in the year 1962, Grover has nearly six decades of experience of dressing with finesse to its credit. A Brainchild of RS Grover, this tailoring house changed the face of fine clothing. The reigns of the brand were taken over by O P grover and then eventually by Yogesh grover (Bobby Grover), who took the legacy several miles forward. Today, Grover is a complete brand in itself that personifies class & Style.
               </motion.p>
 
-            {/* BUTTON */}
-            <motion.button
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-300px" }}
-              transition={{ duration: 0.8, delay: 2.0 }}
+              {/* BUTTON */}
+              <motion.button
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.8, delay: 0.9 }}
                 whileHover={{
                   scale: 1.03,
                   backgroundColor: "black",
                   color: "white",
                 }}
                 whileTap={{ scale: 0.97 }}
-                className="button-base button-outline mt-[25px]"
+                className="button-base button-outline mt-[25px] mx-auto lg:mx-0"
               >
-                More About Us
+                Explore Craft
               </motion.button>
 
             </motion.div>
-              </div>
+          </div>
+        </div>
       </section>
       
       <div className="bg-[#fdfbf8] px-6 py-16 lg:px-12">
@@ -732,92 +738,64 @@ export default function Home() {
       </p>
 
     {/* Gallery Layout */}
-      <div className="mt-20 grid grid-cols-1 gap-4 lg:grid-cols-4">
+      <div className="mt-20 grid grid-cols-2 gap-2 sm:gap-4 lg:grid-cols-4 lg:grid-rows-2">
 
-        {/* LEFT LARGE IMAGE */}
-        <div
-          className="lg:col-span-1 h-[760px] overflow-hidden"
-        >
-
+        {/* LEFT LARGE IMAGE (Top Right on Mobile, Left on Desktop) */}
+        <div className="col-start-2 row-span-2 row-start-1 lg:col-start-1 lg:row-start-1 h-full min-h-[400px] lg:h-[760px] overflow-hidden">
           <img
             src={men3}
             alt="Women Suit"
             className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
           />
-
         </div>
 
-        {/* CENTER GRID */}
-        <div className="grid grid-cols-2 gap-4 lg:col-span-2">
-
-          {/* TOP LEFT */}
-          <div
-            className="h-[370px] overflow-hidden"
-          >
-
-            <img
-              src={men4}
-              alt="men suit"
-              className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
-            />
-
-          </div>
-
-          {/* TOP RIGHT */}
-          <div
-            className="h-[370px] overflow-hidden"
-          >
-
-            <img
-              src={men6}
-              alt="men suit"
-              className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
-            />
-
-          </div>
-
-          {/* BOTTOM LEFT */}
-          <div
-            className="h-[370px] overflow-hidden"
-          >
-
-            <img
-              src={men2}
-              alt="men suit"
-              className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
-            />
-
-          </div>
-
-          {/* BOTTOM RIGHT */}
-          <div
-            className="h-[370px] overflow-hidden"
-          >
-
-            <img
-              src={men5}
-              alt="men suit"
-              className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
-            />
-
-          </div>
-
+        {/* TOP LEFT (Top Left on Mobile, Center Top Left on Desktop) */}
+        <div className="col-start-1 row-start-1 lg:col-start-2 lg:row-start-1 h-[240px] sm:h-[300px] lg:h-[370px] overflow-hidden">
+          <img
+            src={men4}
+            alt="men suit"
+            className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
+          />
         </div>
 
-        {/* RIGHT LARGE IMAGE */}
-        <div
-          className="lg:col-span-1 h-[760px] overflow-hidden"
-        >
+        {/* TOP RIGHT (Middle Left on Mobile, Center Top Right on Desktop) */}
+        <div className="col-start-1 row-start-2 lg:col-start-3 lg:row-start-1 h-[240px] sm:h-[300px] lg:h-[370px] overflow-hidden">
+          <img
+            src={men6}
+            alt="men suit"
+            className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
+          />
+        </div>
 
+        {/* RIGHT LARGE IMAGE (Bottom Left on Mobile, Right on Desktop) */}
+        <div className="col-start-1 row-span-2 row-start-3 lg:col-start-4 lg:row-start-1 lg:row-span-2 h-full min-h-[400px] lg:h-[760px] overflow-hidden">
           <img
             src={men1}
             alt="men suit"
             className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
           />
+        </div>
 
+        {/* BOTTOM LEFT (Bottom Right 1 on Mobile, Center Bottom Left on Desktop) */}
+        <div className="col-start-2 row-start-3 lg:col-start-2 lg:row-start-2 h-[240px] sm:h-[300px] lg:h-[370px] overflow-hidden">
+          <img
+            src={men2}
+            alt="men suit"
+            className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
+          />
+        </div>
+
+        {/* BOTTOM RIGHT (Bottom Right 2 on Mobile, Center Bottom Right on Desktop) */}
+        <div className="col-start-2 row-start-4 lg:col-start-3 lg:row-start-2 h-[240px] sm:h-[300px] lg:h-[370px] overflow-hidden">
+          <img
+            src={men5}
+            alt="men suit"
+            className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
+          />
         </div>
 
       </div>
+
 
       {/* Button */}
       <div className="mt-16 flex justify-center">
@@ -907,89 +885,60 @@ export default function Home() {
       </p>
 
       {/* Gallery Layout */}
-      <div className="mt-20 grid grid-cols-1 gap-4 lg:grid-cols-4">
+      <div className="mt-20 grid grid-cols-2 gap-2 sm:gap-4 lg:grid-cols-4 lg:grid-rows-2">
 
-        {/* LEFT LARGE IMAGE */}
-        <div
-          className="lg:col-span-1 h-[760px] overflow-hidden"
-        >
-
+        {/* LEFT LARGE IMAGE (Top Right on Mobile, Left on Desktop) */}
+        <div className="col-start-2 row-span-2 row-start-1 lg:col-start-1 lg:row-start-1 h-full min-h-[400px] lg:h-[760px] overflow-hidden">
           <img
             src={women6}
             alt="Women Suit"
             className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
           />
-
-         </div>
-
-        {/* CENTER GRID */}
-        <div className="grid grid-cols-2 gap-4 lg:col-span-2">
-
-          {/* TOP LEFT */}
-          <div
-            className="h-[370px] overflow-hidden"
-          >
-
-            <img
-              src={women4}
-              alt="Women Suit"
-              className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
-            />
-
-          </div>
-
-          {/* TOP RIGHT */}
-          <div
-            className="h-[370px] overflow-hidden"
-          >
-
-            <img
-              src={women2}
-              alt="Women Suit"
-              className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
-            />
-
-          </div>
-
-          {/* BOTTOM LEFT */}
-          <div
-            className="h-[370px] overflow-hidden"
-          >
-
-            <img
-              src={women3}
-              alt="Women Suit"
-              className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
-            />
-
-          </div>
-
-          {/* BOTTOM RIGHT */}
-          <div
-            className="h-[370px] overflow-hidden"
-          >
-
-            <img
-              src={women1}
-              alt="Women Suit"
-              className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
-            />
-
-          </div>
-
         </div>
 
-        {/* RIGHT LARGE IMAGE */}
-        <div
-          className="lg:col-span-1 h-[760px] overflow-hidden"
-        >
+        {/* TOP LEFT (Top Left on Mobile, Center Top Left on Desktop) */}
+        <div className="col-start-1 row-start-1 lg:col-start-2 lg:row-start-1 h-[240px] sm:h-[300px] lg:h-[370px] overflow-hidden">
+          <img
+            src={women4}
+            alt="Women Suit"
+            className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
+          />
+        </div>
 
+        {/* TOP RIGHT (Middle Left on Mobile, Center Top Right on Desktop) */}
+        <div className="col-start-1 row-start-2 lg:col-start-3 lg:row-start-1 h-[240px] sm:h-[300px] lg:h-[370px] overflow-hidden">
+          <img
+            src={women2}
+            alt="Women Suit"
+            className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
+          />
+        </div>
+
+        {/* RIGHT LARGE IMAGE (Bottom Left on Mobile, Right on Desktop) */}
+        <div className="col-start-1 row-span-2 row-start-3 lg:col-start-4 lg:row-start-1 lg:row-span-2 h-full min-h-[400px] lg:h-[760px] overflow-hidden">
           <img
             src={women5}
             alt="Women Suit"
             className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
           />
+        </div>
 
+        {/* BOTTOM LEFT (Bottom Right 1 on Mobile, Center Bottom Left on Desktop) */}
+        <div className="col-start-2 row-start-3 lg:col-start-2 lg:row-start-2 h-[240px] sm:h-[300px] lg:h-[370px] overflow-hidden">
+          <img
+            src={women3}
+            alt="Women Suit"
+            className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
+          />
+        </div>
+
+        {/* BOTTOM RIGHT (Bottom Right 2 on Mobile, Center Bottom Right on Desktop) */}
+        <div className="col-start-2 row-start-4 lg:col-start-3 lg:row-start-2 h-[240px] sm:h-[300px] lg:h-[370px] overflow-hidden">
+          <img
+            src={women1}
+            alt="Women Suit"
+            className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
+          />
         </div>
 
       </div>
@@ -1054,7 +1003,7 @@ export default function Home() {
     >
 
       {/* Left Content */}
-      <div className="ml-20">
+      <div className="w-full text-center md:w-auto md:text-left md:ml-20">
 
         <p className="mb-4 text-sm font-[700] text-gray-500 text[18px] leading-[15px] tracking-[0%]">
           Let’s Explore
@@ -1075,7 +1024,7 @@ export default function Home() {
       <motion.button
         whileHover={{ scale: 1.05, backgroundColor: "black", color: "white" }}
         whileTap={{ scale: 0.95 }}
-        className="button-base button-outline"
+        className="button-base button-outline hidden md:block"
       >
         Explore Collections
       </motion.button>
@@ -1407,31 +1356,34 @@ export default function Home() {
           review: "A masterpiece of tailoring. The fabric quality and the precision of the cut are beyond anything I've experienced before."
         }
       ]).map((client, idx) => (
-        <div key={idx} className="w-[500px] flex-shrink-0 pr-[18px]">
-          <div className="relative overflow-hidden group/card h-[640px]">
+        <div key={idx} className="w-[85vw] md:w-[500px] flex-shrink-0 pr-[18px]">
+          <div className="relative overflow-hidden group/card aspect-square md:aspect-auto md:h-[640px]">
             
             {/* BACKGROUND IMAGE */}
             <img
               src={client.img}
               alt="Client"
-              className="h-full w-full object-cover object-center transition-all duration-300 group-hover/card:grayscale"
+              className="h-full w-full object-cover object-center transition-all duration-300 grayscale md:grayscale-0 md:group-hover/card:grayscale"
             />
 
             {/* HOVER REVIEW BOX */}
-            <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-150 group-hover/card:opacity-100 bg-black/10">
+            <div className="absolute inset-0 flex items-center justify-center opacity-100 md:opacity-0 transition-opacity duration-150 md:group-hover/card:opacity-100 bg-black/10">
               <div
                 className="
-                  h-[70%]
-                  w-[78%]
+                  h-[85%]
+                  w-[85%]
+                  md:h-[70%]
+                  md:w-[78%]
                   bg-[#ffffff]
-                  px-[22px]
-                  py-[40px]
+                  p-[15px]
+                  md:px-[22px]
+                  md:py-[40px]
                   text-center
                   flex items-center justify-center
                 "
               >
                 <p
-                  className="text-[16px] leading-[1.80] italic text-[#666666]"
+                  className="text-[13px] md:text-[16px] leading-[1.6] md:leading-[1.80] italic text-[#666666]"
                   style={{ fontFamily: "Open Sans", fontWeight: 600 }}
                 >
                   "{client.review}"
@@ -1461,7 +1413,7 @@ export default function Home() {
 
 {/* FABRIC SWATCHES SECTION */}
 
-<section className="bg-[#f8f8f8] py-32 overflow-hidden">
+<section className="bg-[#f8f8f8] py-32 overflow-hidden flex flex-col">
 
   <div className="mx-auto max-w-7xl px-6 text-center">
 
@@ -1504,7 +1456,7 @@ export default function Home() {
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.8, delay: 0.4 }}
+        transition={{ duration: 0.8, delay: 0.6 }}
         className="mx-auto mt-6 max-w-2xl text-center text-lg text-[#8f8f8f] tracking-[-0.03em] font-[600] text-[15px] leading-[1.7]"
         style={{
           fontFamily: "open sans",
@@ -1516,27 +1468,10 @@ export default function Home() {
         the perfect texture, color, and quality.
       </motion.p>
 
-    {/* Button */}
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.8, delay: 0.6 }}
-      className="mt-10"
-    >
-      <motion.button
-        whileHover={{ scale: 1.05, backgroundColor: "black", color: "white" }}
-        whileTap={{ scale: 0.95 }}
-        className="button-base button-outline"
-      >
-        View All
-      </motion.button>
-    </motion.div>
-
   </div>
 
   {/* FABRIC SWATCH SLIDER */}
-  <div className="mt-[90px] overflow-hidden w-full relative">
+  <div className="mt-[90px] overflow-hidden w-full relative order-2 md:order-3">
     <div className="animate-marquee items-center py-10">
       {[
         { src: cloth2, w: "w-[350px]" },
@@ -1574,6 +1509,23 @@ export default function Home() {
       ))}
     </div>
   </div>
+
+  {/* Button */}
+  <motion.div
+    initial={{ opacity: 0, y: 20 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.8, delay: 0.6 }}
+    className="mt-10 flex justify-center order-3 md:order-2"
+  >
+    <motion.button
+      whileHover={{ scale: 1.05, backgroundColor: "black", color: "white" }}
+      whileTap={{ scale: 0.95 }}
+      className="button-base button-outline"
+    >
+      View All
+    </motion.button>
+  </motion.div>
 </section>
 
 {/* BOOK APPOINTMENT SECTION */}

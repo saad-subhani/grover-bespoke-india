@@ -12,12 +12,17 @@ import Footer from '../components/footer'
 import BookingSection from '../components/BookingSection'
 import ScrollNowBtn from '../components/ScrollNowBtn'
 import { fetchCategories, genderSlugToDb, type Category } from '../services/api'
+import { usePageMeta } from '../lib/usePageMeta'
 
 const Collection = () => {
   const { gender: genderSlug } = useParams<{ gender: string }>()
   const dbGender = genderSlugToDb(genderSlug || "")
   const gender = dbGender || ""
   const genderLabel = genderSlug === "men" ? "Men" : genderSlug === "women" ? "Women" : ""
+  usePageMeta(
+    genderLabel ? `${genderLabel} Collections | Grover Bespoke` : "Collections | Grover Bespoke",
+    `Explore ${genderLabel || "our"} collections of bespoke tailored clothing and formal wear crafted for ${genderLabel?.toLowerCase() || "you"}.`
+  )
   const invalidGender = genderSlug && !dbGender
   const [categories, setCategories] = useState<Category[]>([])
   const [loading, setLoading] = useState(true)

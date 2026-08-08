@@ -13,6 +13,7 @@ import group480957125 from "../assets/Group 480957125.png";
 import maskGroup from "../assets/Mask group.png";
 import blogOne from "../assets/men1.jpg";
 import blogTwo from "../assets/model2.jpg";
+import { usePageMeta } from "../lib/usePageMeta";
 import blogThree from "../assets/cloth3.png";
 
 const relatedProducts = [
@@ -101,6 +102,10 @@ export default function BlogDetail() {
   const heroContainerRef = useRef<HTMLDivElement>(null);
   const heroImgRef = useRef<HTMLDivElement>(null);
   useParallax(heroContainerRef, [{ ref: heroImgRef }]);
+  usePageMeta(
+    "What is a Semi Formal Dress Code? | Grover Bespoke",
+    "What is a semi formal dress code? outfit ideas & style tips. Discover how to look polished and stylish while keeping a relaxed modern appearance."
+  );
 
   const middleContainerRef = useRef<HTMLDivElement>(null);
   const middleImgRef = useRef<HTMLDivElement>(null);

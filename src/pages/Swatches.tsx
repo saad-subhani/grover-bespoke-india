@@ -9,6 +9,7 @@ import FabricCategories from '../components/FabricCategories'
 import BookingSection from '../components/BookingSection'
 import { useParallax } from '../components/useParallax'
 import Footer from '../components/footer'
+import { usePageMeta } from '../lib/usePageMeta'
 
 const HexaButton = () => {
     return (
@@ -25,6 +26,10 @@ const Swatches = () => {
     const bannerSectionRef = useRef<HTMLDivElement>(null)
     const bannerImgRef = useRef<HTMLDivElement>(null)
     useParallax(bannerSectionRef, [{ ref: bannerImgRef }])
+    usePageMeta(
+        "Sample Swatches | Grover Bespoke",
+        "Explore our premium fabric swatches to discover the perfect texture, color and quality for your bespoke garment."
+    )
 
     return (
         <div className="relative overflow-hidden">

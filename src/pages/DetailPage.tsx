@@ -8,12 +8,17 @@ import RelatedProducts from "../components/RelatedProducts";
 import { Breadcrumb } from "../components/design-system";
 import { fetchProductBySlug, type ProductDetail } from "../services/api";
 import { useCart } from "../context/CartContext";
+import { usePageMeta } from "../lib/usePageMeta";
 
 export default function DetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const [product, setProduct] = useState<ProductDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  usePageMeta(
+    product ? `${product.name} | Grover Bespoke` : "Product | Grover Bespoke",
+    product ? `Explore ${product.name} at Grover Bespoke - premium materials and a custom fit made for you.` : undefined
+  );
   const [openSections, setOpenSections] = useState<string[]>(["Description", "Materials"]);
   const [selectedColor, setSelectedColor] = useState<number | null>(null);
   const [selectedSize, setSelectedSize] = useState<number | null>(null);

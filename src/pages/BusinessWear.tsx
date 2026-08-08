@@ -8,6 +8,7 @@ import { Button, PageHeader, PageShell, Section, Stagger, motionVariants } from 
 import { useParallax } from "../components/useParallax";
 import { fetchProducts, fetchCategoryBySlug, genderSlugToDb, genderDbToSlug, type ProductListItem, type Category } from "../services/api";
 import featureImage from "../assets/image 261.png";
+import { usePageMeta } from "../lib/usePageMeta";
 
 function ProductGrid({ products, prefix = "" }: { products: ProductListItem[]; prefix?: string }) {
   return (
@@ -52,6 +53,10 @@ export default function BusinessWear() {
 
   const dbGender = genderSlugToDb(genderSlug || "");
   const genderLabel = genderSlug === "men" ? "Men" : genderSlug === "women" ? "Women" : "";
+  usePageMeta(
+    category ? `${category.name} | Grover Bespoke` : "Collections | Grover Bespoke",
+    category ? `Shop bespoke ${category.name.toLowerCase()} tailored for ${genderLabel?.toLowerCase() || "you"} at Grover Bespoke.` : undefined
+  );
 
   useEffect(() => {
     let cancelled = false;

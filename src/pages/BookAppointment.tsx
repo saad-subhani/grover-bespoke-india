@@ -7,6 +7,7 @@ import BookingSection from "../components/BookingSection";
 import Footer from "../components/footer";
 import { Card, PageHeader, PageShell, motionVariants, motionViewport } from "../components/design-system";
 import { submitEnquiry } from "../services/api";
+import { usePageMeta } from "../lib/usePageMeta";
 
 const days = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 const dates = [
@@ -45,6 +46,10 @@ const contactRows = [
 
 export default function BookAppointment() {
   const [selectedDate, setSelectedDate] = useState<string>("10");
+  usePageMeta(
+    "Book Appointment | Grover Bespoke",
+    "A better fit starts with a simple step. Book a bespoke tailoring appointment at Grover Bespoke Khan Market or Aerocity, New Delhi."
+  );
   const [selectedTime, setSelectedTime] = useState<string>("02:00 PM");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");

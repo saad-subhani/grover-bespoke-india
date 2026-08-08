@@ -57,7 +57,7 @@ export default function BookingSection() {
                 centered
                 className="booking-cta-header"
                 eyebrow="Book Your Appointment"
-                title={<><span className="booking-cta-title-main">A better fit starts</span><br /> <span>with <span className="italic">a simple step.</span></span></>}
+                title={<><span className="booking-cta-title-main">A better fit starts</span><br className="hidden md:block" /> <span>with <span className="italic">a simple step.</span></span></>}
               />
             </motion.div>
             <motion.p

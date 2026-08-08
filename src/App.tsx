@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CartProvider } from "./context/CartContext";
 import SideCart from "./components/SideCart";
+import FloatingCart from "./components/FloatingCart";
 import Home from "./pages/home";
 import AboutUs from "./pages/AboutUs";
 import Collection from "./pages/Collection";
@@ -101,6 +102,7 @@ function App() {
           <ScrollToTop />
           <GsapLenisSync />
           <SideCart />
+          <FloatingCart />
           <AnimatedRoutes />
         </ReactLenis>
       </CartProvider>

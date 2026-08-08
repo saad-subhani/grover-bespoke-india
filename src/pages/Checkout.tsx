@@ -6,8 +6,10 @@ import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import { PageHeader, Field, PageShell } from "../components/design-system";
 import { submitCheckout } from "../services/api";
+import { usePageMeta } from "../lib/usePageMeta";
 
 export default function Checkout() {
+  usePageMeta("Checkout | Grover Bespoke", "Complete your bespoke order securely at Grover Bespoke.");
   const { items, subtotal, clearCart } = useCart();
   const navigate = useNavigate();
 
