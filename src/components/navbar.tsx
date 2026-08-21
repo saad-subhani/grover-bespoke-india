@@ -1,11 +1,11 @@
 import { motion } from "framer-motion"
 import { Link } from "react-router-dom";
-import { X, ShoppingBag } from "lucide-react";
+import { X, ShoppingBag, User } from "lucide-react";
 import { useState } from "react";
 import lightLogo from "../assets/Logo white.png";
 import blackLogo from "../assets/Store logo black.png";
 import hamburger from "../assets/hamburger.png";
-import { Button, Container, motionVariants } from "./design-system";
+import { Container, motionVariants } from "./design-system";
 import { cn } from "../lib/cn";
 import { useCart } from "../context/CartContext";
 
@@ -26,6 +26,7 @@ function Navbar({ variant = "dark" }: NavbarProps) {
     { label: "Blog", to: "/blog-listing" },
     { label: "Order Online", to: "/order-online" },
     { label: "Sample Swatches", to: "/swatches" },
+    { label: "Enquire Now", to: "/enquire-now" },
   ];
 
   return (
@@ -66,37 +67,37 @@ function Navbar({ variant = "dark" }: NavbarProps) {
               key={item.label}
               whileHover="hover"
               variants={motionVariants.navItem}
-              className="text-sm font-semibold leading-none transition"
+              className="text-[11px] font-semibold uppercase leading-none tracking-wider transition"
             >
               <Link to={item.to}>{item.label}</Link>
             </motion.li>
           ))}
         </ul>
 
-        {/* CART - Mobile Right, Desktop Right */}
-        <button
-          type="button"
-          onClick={openSideCart}
-          className={`relative order-3 lg:hidden ${isLight ? "text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]" : "text-ink"}`}
-          aria-label="Open cart"
-        >
-          <ShoppingBag className="h-5 w-5" strokeWidth={1.5} />
-          {itemCount > 0 && (
-            <span className="absolute -right-2 -top-2 flex h-4 w-4 items-center justify-center rounded-full bg-black text-[10px] font-bold text-white">
-              {itemCount}
-            </span>
-          )}
-        </button>
-
-        {/* ENQUIRE NOW - Hidden on small screens */}
-        <Button
-          as={Link}
-          to="/enquire-now"
-          variant={isLight ? "lightOutline" : "outline"}
-          className="hidden sm:inline-flex lg:order-4 order-4"
-        >
-          Enquire Now
-        </Button>
+        {/* CART & USER ICONS */}
+        <div className="relative flex items-center gap-3 rounded-full bg-white px-4 py-2 shadow-sm order-3 lg:order-4">
+          <button
+            type="button"
+            onClick={openSideCart}
+            className="relative text-ink"
+            aria-label="Open cart"
+          >
+            <ShoppingBag className="h-5 w-5" strokeWidth={1.5} />
+            {itemCount > 0 && (
+              <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-black px-1 text-[9px] font-bold text-white">
+                {itemCount}
+              </span>
+            )}
+          </button>
+          <div className="h-5 w-px bg-gray-300" />
+          <Link
+            to="/enquire-now"
+            className="text-ink"
+            aria-label="Account"
+          >
+            <User className="h-5 w-5" strokeWidth={1.5} />
+          </Link>
+        </div>
 
       </Container>
 
@@ -115,16 +116,12 @@ function Navbar({ variant = "dark" }: NavbarProps) {
         <ul className="mobile-menu-list">
           {navItems.map((item) => (
             <li key={item.label}>
-              <Link to={item.to} onClick={() => setIsMenuOpen(false)}>
+              <Link to={item.to} onClick={() => setIsMenuOpen(false)} className="uppercase tracking-wider text-xs">
                 {item.label}
               </Link>
             </li>
           ))}
         </ul>
-        <Link to="/enquire-now" className="mobile-menu-cta" onClick={() => setIsMenuOpen(false)}>
-
-          Enquire Now
-        </Link>
       </aside>
     </motion.nav>
   )
