@@ -1,9 +1,13 @@
 import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { Building2, Mail, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
 import FeatureStrip from "./FeatureStrip";
 import logo from "../assets/Store logo black.png";
 import { Container, motionVariants, motionViewport } from "./design-system";
+import { fetchSocialLinks } from "../services/api";
+import { SocialBrandIcon } from "./SocialIcons";
+import type { PublicSocialLink } from "../services/api";
 
 type FooterProps = {
   variant?: "default" | "plain";
@@ -43,6 +47,13 @@ const linkGroups = [
 
 export default function Footer({ variant = "default" }: FooterProps) {
   const isPlain = variant === "plain";
+  const [socialLinks, setSocialLinks] = useState<PublicSocialLink[]>([]);
+
+  useEffect(() => {
+    fetchSocialLinks()
+      .then(setSocialLinks)
+      .catch(() => setSocialLinks([]));
+  }, []);
 
   return (
     <motion.footer
@@ -135,20 +146,18 @@ export default function Footer({ variant = "default" }: FooterProps) {
           </div>
 
           <div className="footer-socials flex items-center gap-3">
-            <a
-              href="#"
-              aria-label="Facebook"
-              className="footer-social-link flex h-10 w-10 items-center justify-center rounded-full border border-accent text-accent transition hover:bg-accent hover:text-white"
-            >
-              f
-            </a>
-            <a
-              href="#"
-              aria-label="Instagram"
-              className="footer-social-link flex h-10 w-10 items-center justify-center rounded-full border border-accent text-accent transition hover:bg-accent hover:text-white"
-            >
-              ig
-            </a>
+            {socialLinks.map((s) => (
+              <a
+                key={s.platform}
+                href={s.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={s.platform}
+                className="footer-social-link flex h-10 w-10 items-center justify-center rounded-full border border-accent text-accent transition hover:bg-accent hover:text-white"
+              >
+                <SocialBrandIcon platform={s.platform} size={15} />
+              </a>
+            ))}
           </div>
         </Container>
       </div>

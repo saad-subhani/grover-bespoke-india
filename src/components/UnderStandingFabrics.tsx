@@ -1,7 +1,55 @@
 import { motion } from 'framer-motion';
 import { Play } from 'lucide-react';
-import { useRef } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useParallax } from './useParallax';
+import { fetchVideos } from '../services/api';
+import type { PublicVideo } from '../services/api';
+
+interface VideoMediaProps {
+  video: PublicVideo;
+}
+
+function VideoMedia({ video }: VideoMediaProps) {
+  const isYoutube = video.video_type === "youtube";
+  const isSelfHosted = video.video_type === "self_hosted";
+
+  if (isYoutube) {
+    return (
+      <iframe
+        title={video.title}
+        src={video.video_url}
+        className="h-full w-full border-0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowFullScreen
+        loading="lazy"
+      />
+    );
+  }
+
+  if (isSelfHosted) {
+    return (
+      <video
+        src={video.video_url}
+        className="h-full w-full object-cover"
+        controls
+        playsInline
+        preload="metadata"
+      />
+    );
+  }
+
+  // External link — fall back to embedded player if it's an embeddable URL, otherwise open in new tab.
+  return (
+    <iframe
+      title={video.title}
+      src={video.video_url}
+      className="h-full w-full border-0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowFullScreen
+      loading="lazy"
+    />
+  );
+}
 
 export default function UnderstandingFabric() {
   const scissorsContainerRef = useRef<HTMLDivElement>(null);
@@ -12,6 +60,18 @@ export default function UnderstandingFabric() {
 
   useParallax(scissorsContainerRef, [{ ref: scissorsImgRef }]);
   useParallax(tailorContainerRef, [{ ref: tailorImgRef }]);
+
+  const [videos, setVideos] = useState<PublicVideo[]>([]);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    fetchVideos()
+      .then((data) => setVideos(data))
+      .catch(() => setVideos([]));
+  }, []);
+
+  const activeVideo = videos[activeIndex] || null;
+  const thumbVideos = videos.filter((_, i) => i < 3);
 
   return (
     <section className="w-full min-h-screen bg-white py-24 px-6 md:px-12 lg:px-24 mb-[200px] overflow-hidden">
@@ -65,7 +125,7 @@ export default function UnderstandingFabric() {
           >
             <div ref={scissorsImgRef} className="absolute top-0 left-0 w-full h-[115%]">
               <img 
-                src="/collections/scissors.png" // Replace with actual image path
+                src="/collections/scissors.png"
                 alt="Tailor cutting fabric" 
                 className="w-full h-full object-cover"
               />
@@ -86,22 +146,19 @@ export default function UnderstandingFabric() {
             transition={{ duration: 1, ease: "easeOut" }}
             className="relative w-full aspect-[3/4] md:aspect-[4/5] bg-[#F5F5F5] overflow-hidden group"
           >
-            <div ref={tailorImgRef} className="absolute top-0 left-0 w-full h-[115%]">
-              <img 
-                src="/collections/tailor.png" // Replace with actual image path
-                alt="Tailor measuring client" 
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-            </div>
-            
-            {/* Center Play Button */}
-            <button className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 md:w-24 md:h-24 bg-white rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition-transform duration-300 z-10">
-              {/* Added fill-current to make the inside of the lucide icon solid black */}
-              <Play className="w-8 h-8 text-black ml-1 fill-current" strokeWidth={1} />
-            </button>
-            
-            {/* Subtle dark overlay to make play button pop slightly */}
-            <div className="absolute inset-0 bg-black/5 pointer-events-none z-0"></div>
+            {activeVideo ? (
+              <div className="relative h-full w-full">
+                <VideoMedia video={activeVideo} />
+              </div>
+            ) : (
+              <div ref={tailorImgRef} className="absolute top-0 left-0 w-full h-[115%]">
+                <img 
+                  src="/collections/tailor.png"
+                  alt="Tailor measuring client" 
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
+            )}
           </motion.div>
 
           {/* Vertical Video Thumbnails */}
@@ -112,36 +169,36 @@ export default function UnderstandingFabric() {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="hidden sm:flex flex-col gap-5 shrink-0"
           >
-            {/* Active Thumbnail (Black Border) */}
-            <div className="w-16 h-16 rounded-full border-[3px] border-gray-900 p-[2px] relative cursor-pointer group">
-              <div className="w-full h-full rounded-full overflow-hidden relative">
-                <img src="/collections/tailor.png" alt="Thumbnail 1" className="w-full h-full object-cover" />
-                <div className="absolute inset-0 bg-black/30 flex items-center justify-center group-hover:bg-black/40 transition-colors">
-                  <Play className="w-5 h-5 text-white fill-current ml-0.5" strokeWidth={1} />
+            {thumbVideos.length === 0 && (
+              <div className="w-16 h-16 rounded-full border-[3px] border-gray-900 p-[2px] relative cursor-pointer group">
+                <div className="w-full h-full rounded-full overflow-hidden relative">
+                  <img src="/collections/tailor.png" alt="Thumbnail 1" className="w-full h-full object-cover" />
+                  <div className="absolute inset-0 bg-black/30 flex items-center justify-center group-hover:bg-black/40 transition-colors">
+                    <Play className="w-5 h-5 text-white fill-current ml-0.5" strokeWidth={1} />
+                  </div>
                 </div>
               </div>
-            </div>
-
-            {/* Inactive Thumbnail 1 */}
-            <div className="w-16 h-16 rounded-full border-[3px] border-transparent p-[2px] relative cursor-pointer group opacity-80 hover:opacity-100 transition-opacity">
-              <div className="w-full h-full rounded-full overflow-hidden relative">
-                <img src="/collections/thumb2.png" alt="Thumbnail 2" className="w-full h-full object-cover" />
-                <div className="absolute inset-0 bg-black/30 flex items-center justify-center group-hover:bg-black/40 transition-colors">
-                  <Play className="w-5 h-5 text-white fill-current ml-0.5" strokeWidth={1} />
+            )}
+            {thumbVideos.map((video, i) => (
+              <div
+                key={video.id}
+                onClick={() => setActiveIndex(i)}
+                className={`w-16 h-16 rounded-full border-[3px] p-[2px] relative cursor-pointer group transition ${
+                  i === activeIndex ? "border-gray-900" : "border-transparent opacity-80 hover:opacity-100"
+                }`}
+              >
+                <div className="w-full h-full rounded-full overflow-hidden relative">
+                  {video.cover_image ? (
+                    <img src={video.cover_image} alt={video.title} className="w-full h-full object-cover" />
+                  ) : (
+                    <div className="w-full h-full bg-gray-200" />
+                  )}
+                  <div className="absolute inset-0 bg-black/30 flex items-center justify-center group-hover:bg-black/40 transition-colors">
+                    <Play className="w-5 h-5 text-white fill-current ml-0.5" strokeWidth={1} />
+                  </div>
                 </div>
               </div>
-            </div>
-
-            {/* Inactive Thumbnail 2 */}
-            <div className="w-16 h-16 rounded-full border-[3px] border-transparent p-[2px] relative cursor-pointer group opacity-80 hover:opacity-100 transition-opacity">
-              <div className="w-full h-full rounded-full overflow-hidden relative">
-                <img src="/collections/thumb3.png" alt="Thumbnail 3" className="w-full h-full object-cover" />
-                <div className="absolute inset-0 bg-black/30 flex items-center justify-center group-hover:bg-black/40 transition-colors">
-                  <Play className="w-5 h-5 text-white fill-current ml-0.5" strokeWidth={1} />
-                </div>
-              </div>
-            </div>
-            
+            ))}
           </motion.div>
 
         </div>

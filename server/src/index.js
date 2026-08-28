@@ -6,6 +6,7 @@ import { fileURLToPath } from "url";
 import publicRoutes from "./routes/public.js";
 import adminRoutes from "./routes/admin.js";
 import authRoutes from "./routes/auth.js";
+import userRoutes from "./routes/users.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -16,13 +17,35 @@ app.use(cors({ origin: ["http://localhost:5173", "http://localhost:5174", "http:
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true }));
 
-// Serve uploaded images
-app.use("/uploads", express.static(path.join(__dirname, "..", "uploads")));
+// Serve uploaded images with long-lived cache headers
+// Uploaded files get unique timestamped filenames, so by the time the browser
+// re-requests a URL, either the same file (cached) or a brand new URL resolves.
+// Media files are the heaviest assets on the page, so caching them removes the
+// need to re-download on every visit.
+const mediaCacheHeaders = (res, filePath) => {
+  const ext = path.extname(filePath).toLowerCase();
+  const isCacheable = [
+    ".mp4", ".webm", ".ogg", ".mov", ".m4v", ".m4a", ".mp3",
+    ".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg", ".avif",
+  ].includes(ext);
+  if (isCacheable) {
+    res.setHeader("Cache-Control", "public, max-age=2592000, stale-while-revalidate=86400");
+  }
+};
+app.use(
+  "/uploads",
+  express.static(path.join(__dirname, "..", "uploads"), {
+    etag: true,
+    lastModified: true,
+    setHeaders: mediaCacheHeaders,
+  })
+);
 
 // API v1 routes
 app.use("/api/v1", publicRoutes);
 app.use("/api/v1/admin", authRoutes);
 app.use("/api/v1/admin", adminRoutes);
+app.use("/api/v1/users", userRoutes);
 
 // Health check
 app.get("/api/health", (_req, res) => res.json({ status: "ok" }));

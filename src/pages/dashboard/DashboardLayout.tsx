@@ -13,6 +13,13 @@ import {
   Package,
   CalendarCheck,
   FolderTree,
+  Quote,
+  Users,
+  Newspaper,
+  Clapperboard,
+  Share2,
+  Crown,
+  Layers,
 } from "lucide-react";
 
 const sidebarItems = [
@@ -21,6 +28,13 @@ const sidebarItems = [
   { icon: Calendar, label: "Appointments", path: "/dashboard/appointments" },
   { icon: Package, label: "Products", path: "/dashboard/products" },
   { icon: FolderTree, label: "Categories", path: "/dashboard/categories" },
+  { icon: Quote, label: "Testimonials", path: "/dashboard/testimonials" },
+  { icon: Users, label: "Users", path: "/dashboard/users" },
+  { icon: Newspaper, label: "Blogs", path: "/dashboard/blogs" },
+  { icon: Clapperboard, label: "Videos", path: "/dashboard/videos" },
+  { icon: Layers, label: "Swatches", path: "/dashboard/swatches" },
+  { icon: Crown, label: "Founders", path: "/dashboard/founders" },
+  { icon: Share2, label: "Social Links", path: "/dashboard/social-links" },
 ];
 
 const notifications = [

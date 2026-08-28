@@ -19,6 +19,23 @@ model Admin {
   @@map("admins")
 }
 
+model User {
+  id               Int       @id @default(autoincrement())
+  name             String    @db.VarChar(150)
+  email            String    @unique @db.VarChar(190)
+  passwordHash     String    @map("password_hash") @db.VarChar(255)
+  phone            String?   @db.VarChar(40)
+  resetToken       String?   @map("reset_token") @db.VarChar(255)
+  resetTokenExpiry DateTime? @map("reset_token_expiry")
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+
+  orders Order[]
+
+  @@index([createdAt])
+  @@map("users")
+}
+
 model Category {
   id        Int        @id @default(autoincrement())
   parentId  Int?       @map("parent_id")
@@ -153,13 +170,16 @@ model Order {
   status         String   @default("pending") @db.VarChar(20)
   price          Decimal? @db.Decimal(10, 2)
   source         String   @default("custom_form") @map("source") @db.VarChar(20)
+  userId         Int?     @map("user_id")
   createdAt      DateTime @default(now()) @map("created_at")
   updatedAt      DateTime @updatedAt @map("updated_at")
 
   items OrderItem[]
+  user  User?       @relation(fields: [userId], references: [id])
 
   @@index([status])
   @@index([createdAt])
+  @@index([userId])
   @@map("orders")
 }
 
@@ -178,4 +198,101 @@ model OrderItem {
   product Product? @relation(fields: [productId], references: [id])
 
   @@map("order_items")
+}
+
+model Testimonial {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(150)
+  location  String   @db.VarChar(120)
+  review    String   @db.Text
+  imageUrl  String   @map("image_url") @db.VarChar(500)
+  sortOrder Int      @default(0) @map("sort_order")
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([isActive])
+  @@index([sortOrder])
+  @@map("testimonials")
+}
+
+model Blog {
+  id            Int      @id @default(autoincrement())
+  title         String   @db.VarChar(250)
+  slug          String   @unique @db.VarChar(280)
+  excerpt       String   @db.VarChar(500)
+  content       String   @db.MediumText
+  imageUrl      String   @map("image_url") @db.VarChar(500)
+  metaTitle        String?  @map("meta_title") @db.VarChar(250)
+  metaDescription  String?  @map("meta_description") @db.VarChar(500)
+  status        String   @default("published") @db.VarChar(20)
+  publishedDate DateTime @map("published_date") @db.Date
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  @@index([status, publishedDate])
+  @@index([slug])
+  @@map("blogs")
+}
+
+model SocialLink {
+  id        Int      @id @default(autoincrement())
+  platform  String   @unique @db.VarChar(40)
+  url       String?  @db.VarChar(500)
+  sortOrder Int      @default(0) @map("sort_order")
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([isActive])
+  @@index([sortOrder])
+  @@map("social_links")
+}
+
+model Video {
+  id         Int      @id @default(autoincrement())
+  title      String   @db.VarChar(250)
+  videoType  String   @default("self_hosted") @map("video_type") @db.VarChar(20)
+  videoUrl   String   @map("video_url") @db.VarChar(500)
+  coverImage String?  @map("cover_image") @db.VarChar(500)
+  sortOrder  Int      @default(0) @map("sort_order")
+  isActive   Boolean  @default(true) @map("is_active")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@index([isActive])
+  @@index([sortOrder])
+  @@map("videos")
+}
+
+model Founder {
+  id        Int      @id @default(autoincrement())
+  title     String   @db.VarChar(200)
+  name      String   @db.VarChar(200)
+  role      String   @db.VarChar(200)
+  message   String   @db.Text
+  imageUrl  String?  @map("image_url") @db.VarChar(500)
+  sortOrder Int      @default(0) @map("sort_order")
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([isActive])
+  @@index([sortOrder])
+  @@map("founders")
+}
+
+model FabricCategory {
+  id          Int      @id @default(autoincrement())
+  title       String   @db.VarChar(200)
+  description String   @db.VarChar(500)
+  imageUrl    String?  @map("image_url") @db.VarChar(500)
+  sortOrder   Int      @default(0) @map("sort_order")
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([isActive])
+  @@index([sortOrder])
+  @@map("fabric_categories")
 }

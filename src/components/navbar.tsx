@@ -18,6 +18,8 @@ function Navbar({ variant = "dark" }: NavbarProps) {
   const { itemCount, openSideCart } = useCart();
   const isLight = variant === "light";
   const logo = isLight ? lightLogo : blackLogo;
+  const signedIn = !!localStorage.getItem("user_token");
+  const accountTo = signedIn ? "/account" : "/account/login";
   const navItems = [
     { label: "Home", to: "/" },
     { label: "Mens", to: "/category/men" },
@@ -91,11 +93,15 @@ function Navbar({ variant = "dark" }: NavbarProps) {
           </button>
           <div className="h-5 w-px bg-gray-300" />
           <Link
-            to="/enquire-now"
-            className="text-ink"
+            to={accountTo}
+            className="relative text-ink"
             aria-label="Account"
+            title={signedIn ? `${localStorage.getItem("user_name") || "My Account"} — My Account` : "Sign in"}
           >
             <User className="h-5 w-5" strokeWidth={1.5} />
+            {signedIn && (
+              <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-green-500" />
+            )}
           </Link>
         </div>
 
@@ -121,6 +127,11 @@ function Navbar({ variant = "dark" }: NavbarProps) {
               </Link>
             </li>
           ))}
+          <li>
+            <Link to={accountTo} onClick={() => setIsMenuOpen(false)} className="uppercase tracking-wider text-xs">
+              {signedIn ? "My Account" : "Sign In / Sign Up"}
+            </Link>
+          </li>
         </ul>
       </aside>
     </motion.nav>

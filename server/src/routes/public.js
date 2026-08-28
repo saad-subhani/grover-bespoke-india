@@ -1,6 +1,7 @@
 import { Router } from "express";
 import rateLimit from "express-rate-limit";
 import prisma from "../lib/prisma.js";
+import { optionalUser } from "../middleware/auth.js";
 
 const router = Router();
 
@@ -82,8 +83,190 @@ router.get("/categories/:slug", async (req, res) => {
   }
 });
 
-// ─── Products ─────────────────────────────────────────────────
+// ─── Testimonials ─────────────────────────────────────────────
 
+// GET /testimonials — only active
+router.get("/testimonials", async (_req, res) => {
+  try {
+    const testimonials = await prisma.testimonial.findMany({
+      where: { isActive: true },
+      orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
+    });
+
+    const mapped = testimonials.map((t) => ({
+      id: t.id,
+      name: t.name,
+      location: t.location,
+      review: t.review,
+      image_url: t.imageUrl,
+      sort_order: t.sortOrder,
+    }));
+
+    res.json({ success: true, data: mapped, meta: { total: mapped.length } });
+  } catch (err) {
+    console.error("GET /testimonials error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+// ─── Blog Posts ───────────────────────────────────────────────
+
+// GET /blogs — published only, with pagination
+router.get("/blogs", async (req, res) => {
+  try {
+    const { page = "1", limit = "100" } = req.query;
+    const pageNum = Math.max(1, Number(page));
+    const limitNum = Math.min(100, Math.max(1, Number(limit)));
+    const skip = (pageNum - 1) * limitNum;
+
+    const [blogs, total] = await Promise.all([
+      prisma.blog.findMany({
+        where: { status: "published" },
+        skip,
+        take: limitNum,
+        orderBy: { publishedDate: "desc" },
+      }),
+      prisma.blog.count({ where: { status: "published" } }),
+    ]);
+
+    const mapped = blogs.map((b) => ({
+      id: b.id,
+      title: b.title,
+      slug: b.slug,
+      excerpt: b.excerpt,
+      image_url: b.imageUrl,
+      published_date: b.publishedDate,
+      meta_title: b.metaTitle,
+      meta_description: b.metaDescription,
+    }));
+
+    res.json({
+      success: true,
+      data: mapped,
+      meta: { page: pageNum, limit: limitNum, total, total_pages: Math.ceil(total / limitNum) },
+    });
+  } catch (err) {
+    console.error("GET /blogs error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+// GET /blogs/:slug — full blog post
+router.get("/blogs/:slug", async (req, res) => {
+  try {
+    const blog = await prisma.blog.findUnique({ where: { slug: req.params.slug, status: "published" } });
+    if (!blog) return res.status(404).json({ success: false, error: { message: "Blog not found" } });
+
+    res.json({
+      success: true,
+      data: {
+        id: blog.id,
+        title: blog.title,
+        slug: blog.slug,
+        excerpt: blog.excerpt,
+        content: blog.content,
+        image_url: blog.imageUrl,
+        published_date: blog.publishedDate,
+        meta_title: blog.metaTitle,
+        meta_description: blog.metaDescription,
+      },
+    });
+  } catch (err) {
+    console.error("GET /blogs/:slug error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+// ─── Social Links ─────────────────────────────────────────────
+
+// GET /social-links — only platforms that have a url filled in
+router.get("/social-links", async (_req, res) => {
+  try {
+    const links = await prisma.socialLink.findMany({
+      where: { isActive: true, url: { not: null } },
+      orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
+    });
+    const mapped = links
+      .filter((l) => l.url && l.url.trim().length > 0)
+      .map((l) => ({ platform: l.platform, url: l.url }));
+    res.json({ success: true, data: mapped, meta: { total: mapped.length } });
+  } catch (err) {
+    console.error("GET /social-links error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+// ─── Videos ───────────────────────────────────────────────────
+
+// GET /videos — active only
+router.get("/videos", async (_req, res) => {
+  try {
+    const videos = await prisma.video.findMany({
+      where: { isActive: true },
+      orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
+    });
+    const mapped = videos.map((v) => ({
+      id: v.id,
+      title: v.title,
+      video_type: v.videoType,
+      video_url: v.videoUrl,
+      cover_image: v.coverImage,
+      sort_order: v.sortOrder,
+    }));
+    res.json({ success: true, data: mapped, meta: { total: mapped.length } });
+  } catch (err) {
+    console.error("GET /videos error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+// ─── Founders ────────────────────────────────────────────────
+
+// GET /founders — active only, ordered by sort order
+router.get("/founders", async (_req, res) => {
+  try {
+    const founders = await prisma.founder.findMany({
+      where: { isActive: true },
+      orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
+    });
+    const mapped = founders.map((f) => ({
+      id: f.id,
+      title: f.title,
+      name: f.name,
+      role: f.role,
+      message: f.message,
+      image_url: f.imageUrl,
+      sort_order: f.sortOrder,
+    }));
+    res.json({ success: true, data: mapped, meta: { total: mapped.length } });
+  } catch (err) {
+    console.error("GET /founders error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+// GET /fabric-categories — active fabric categories for the Sample Swatches page
+router.get("/fabric-categories", async (_req, res) => {
+  try {
+    const items = await prisma.fabricCategory.findMany({
+      where: { isActive: true },
+      orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
+    });
+    const mapped = items.map((f) => ({
+      id: f.id,
+      title: f.title,
+      description: f.description,
+      image_url: f.imageUrl,
+      sort_order: f.sortOrder,
+    }));
+    res.json({ success: true, data: mapped, meta: { total: mapped.length } });
+  } catch (err) {
+    console.error("GET /fabric-categories error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+// ─── Products ─────────────────────────────────────────────────
 // GET /products — only active products
 router.get("/products", async (req, res) => {
   try {
@@ -226,8 +409,8 @@ router.post("/enquiries", formLimiter, async (req, res) => {
 
 // ─── Orders ───────────────────────────────────────────────────
 
-// POST /orders
-router.post("/orders", formLimiter, async (req, res) => {
+// POST /orders — works for guests; attaches to the account when a user token is sent
+router.post("/orders", formLimiter, optionalUser, async (req, res) => {
   try {
     const { firstName, lastName, email, contactNumber, address, tailoringFor, interestedIn, colors, patterns, message } = req.body;
 
@@ -258,6 +441,7 @@ router.post("/orders", formLimiter, async (req, res) => {
         colors: JSON.stringify(colors),
         patterns: JSON.stringify(patterns),
         message: message.trim(),
+        userId: req.user?.id || null,
       },
     });
 
@@ -270,8 +454,8 @@ router.post("/orders", formLimiter, async (req, res) => {
 
 // ─── Checkout ────────────────────────────────────────────────
 
-// POST /orders/checkout
-router.post("/orders/checkout", formLimiter, async (req, res) => {
+// POST /orders/checkout — guest checkout allowed; logged-in customers get order tracking
+router.post("/orders/checkout", formLimiter, optionalUser, async (req, res) => {
   try {
     const { firstName, lastName, email, contactNumber, address, message, items } = req.body;
 
@@ -362,6 +546,7 @@ router.post("/orders/checkout", formLimiter, async (req, res) => {
           message: message?.trim() || "",
           source: "cart_checkout",
           price: computedTotal,
+          userId: req.user?.id || null,
           tailoringFor: [],
           interestedIn: [],
           colors: [],

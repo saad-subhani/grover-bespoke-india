@@ -57,6 +57,167 @@ export interface ProductDetail extends ProductListItem {
   category: { id: number; name: string; slug: string; gender: string } | null;
 }
 
+export interface Testimonial {
+  id: number;
+  name: string;
+  location: string;
+  review: string;
+  image_url: string;
+  sort_order: number;
+}
+
+export interface AdminTestimonial extends Testimonial {
+  is_active: boolean;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface ShopUser {
+  id: number;
+  name: string;
+  email: string;
+  phone: string | null;
+}
+
+export interface MyOrderItem {
+  product_name: string;
+  color_name: string | null;
+  size_label: string | null;
+  unit_price: number;
+  quantity: number;
+  line_total: number;
+}
+
+export interface MyOrder {
+  id: number;
+  reference: string;
+  status: "pending" | "in_progress" | "completed" | "cancelled" | string;
+  source: string;
+  price: number | null;
+  address: string;
+  message: string;
+  tailoring_for?: string[];
+  interested_in?: string[];
+  colors?: string[];
+  patterns?: string[];
+  items: MyOrderItem[];
+  created_at: string;
+}
+
+export interface AdminUserRow {
+  id: number;
+  name: string;
+  email: string;
+  phone: string | null;
+  total_orders: number;
+  total_spent: number;
+  created_at: string;
+}
+
+export interface AdminUsersMeta {
+  total_users: number;
+  total_orders: number;
+  registered_orders: number;
+  guest_orders: number;
+}
+
+// ─── Blog Types ──────────────────────────────────────────────
+
+export interface BlogListItem {
+  id: number;
+  title: string;
+  slug: string;
+  excerpt: string;
+  image_url: string;
+  published_date: string;
+  meta_title?: string | null;
+  meta_description?: string | null;
+}
+
+export interface BlogDetail extends BlogListItem {
+  content: string;
+}
+
+export interface AdminBlog {
+  id: number;
+  title: string;
+  slug: string;
+  excerpt: string;
+  content: string;
+  image_url: string;
+  status: string;
+  published_date: string;
+  created_at: string;
+  updated_at: string;
+  meta_title: string | null;
+  meta_description: string | null;
+}
+
+// ─── Social Link Types ───────────────────────────────────────
+
+export interface SocialLink {
+  id: number;
+  platform: string;
+  url: string | null;
+  sort_order?: number;
+  is_active?: boolean;
+}
+
+export interface PublicSocialLink {
+  platform: string;
+  url: string;
+}
+
+// ─── Video Types ─────────────────────────────────────────────
+
+export interface Video {
+  id: number;
+  title: string;
+  video_type: "youtube" | "external" | "self_hosted" | string;
+  video_url: string;
+  cover_image: string | null;
+  sort_order?: number;
+  is_active?: boolean;
+}
+
+export interface PublicVideo {
+  id: number;
+  title: string;
+  video_type: string;
+  video_url: string;
+  cover_image: string | null;
+  sort_order: number;
+}
+
+// ─── Founder Types ───────────────────────────────────────────
+
+export interface Founder {
+  id: number;
+  title: string;
+  name: string;
+  role: string;
+  message: string;
+  image_url: string | null;
+  sort_order?: number;
+  is_active?: boolean;
+}
+
+export type PublicFounder = Pick<
+  Founder,
+  "id" | "title" | "name" | "role" | "message" | "image_url" | "sort_order"
+>;
+
+// ─── Fabric Category Types (Sample Swatches) ────────────────
+
+export interface FabricCategory {
+  id: number;
+  title: string;
+  description: string;
+  image_url: string | null;
+  sort_order?: number;
+  is_active?: boolean;
+}
+
 // ─── API helpers ──────────────────────────────────────────────
 
 async function fetchAllPaginated<T>(url: string): Promise<T[]> {
@@ -176,7 +337,7 @@ export async function submitOrder(payload: {
 }): Promise<{ id: number; reference: string }> {
   const res = await fetch(`${API_BASE}/orders`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { ...getUserAuthHeaders(), "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   });
   if (!res.ok) {
@@ -206,7 +367,7 @@ export async function submitCheckout(payload: {
 }): Promise<{ reference: string }> {
   const res = await fetch(`${API_BASE}/orders/checkout`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { ...getUserAuthHeaders(), "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   });
   if (!res.ok) {
@@ -215,6 +376,154 @@ export async function submitCheckout(payload: {
   }
   const json = await res.json();
   return json.data;
+}
+
+export async function fetchTestimonials(): Promise<Testimonial[]> {
+  const res = await fetch(`${API_BASE}/testimonials`);
+  if (!res.ok) throw new Error(`Failed to fetch testimonials: ${res.status}`);
+  const json = await res.json();
+  return json.data as Testimonial[];
+}
+
+// ─── Lightweight in-memory public-data cache ─────────────────────
+// Caches the small, rarely-changing public collections (videos, founders,
+// testimonials, social links) so repeat navigation/re-renders don't re-hit the
+// network. TTL keeps edits made in the admin visible within a reasonable window.
+const publicCache = new Map<string, { expires: number; data: unknown }>();
+const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
+
+async function cachedFetch<T>(key: string, fetcher: () => Promise<T>): Promise<T> {
+  const hit = publicCache.get(key);
+  if (hit && hit.expires > Date.now()) return hit.data as T;
+  const data = await fetcher();
+  publicCache.set(key, { expires: Date.now() + CACHE_TTL_MS, data });
+  return data;
+}
+
+export async function fetchSocialLinks(): Promise<PublicSocialLink[]> {
+  return cachedFetch("social-links", async () => {
+    const res = await fetch(`${API_BASE}/social-links`);
+    if (!res.ok) throw new Error(`Failed to fetch social links: ${res.status}`);
+    const json = await res.json();
+    return json.data as PublicSocialLink[];
+  });
+}
+
+export async function fetchVideos(): Promise<PublicVideo[]> {
+  return cachedFetch("videos", async () => {
+    const res = await fetch(`${API_BASE}/videos`);
+    if (!res.ok) throw new Error(`Failed to fetch videos: ${res.status}`);
+    const json = await res.json();
+    return json.data as PublicVideo[];
+  });
+}
+
+export async function fetchFounders(): Promise<PublicFounder[]> {
+  return cachedFetch("founders", async () => {
+    const res = await fetch(`${API_BASE}/founders`);
+    if (!res.ok) throw new Error(`Failed to fetch founders: ${res.status}`);
+    const json = await res.json();
+    return json.data as PublicFounder[];
+  });
+}
+
+export async function fetchFabricCategories(): Promise<FabricCategory[]> {
+  return cachedFetch("fabric-categories", async () => {
+    const res = await fetch(`${API_BASE}/fabric-categories`);
+    if (!res.ok) throw new Error(`Failed to fetch fabric categories: ${res.status}`);
+    const json = await res.json();
+    return json.data as FabricCategory[];
+  });
+}
+
+// ─── User (customer) API functions ────────────────────────────
+
+function getUserAuthHeaders(): Record<string, string> {
+  const token = localStorage.getItem("user_token");
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
+
+export async function registerUser(name: string, email: string, password: string, phone?: string): Promise<{ token: string; user: ShopUser }> {
+  const res = await fetch(`${API_BASE}/users/register`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, email, password, phone }),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: { message: "Signup failed" } }));
+    throw new Error(err.error?.message || "Signup failed");
+  }
+  const json = await res.json();
+  return json.data;
+}
+
+export async function loginUser(email: string, password: string): Promise<{ token: string; user: ShopUser }> {
+  const res = await fetch(`${API_BASE}/users/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password }),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: { message: "Invalid email or password" } }));
+    throw new Error(err.error?.message || "Invalid email or password");
+  }
+  const json = await res.json();
+  return json.data;
+}
+
+export async function forgotPassword(email: string): Promise<{ reset_token: string; reset_link: string; expires_in: number }> {
+  const res = await fetch(`${API_BASE}/users/forgot-password`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email }),
+  });
+  const json = await res.json().catch(() => ({ error: { message: "Something went wrong" } }));
+  if (!res.ok) throw new Error(json.error?.message || "Failed to request password reset");
+  return json.data;
+}
+
+export async function resetPassword(token: string, password: string): Promise<void> {
+  const res = await fetch(`${API_BASE}/users/reset-password`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ token, password }),
+  });
+  const json = await res.json().catch(() => ({ error: { message: "Something went wrong" } }));
+  if (!res.ok) throw new Error(json.error?.message || "Failed to reset password");
+}
+
+export async function getMyProfile(): Promise<ShopUser & { created_at: string; total_orders: number; total_spent: number }> {
+  const res = await fetch(`${API_BASE}/users/me`, { headers: getUserAuthHeaders() });
+  if (!res.ok) throw new Error("Not authenticated");
+  const json = await res.json();
+  return json.data;
+}
+
+export async function getMyOrders(): Promise<MyOrder[]> {
+  const res = await fetch(`${API_BASE}/users/me/orders`, { headers: getUserAuthHeaders() });
+  if (!res.ok) throw new Error("Failed to fetch your orders");
+  const json = await res.json();
+  return json.data as MyOrder[];
+}
+
+export async function fetchBlogs(params?: { page?: number; limit?: number }): Promise<{ data: BlogListItem[]; meta: { total: number; total_pages: number } }> {
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set("page", String(params.page));
+  if (params?.limit) searchParams.set("limit", String(params.limit));
+
+  const res = await fetch(`${API_BASE}/blogs?${searchParams.toString()}`);
+  if (!res.ok) throw new Error(`Failed to fetch blogs: ${res.status}`);
+  return res.json();
+}
+
+export async function fetchBlogBySlug(slug: string): Promise<BlogDetail> {
+  const res = await fetch(`${API_BASE}/blogs/${slug}`);
+  if (!res.ok) {
+    if (res.status === 404) throw new Error("Blog not found");
+    throw new Error(`Failed to fetch blog: ${res.status}`);
+  }
+  const json = await res.json();
+  return json.data as BlogDetail;
 }
 
 // ─── Admin API functions ──────────────────────────────────────
@@ -398,4 +707,335 @@ export async function adminUploadCategoryImage(categoryId: number, file: File): 
     body: formData,
   });
   if (!res.ok) throw new Error("Failed to upload category image");
+}
+
+export async function adminGetTestimonials(): Promise<AdminTestimonial[]> {
+  const res = await fetch(`${API_BASE}/admin/testimonials`, { headers: getAuthHeaders() });
+  if (!res.ok) throw new Error("Failed to fetch testimonials");
+  const json = await res.json();
+  return (json.data as Array<Record<string, unknown>>).map((t) => ({
+    id: t.id,
+    name: t.name,
+    location: t.location,
+    review: t.review,
+    image_url: t.imageUrl ?? t.image_url ?? "",
+    sort_order: t.sortOrder ?? t.sort_order ?? 0,
+    is_active: t.isActive ?? t.is_active ?? true,
+    created_at: t.createdAt ?? t.created_at,
+    updated_at: t.updatedAt ?? t.updated_at,
+  }));
+}
+
+export async function adminCreateTestimonial(payload: FormData): Promise<void> {
+  const res = await fetch(`${API_BASE}/admin/testimonials`, {
+    method: "POST",
+    headers: getAuthHeaders(),
+    body: payload,
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: { message: "Failed to create testimonial" } }));
+    throw new Error(err.error?.message || "Failed to create testimonial");
+  }
+}
+
+export async function adminUpdateTestimonial(id: number, payload: FormData): Promise<void> {
+  const res = await fetch(`${API_BASE}/admin/testimonials/${id}`, {
+    method: "PUT",
+    headers: getAuthHeaders(),
+    body: payload,
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: { message: "Failed to update testimonial" } }));
+    throw new Error(err.error?.message || "Failed to update testimonial");
+  }
+}
+
+export async function adminDeleteTestimonial(id: number): Promise<void> {
+  const res = await fetch(`${API_BASE}/admin/testimonials/${id}`, {
+    method: "DELETE",
+    headers: getAuthHeaders(),
+  });
+  if (!res.ok) throw new Error("Failed to delete testimonial");
+}
+
+export async function adminGetUsers(): Promise<{ data: AdminUserRow[]; meta: AdminUsersMeta }> {
+  const res = await fetch(`${API_BASE}/admin/users`, { headers: getAuthHeaders() });
+  if (!res.ok) throw new Error("Failed to fetch users");
+  return res.json();
+}
+
+export async function adminGetUser(id: number): Promise<AdminUserRow & { orders: Array<{
+  id: number;
+  reference: string;
+  status: string;
+  source: string;
+  price: number | null;
+  items_count: number;
+  created_at: string;
+}> }> {
+  const res = await fetch(`${API_BASE}/admin/users/${id}`, { headers: getAuthHeaders() });
+  if (!res.ok) throw new Error("Failed to fetch user");
+  const json = await res.json();
+  return json.data;
+}
+
+export async function adminGetBlogs(params?: { page?: number; limit?: number; search?: string; status?: string }): Promise<{ data: AdminBlog[]; meta: { total: number; total_pages: number } }> {
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set("page", String(params.page));
+  if (params?.limit) searchParams.set("limit", String(params.limit));
+  if (params?.search) searchParams.set("search", params.search);
+  if (params?.status) searchParams.set("status", params.status);
+
+  const res = await fetch(`${API_BASE}/admin/blogs?${searchParams.toString()}`, { headers: getAuthHeaders() });
+  if (!res.ok) throw new Error("Failed to fetch blogs");
+  const json = await res.json();
+  const data = (json.data as Array<Record<string, unknown>>).map((d) => ({
+    id: d.id,
+    title: d.title,
+    slug: d.slug,
+    excerpt: d.excerpt,
+    content: d.content,
+    image_url: d.imageUrl ?? d.image_url ?? null,
+    status: d.status,
+    published_date: d.publishedDate ?? d.published_date ?? null,
+    created_at: d.createdAt ?? d.created_at,
+    updated_at: d.updatedAt ?? d.updated_at,
+    meta_title: d.metaTitle ?? d.meta_title ?? null,
+    meta_description: d.metaDescription ?? d.meta_description ?? null,
+  }));
+  return { data: data as AdminBlog[], meta: json.meta };
+}
+
+export async function adminGetBlog(id: number): Promise<AdminBlog> {
+  const res = await fetch(`${API_BASE}/admin/blogs/${id}`, { headers: getAuthHeaders() });
+  if (!res.ok) throw new Error("Failed to fetch blog");
+  const json = await res.json();
+  const d = json.data;
+  return {
+    id: d.id,
+    title: d.title,
+    slug: d.slug,
+    excerpt: d.excerpt,
+    content: d.content,
+    image_url: d.imageUrl ?? d.image_url ?? "",
+    status: d.status,
+    published_date: d.publishedDate ?? d.published_date ?? null,
+    created_at: d.createdAt ?? d.created_at,
+    updated_at: d.updatedAt ?? d.updated_at,
+    meta_title: d.metaTitle ?? d.meta_title ?? null,
+    meta_description: d.metaDescription ?? d.meta_description ?? null,
+  };
+}
+
+export async function adminCreateBlog(payload: FormData): Promise<void> {
+  const res = await fetch(`${API_BASE}/admin/blogs`, {
+    method: "POST",
+    headers: getAuthHeaders(),
+    body: payload,
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: { message: "Failed to create blog" } }));
+    throw new Error(err.error?.message || "Failed to create blog");
+  }
+}
+
+export async function adminUpdateBlog(id: number, payload: FormData): Promise<void> {
+  const res = await fetch(`${API_BASE}/admin/blogs/${id}`, {
+    method: "PUT",
+    headers: getAuthHeaders(),
+    body: payload,
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: { message: "Failed to update blog" } }));
+    throw new Error(err.error?.message || "Failed to update blog");
+  }
+}
+
+export async function adminUploadImage(file: File, endpoint = `${API_BASE}/admin/images`): Promise<string> {
+  const form = new FormData();
+  form.append("image", file);
+  const res = await fetch(endpoint, {
+    method: "POST",
+    headers: getAuthHeaders(),
+    body: form,
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: { message: "Failed to upload image" } }));
+    throw new Error(err.error?.message || "Failed to upload image");
+  }
+  const json = await res.json();
+  return json.data?.url as string;
+}
+
+export async function adminDeleteBlog(id: number): Promise<void> {
+  const res = await fetch(`${API_BASE}/admin/blogs/${id}`, {
+    method: "DELETE",
+    headers: getAuthHeaders(),
+  });
+  if (!res.ok) throw new Error("Failed to delete blog");
+}
+
+// ─── Admin: Social Links ─────────────────────────────────────
+
+export async function adminGetSocialLinks(): Promise<SocialLink[]> {
+  const res = await fetch(`${API_BASE}/admin/social-links`, { headers: getAuthHeaders() });
+  if (!res.ok) throw new Error("Failed to fetch social links");
+  const json = await res.json();
+  return json.data as SocialLink[];
+}
+
+export async function adminUpdateSocialLink(id: number, url: string): Promise<void> {
+  const res = await fetch(`${API_BASE}/admin/social-links/${id}`, {
+    method: "PUT",
+    headers: { ...getAuthHeaders(), "Content-Type": "application/json" },
+    body: JSON.stringify({ url: url.trim() || null }),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: { message: "Failed to update social link" } }));
+    throw new Error(err.error?.message || "Failed to update social link");
+  }
+}
+
+// ─── Admin: Videos ───────────────────────────────────────────
+
+export async function adminGetVideos(): Promise<Video[]> {
+  const res = await fetch(`${API_BASE}/admin/videos`, { headers: getAuthHeaders() });
+  if (!res.ok) throw new Error("Failed to fetch videos");
+  const json = await res.json();
+  return json.data as Video[];
+}
+
+export async function adminGetVideo(id: number): Promise<Video> {
+  const res = await fetch(`${API_BASE}/admin/videos/${id}`, { headers: getAuthHeaders() });
+  if (!res.ok) throw new Error("Failed to fetch video");
+  const json = await res.json();
+  return json.data as Video;
+}
+
+export async function adminCreateVideo(payload: FormData): Promise<void> {
+  const res = await fetch(`${API_BASE}/admin/videos`, {
+    method: "POST",
+    headers: getAuthHeaders(),
+    body: payload,
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: { message: "Failed to create video" } }));
+    throw new Error(err.error?.message || "Failed to create video");
+  }
+}
+
+export async function adminUpdateVideo(id: number, payload: FormData): Promise<void> {
+  const res = await fetch(`${API_BASE}/admin/videos/${id}`, {
+    method: "PUT",
+    headers: getAuthHeaders(),
+    body: payload,
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: { message: "Failed to update video" } }));
+    throw new Error(err.error?.message || "Failed to update video");
+  }
+}
+
+export async function adminDeleteVideo(id: number): Promise<void> {
+  const res = await fetch(`${API_BASE}/admin/videos/${id}`, {
+    method: "DELETE",
+    headers: getAuthHeaders(),
+  });
+  if (!res.ok) throw new Error("Failed to delete video");
+}
+
+// ─── Admin: Founders ─────────────────────────────────────────
+
+export async function adminGetFounders(): Promise<Founder[]> {
+  const res = await fetch(`${API_BASE}/admin/founders`, { headers: getAuthHeaders() });
+  if (!res.ok) throw new Error("Failed to fetch founders");
+  const json = await res.json();
+  return json.data as Founder[];
+}
+
+export async function adminGetFounder(id: number): Promise<Founder> {
+  const res = await fetch(`${API_BASE}/admin/founders/${id}`, { headers: getAuthHeaders() });
+  if (!res.ok) throw new Error("Failed to fetch founder");
+  const json = await res.json();
+  return json.data as Founder;
+}
+
+export async function adminCreateFounder(payload: FormData): Promise<void> {
+  const res = await fetch(`${API_BASE}/admin/founders`, {
+    method: "POST",
+    headers: getAuthHeaders(),
+    body: payload,
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: { message: "Failed to create founder" } }));
+    throw new Error(err.error?.message || "Failed to create founder");
+  }
+}
+
+export async function adminUpdateFounder(id: number, payload: FormData): Promise<void> {
+  const res = await fetch(`${API_BASE}/admin/founders/${id}`, {
+    method: "PUT",
+    headers: getAuthHeaders(),
+    body: payload,
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: { message: "Failed to update founder" } }));
+    throw new Error(err.error?.message || "Failed to update founder");
+  }
+}
+
+export async function adminDeleteFounder(id: number): Promise<void> {
+  const res = await fetch(`${API_BASE}/admin/founders/${id}`, {
+    method: "DELETE",
+    headers: getAuthHeaders(),
+  });
+  if (!res.ok) throw new Error("Failed to delete founder");
+}
+
+// ─── Admin: Fabric Categories (Sample Swatches) ──────────────
+
+export async function adminGetFabricCategories(): Promise<FabricCategory[]> {
+  const res = await fetch(`${API_BASE}/admin/fabric-categories`, { headers: getAuthHeaders() });
+  if (!res.ok) throw new Error("Failed to fetch fabric categories");
+  const json = await res.json();
+  return json.data as FabricCategory[];
+}
+
+export async function adminGetFabricCategory(id: number): Promise<FabricCategory> {
+  const res = await fetch(`${API_BASE}/admin/fabric-categories/${id}`, { headers: getAuthHeaders() });
+  if (!res.ok) throw new Error("Failed to fetch fabric category");
+  const json = await res.json();
+  return json.data as FabricCategory;
+}
+
+export async function adminCreateFabricCategory(payload: FormData): Promise<void> {
+  const res = await fetch(`${API_BASE}/admin/fabric-categories`, {
+    method: "POST",
+    headers: getAuthHeaders(),
+    body: payload,
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: { message: "Failed to create fabric category" } }));
+    throw new Error(err.error?.message || "Failed to create fabric category");
+  }
+}
+
+export async function adminUpdateFabricCategory(id: number, payload: FormData): Promise<void> {
+  const res = await fetch(`${API_BASE}/admin/fabric-categories/${id}`, {
+    method: "PUT",
+    headers: getAuthHeaders(),
+    body: payload,
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: { message: "Failed to update fabric category" } }));
+    throw new Error(err.error?.message || "Failed to update fabric category");
+  }
+}
+
+export async function adminDeleteFabricCategory(id: number): Promise<void> {
+  const res = await fetch(`${API_BASE}/admin/fabric-categories/${id}`, {
+    method: "DELETE",
+    headers: getAuthHeaders(),
+  });
+  if (!res.ok) throw new Error("Failed to delete fabric category");
 }

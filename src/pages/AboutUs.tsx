@@ -18,22 +18,27 @@ import buttonCenter from "../assets/button.png";
 import BookingSection from "../components/BookingSection";
 import { useParallax } from "../components/useParallax";
 import { usePageMeta } from "../lib/usePageMeta";
+import { fetchFounders } from "../services/api";
+import type { PublicFounder } from "../services/api";
 
 const message = `"Grover was founded on a simple belief good clothing truly changes how you feel. we remain committed to creating pieces that fit well, feel right, and stand the test of time."`;
 
-const slides = [
-  { title: "Founder's Message",  message, name: "Paavni Grover", role: "Co-Founder, Grover Bespoke" },
-  { title: "Chairman's Message", message, name: "Paavni Grover", role: "Chairman, Grover Bespoke" },
-  { title: "CEO's Message",      message, name: "Paavni Grover", role: "CEO, Grover Bespoke" },
+const fallbackSlides: PublicFounder[] = [
+  { id: -1, title: "Founder's Message",  message, name: "Paavni Grover", role: "Co-Founder, Grover Bespoke", image_url: null, sort_order: 0 },
+  { id: -2, title: "Chairman's Message", message, name: "Paavni Grover", role: "Chairman, Grover Bespoke", image_url: null, sort_order: 1 },
+  { id: -3, title: "CEO's Message",      message, name: "Paavni Grover", role: "CEO, Grover Bespoke", image_url: null, sort_order: 2 },
 ];
 
 export default function AboutUs() {
   const [activeAccordion, setActiveAccordion] = useState<number | null>(0);
   const [currentSlide, setCurrentSlide]       = useState(0);
+  const [founders, setFounders]               = useState<PublicFounder[]>([]);
   usePageMeta(
     "About Us | Grover Bespoke",
     "Grover was founded on a simple belief - good clothing truly changes how you feel. Learn about our story, our founder and our bespoke tailoring approach."
   );
+
+  const slides: PublicFounder[] = founders.length > 0 ? founders : fallbackSlides;
 
   const rootsTailorContainerRef = useRef<HTMLDivElement>(null);
   const rootsTailorRef = useRef<HTMLDivElement>(null);
@@ -57,11 +62,19 @@ export default function AboutUs() {
   useParallax(journeyContainerRef, [{ ref: journeyBgRef }]);
 
   useEffect(() => {
+    fetchFounders()
+      .then((data) => setFounders(data))
+      .catch(() => setFounders([]));
+  }, []);
+
+  useEffect(() => {
+    setCurrentSlide(0);
+    if (slides.length === 0) return;
     const timer = setInterval(() => {
       setCurrentSlide((p) => (p === slides.length - 1 ? 0 : p + 1));
     }, 4000);
     return () => clearInterval(timer);
-  }, []);
+  }, [slides.length]);
   useParallax(scatter1ContainerRef, [{ ref: scatter1Ref }]);
   useParallax(scatter2ContainerRef, [{ ref: scatter2Ref }]);
   useParallax(scatter3ContainerRef, [{ ref: scatter3Ref }]);
@@ -163,7 +176,7 @@ export default function AboutUs() {
       <section className="section-block bg-paper-warm px-6">
         <div className="container-page grid grid-cols-1 md:grid-cols-[1fr_1.2fr] gap-20 items-center">
           <div>
-            <img src={founderImg} alt={slides[currentSlide].name} className="h-[620px] w-full object-cover" />
+            <img src={slides[currentSlide].image_url || founderImg} alt={slides[currentSlide].name} className="h-[620px] w-full object-cover" />
           </div>
           <div className="pl-10 relative">
                 <p className="section-kicker mb-6">Our Commitment</p>

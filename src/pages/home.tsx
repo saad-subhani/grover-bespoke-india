@@ -25,22 +25,19 @@ import suit2 from "../assets/suit2.jpg"
 import suit3 from "../assets/suit3.jpg"
 import tailor1 from "../assets/tailor1.png"
 import tailor2 from "../assets/tailor2.png"
-import client1 from "../assets/client1.jpg"
-import client2 from "../assets/client2.jpg"
-import client3 from "../assets/client3.jpg"
-import client4 from "../assets/client4.jpg"
 import cloth2 from "../assets/cloth2.png"
 import cloth3 from "../assets/cloth3.png"
 import cloth4 from "../assets/cloth4.png"
 
-
-
 import BookingSection from "../components/BookingSection";
 import Footer from "../components/footer";
 import { usePageMeta } from "../lib/usePageMeta";
+import { fetchTestimonials } from "../services/api";
+import type { Testimonial } from "../services/api";
 
 export default function Home() {
   const [showPreloader, setShowPreloader] = useState(true)
+  const [siteTestimonials, setSiteTestimonials] = useState<Testimonial[]>([])
   usePageMeta(
     "Grover Bespoke | Custom Tailoring & Bespoke Clothing",
     "Grover Bespoke - custom tailored suits, blazers, ethnic wear and formal clothing for men and women. Premium fabrics, bespoke fits and a simple appointment process."
@@ -83,6 +80,12 @@ export default function Home() {
     document.body.style.overflow = showPreloader ? "hidden" : ""
     return () => { document.body.style.overflow = "" }
   }, [showPreloader])
+
+  useEffect(() => {
+    fetchTestimonials()
+      .then(setSiteTestimonials)
+      .catch((err) => console.error("Failed to load testimonials:", err))
+  }, [])
 
   function handlePreloaderComplete() {
     document.body.style.overflow = ""
@@ -1303,66 +1306,16 @@ export default function Home() {
       `}
     </style>
     
-    {/* By setting width to 200% and having exactly 8 identical halves, we ensure seamless -50% translation */}
+    {/* Duplicated once so the -50% translation loops seamlessly */}
     <div className="animate-marquee">
-      {[
-        {
-          img: client3,
-          name: "Mr. Arthur Pendelton",
-          loc: "London",
-          review: "The craftsmanship is unparalleled. I've never felt more confident in a suit. Grover's attention to detail is truly something special."
-        },
-        {
-          img: client4,
-          name: "Mr. Karan Kathuria",
-          loc: "New Delhi",
-          review: "Impeccable service from start to finish. The team at Grover Bespoke knows exactly how to craft a suit that fits both your body and personality."
-        },
-        {
-          img: client2,
-          name: "Mr. Sam Relph",
-          loc: "Turkey",
-          review: "Amazing selection.. Amazing service.. Have been visiting Grover's for all my custom tailoring needs since the last 10 years and all I can say is that this is the best collection and tailoring services I've seen in my life."
-        },
-        {
-          img: client1,
-          name: "Mr. Francis Taylor",
-          loc: "New Delhi",
-          review: "A masterpiece of tailoring. The fabric quality and the precision of the cut are beyond anything I've experienced before."
-        }
-      ].concat([
-        {
-          img: client3,
-          name: "Mr. Arthur Pendelton",
-          loc: "London",
-          review: "The craftsmanship is unparalleled. I've never felt more confident in a suit. Grover's attention to detail is truly something special."
-        },
-        {
-          img: client4,
-          name: "Mr. Karan Kathuria",
-          loc: "New Delhi",
-          review: "Impeccable service from start to finish. The team at Grover Bespoke knows exactly how to craft a suit that fits both your body and personality."
-        },
-        {
-          img: client2,
-          name: "Mr. Sam Relph",
-          loc: "Turkey",
-          review: "Amazing selection.. Amazing service.. Have been visiting Grover's for all my custom tailoring needs since the last 10 years and all I can say is that this is the best collection and tailoring services I've seen in my life."
-        },
-        {
-          img: client1,
-          name: "Mr. Francis Taylor",
-          loc: "New Delhi",
-          review: "A masterpiece of tailoring. The fabric quality and the precision of the cut are beyond anything I've experienced before."
-        }
-      ]).map((client, idx) => (
-        <div key={idx} className="w-[85vw] md:w-[500px] flex-shrink-0 pr-[18px]">
+      {[...siteTestimonials, ...siteTestimonials].map((client, idx) => (
+        <div key={`${client.id}-${idx}`} className="w-[85vw] md:w-[500px] flex-shrink-0 pr-[18px]">
           <div className="relative overflow-hidden group/card aspect-square md:aspect-auto md:h-[640px]">
             
             {/* BACKGROUND IMAGE */}
             <img
-              src={client.img}
-              alt="Client"
+              src={client.image_url}
+              alt={client.name}
               className="h-full w-full object-cover object-center transition-all duration-300 grayscale md:grayscale-0 md:group-hover/card:grayscale"
             />
 
@@ -1399,7 +1352,7 @@ export default function Home() {
               className="mt-[10px] text-[14px] text-[#8e8e8e]"
               style={{ fontFamily: "Open Sans" }}
             >
-              {client.loc}
+              {client.location}
             </p>
           </div>
 

@@ -534,6 +534,807 @@ router.post("/categories/:id/image", upload.single("image"), async (req, res) =>
   }
 });
 
+// ─── Testimonials (admin CRUD) ────────────────────────────────
+
+router.get("/blogs", async (req, res) => {
+  try {
+    const { page = "1", limit = "100", search, status } = req.query;
+    const where = {};
+    if (status) where.status = status;
+    if (search) {
+      where.OR = [
+        { title: { contains: search } },
+        { slug: { contains: search } },
+      ];
+    }
+
+    const pageNum = Math.max(1, Number(page));
+    const limitNum = Math.min(100, Math.max(1, Number(limit)));
+    const skip = (pageNum - 1) * limitNum;
+
+    const [blogs, total] = await Promise.all([
+      prisma.blog.findMany({
+        where,
+        skip,
+        take: limitNum,
+        orderBy: { publishedDate: "desc" },
+      }),
+      prisma.blog.count({ where }),
+    ]);
+
+    res.json({
+      success: true,
+      data: blogs,
+      meta: { page: pageNum, limit: limitNum, total, total_pages: Math.ceil(total / limitNum) },
+    });
+  } catch (err) {
+    console.error("GET /admin/blogs error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+router.get("/blogs/:id", async (req, res) => {
+  try {
+    const blog = await prisma.blog.findUnique({ where: { id: Number(req.params.id) } });
+    if (!blog) return res.status(404).json({ success: false, error: { message: "Blog not found" } });
+    res.json({ success: true, data: blog });
+  } catch (err) {
+    console.error("GET /admin/blogs/:id error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+router.post("/blogs", upload.single("image"), async (req, res) => {
+  try {
+    const { title, excerpt, content, slug, status, published_date, meta_title, meta_description } = req.body;
+    if (!title || !excerpt || !content) {
+      return res.status(400).json({ success: false, error: { message: "Missing required fields: title, excerpt, content" } });
+    }
+    if (!req.file) {
+      return res.status(400).json({ success: false, error: { message: "Featured image is required" } });
+    }
+
+    // Generate slug if not provided, ensure uniqueness
+    let finalSlug = slug?.trim() || title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+    let slugCounter = 0;
+    while (true) {
+      const exists = await prisma.blog.findUnique({ where: { slug: slugCounter > 0 ? `${finalSlug}-${slugCounter}` : finalSlug } });
+      if (!exists) break;
+      slugCounter++;
+    }
+    finalSlug = slugCounter > 0 ? `${finalSlug}-${slugCounter}` : finalSlug;
+
+    const blog = await prisma.blog.create({
+      data: {
+        title: title.trim(),
+        slug: finalSlug,
+        excerpt: excerpt.trim(),
+        content: sanitizeHtml(content, sanitizeOpts),
+        imageUrl: `/uploads/${req.file.filename}`,
+        metaTitle: meta_title?.trim() || null,
+        metaDescription: meta_description?.trim() || null,
+        status: status || "published",
+        publishedDate: published_date ? new Date(published_date) : new Date(),
+      },
+    });
+
+    res.status(201).json({ success: true, data: blog });
+  } catch (err) {
+    console.error("POST /admin/blogs error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+router.put("/blogs/:id", upload.single("image"), async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    const existing = await prisma.blog.findUnique({ where: { id } });
+    if (!existing) return res.status(404).json({ success: false, error: { message: "Blog not found" } });
+
+    const { title, excerpt, content, slug, status, published_date, meta_title, meta_description } = req.body;
+
+    let imageUrl = existing.imageUrl;
+    if (req.file) {
+      const oldPath = path.join(uploadsDir, path.basename(existing.imageUrl));
+      if (fs.existsSync(oldPath)) fs.unlinkSync(oldPath);
+      imageUrl = `/uploads/${req.file.filename}`;
+    }
+
+    let finalSlug = slug?.trim() || title?.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") || existing.slug;
+    if (finalSlug !== existing.slug) {
+      let slugCounter = 0;
+      while (true) {
+        const exists = await prisma.blog.findUnique({ where: { slug: slugCounter > 0 ? `${finalSlug}-${slugCounter}` : finalSlug } });
+        if (!exists || exists.id === id) break;
+        slugCounter++;
+      }
+      finalSlug = slugCounter > 0 ? `${finalSlug}-${slugCounter}` : finalSlug;
+    }
+
+    const blog = await prisma.blog.update({
+      where: { id },
+      data: {
+        title: title?.trim() || existing.title,
+        slug: finalSlug,
+        excerpt: excerpt?.trim() || existing.excerpt,
+        content: content !== undefined ? sanitizeHtml(content, sanitizeOpts) : existing.content,
+        imageUrl,
+        metaTitle: meta_title !== undefined ? (meta_title?.trim() || null) : existing.metaTitle,
+        metaDescription: meta_description !== undefined ? (meta_description?.trim() || null) : existing.metaDescription,
+        status: status || existing.status,
+        publishedDate: published_date ? new Date(published_date) : existing.publishedDate,
+      },
+    });
+
+    res.json({ success: true, data: blog });
+  } catch (err) {
+    console.error("PUT /admin/blogs/:id error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+router.delete("/blogs/:id", async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    const existing = await prisma.blog.findUnique({ where: { id } });
+    if (!existing) return res.status(404).json({ success: false, error: { message: "Blog not found" } });
+
+    const filePath = path.join(uploadsDir, path.basename(existing.imageUrl));
+    if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+
+    await prisma.blog.delete({ where: { id } });
+    res.json({ success: true, data: { message: "Blog deleted" } });
+  } catch (err) {
+    console.error("DELETE /admin/blogs/:id error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+// POST /admin/images — upload a single image and return its URL
+// (used to embed images inside rich-text blog content)
+router.post("/images", upload.single("image"), async (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({ success: false, error: { message: "Image is required" } });
+    }
+    res.status(201).json({ success: true, data: { url: `/uploads/${req.file.filename}` } });
+  } catch (err) {
+    console.error("POST /admin/images error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+// ─── Testimonials (admin CRUD) ────────────────────────────────
+
+router.get("/testimonials", async (_req, res) => {
+  try {
+    const testimonials = await prisma.testimonial.findMany({
+      orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
+    });
+    res.json({ success: true, data: testimonials });
+  } catch (err) {
+    console.error("GET /admin/testimonials error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+router.post("/testimonials", upload.single("image"), async (req, res) => {
+  try {
+    const { name, location, review, sort_order, is_active } = req.body;
+    if (!name || !location || !review) {
+      return res.status(400).json({ success: false, error: { message: "Missing required fields: name, location, review" } });
+    }
+    if (!req.file) {
+      return res.status(400).json({ success: false, error: { message: "Image is required" } });
+    }
+
+    let sortOrder = sort_order !== undefined && sort_order !== "" ? Number(sort_order) : null;
+    if (sortOrder === null || Number.isNaN(sortOrder)) {
+      const maxSort = await prisma.testimonial.aggregate({ _max: { sortOrder: true } });
+      sortOrder = (maxSort._max.sortOrder ?? -1) + 1;
+    }
+
+    const testimonial = await prisma.testimonial.create({
+      data: {
+        name: name.trim(),
+        location: location.trim(),
+        review: sanitizeHtml(review.trim(), { allowedTags: [], disallowedTagsMode: "discard" }),
+        imageUrl: `/uploads/${req.file.filename}`,
+        sortOrder,
+        isActive: is_active === undefined ? true : is_active === "true" || is_active === true,
+      },
+    });
+
+    res.status(201).json({ success: true, data: testimonial });
+  } catch (err) {
+    console.error("POST /admin/testimonials error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+router.put("/testimonials/:id", upload.single("image"), async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    const existing = await prisma.testimonial.findUnique({ where: { id } });
+    if (!existing) return res.status(404).json({ success: false, error: { message: "Testimonial not found" } });
+
+    const { name, location, review, sort_order, is_active } = req.body;
+
+    let imageUrl = existing.imageUrl;
+    if (req.file) {
+      // Remove replaced image from disk if it lives in uploads
+      const oldPath = path.join(uploadsDir, path.basename(existing.imageUrl));
+      if (fs.existsSync(oldPath)) fs.unlinkSync(oldPath);
+      imageUrl = `/uploads/${req.file.filename}`;
+    }
+
+    const testimonial = await prisma.testimonial.update({
+      where: { id },
+      data: {
+        name: name ? name.trim() : existing.name,
+        location: location ? location.trim() : existing.location,
+        review: review !== undefined ? sanitizeHtml(review.trim(), { allowedTags: [], disallowedTagsMode: "discard" }) : existing.review,
+        imageUrl,
+        sortOrder: sort_order !== undefined && sort_order !== "" ? Number(sort_order) : existing.sortOrder,
+        isActive: is_active === undefined ? existing.isActive : (is_active === "true" || is_active === true),
+      },
+    });
+
+    res.json({ success: true, data: testimonial });
+  } catch (err) {
+    console.error("PUT /admin/testimonials/:id error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+router.delete("/testimonials/:id", async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    const existing = await prisma.testimonial.findUnique({ where: { id } });
+    if (!existing) return res.status(404).json({ success: false, error: { message: "Testimonial not found" } });
+
+    const filePath = path.join(uploadsDir, path.basename(existing.imageUrl));
+    if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+
+    await prisma.testimonial.delete({ where: { id } });
+    res.json({ success: true, data: { message: "Testimonial deleted" } });
+  } catch (err) {
+    console.error("DELETE /admin/testimonials/:id error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+// ─── Social Links (admin CRUD) ───────────────────────────────
+
+// GET /admin/social-links — all platforms (url may be null)
+router.get("/social-links", async (_req, res) => {
+  try {
+    const links = await prisma.socialLink.findMany({ orderBy: [{ sortOrder: "asc" }, { id: "asc" }] });
+    res.json({ success: true, data: links });
+  } catch (err) {
+    console.error("GET /admin/social-links error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+// PUT /admin/social-links/:id — update url for a platform
+router.put("/social-links/:id", async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    const existing = await prisma.socialLink.findUnique({ where: { id } });
+    if (!existing) return res.status(404).json({ success: false, error: { message: "Social link not found" } });
+
+    const { url } = req.body;
+    const link = await prisma.socialLink.update({
+      where: { id },
+      data: { url: url !== undefined && url !== null ? String(url).trim() || null : existing.url },
+    });
+    res.json({ success: true, data: link });
+  } catch (err) {
+    console.error("PUT /admin/social-links/:id error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+// ─── Videos (admin CRUD) ─────────────────────────────────────
+
+// Multer instance allowing video files + cover images
+const mediaStorage = multer.diskStorage({
+  destination: (_req, _file, cb) => cb(null, uploadsDir),
+  filename: (_req, file, cb) => {
+    const unique = Date.now() + "-" + Math.round(Math.random() * 1e9);
+    cb(null, unique + path.extname(file.originalname));
+  },
+});
+const mediaUpload = multer({
+  storage: mediaStorage,
+  limits: { fileSize: 200 * 1024 * 1024 },
+  fileFilter: (_req, file, cb) => {
+    const imageRe = /jpeg|jpg|png|gif|webp|svg/;
+    const videoRe = /mp4|webm|ogg|mov|m4v/;
+    const ext = path.extname(file.originalname).toLowerCase().slice(1);
+    if (file.mimetype.startsWith("video/") && videoRe.test(ext)) return cb(null, true);
+    if (imageRe.test(ext)) return cb(null, true);
+    cb(new Error("Allowed files: images (jpg, png, gif, webp, svg) or videos (mp4, webm, ogg, mov, m4v)"));
+  },
+});
+
+// GET /admin/videos
+router.get("/videos", async (_req, res) => {
+  try {
+    const videos = await prisma.video.findMany({ orderBy: [{ sortOrder: "asc" }, { id: "asc" }] });
+    const mapped = videos.map((v) => ({
+      id: v.id,
+      title: v.title,
+      video_type: v.videoType,
+      video_url: v.videoUrl,
+      cover_image: v.coverImage,
+      sort_order: v.sortOrder,
+      is_active: v.isActive,
+      created_at: v.createdAt,
+      updated_at: v.updatedAt,
+    }));
+    res.json({ success: true, data: mapped });
+  } catch (err) {
+    console.error("GET /admin/videos error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+router.get("/videos/:id", async (req, res) => {
+  try {
+    const video = await prisma.video.findUnique({ where: { id: Number(req.params.id) } });
+    if (!video) return res.status(404).json({ success: false, error: { message: "Video not found" } });
+    res.json({
+      success: true,
+      data: {
+        id: video.id,
+        title: video.title,
+        video_type: video.videoType,
+        video_url: video.videoUrl,
+        cover_image: video.coverImage,
+        sort_order: video.sortOrder,
+        is_active: video.isActive,
+        created_at: video.createdAt,
+        updated_at: video.updatedAt,
+      },
+    });
+  } catch (err) {
+    console.error("GET /admin/videos/:id error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+// POST /admin/videos — body: title, video_type, video_url, sort_order, is_active
+// fields: cover (image), video (optional video file for self_hosted)
+router.post("/videos", mediaUpload.fields([{ name: "cover", maxCount: 1 }, { name: "video", maxCount: 1 }]), async (req, res) => {
+  try {
+    const { title, video_type, video_url, sort_order, is_active } = req.body;
+    if (!title || !title.trim()) {
+      return res.status(400).json({ success: false, error: { message: "Title is required" } });
+    }
+
+    const files = req.files || {};
+    const cover = files.cover?.[0];
+
+    let finalVideoType = video_type || "self_hosted";
+    let finalVideoUrl = video_url?.trim() || "";
+
+    // If a video file is uploaded, use it (self-hosted)
+    if (files.video?.[0]) {
+      finalVideoType = "self_hosted";
+      finalVideoUrl = `/uploads/${files.video[0].filename}`;
+    } else if (finalVideoType !== "self_hosted" && !finalVideoUrl) {
+      return res.status(400).json({ success: false, error: { message: "Video URL is required for this type" } });
+    }
+
+    if (!finalVideoUrl) {
+      return res.status(400).json({ success: false, error: { message: "Video source is required (upload a file or provide a URL)" } });
+    }
+
+    let sortOrder = sort_order !== undefined && sort_order !== "" ? Number(sort_order) : null;
+    if (sortOrder === null || Number.isNaN(sortOrder)) {
+      const maxSort = await prisma.video.aggregate({ _max: { sortOrder: true } });
+      sortOrder = (maxSort._max.sortOrder ?? -1) + 1;
+    }
+
+    const video = await prisma.video.create({
+      data: {
+        title: title.trim(),
+        videoType: finalVideoType,
+        videoUrl: finalVideoUrl,
+        coverImage: cover ? `/uploads/${cover.filename}` : null,
+        sortOrder,
+        isActive: is_active === undefined ? true : (is_active === "true" || is_active === true),
+      },
+    });
+
+    res.status(201).json({ success: true, data: video });
+  } catch (err) {
+    console.error("POST /admin/videos error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+// PUT /admin/videos/:id
+router.put("/videos/:id", mediaUpload.fields([{ name: "cover", maxCount: 1 }, { name: "video", maxCount: 1 }]), async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    const existing = await prisma.video.findUnique({ where: { id } });
+    if (!existing) return res.status(404).json({ success: false, error: { message: "Video not found" } });
+
+    const { title, video_type, video_url, sort_order, is_active } = req.body;
+    const files = req.files || {};
+    const cover = files.cover?.[0];
+
+    let finalVideoType = video_type || existing.videoType;
+    let finalVideoUrl = video_url?.trim() ?? "";
+
+    if (files.video?.[0]) {
+      // Replace old self-hosted video file
+      if (existing.videoType === "self_hosted" && existing.videoUrl.startsWith("/uploads/")) {
+        const oldVid = path.join(uploadsDir, path.basename(existing.videoUrl));
+        if (fs.existsSync(oldVid)) fs.unlinkSync(oldVid);
+      }
+      finalVideoType = "self_hosted";
+      finalVideoUrl = `/uploads/${files.video[0].filename}`;
+    } else if (video_url !== undefined && video_url !== null) {
+      finalVideoUrl = video_url.trim();
+      if (!finalVideoUrl && finalVideoType === "self_hosted" && existing.videoType === "self_hosted") {
+        finalVideoUrl = existing.videoUrl;
+      }
+    } else {
+      finalVideoUrl = existing.videoUrl;
+      finalVideoType = existing.videoType;
+    }
+
+    if (finalVideoType !== "self_hosted" && !finalVideoUrl) {
+      return res.status(400).json({ success: false, error: { message: "Video URL is required for this type" } });
+    }
+    if (!finalVideoUrl) {
+      return res.status(400).json({ success: false, error: { message: "Video source is required" } });
+    }
+
+    // Replace cover image if new one uploaded
+    let coverImage = existing.coverImage;
+    if (cover) {
+      if (existing.coverImage && existing.coverImage.startsWith("/uploads/")) {
+        const oldCover = path.join(uploadsDir, path.basename(existing.coverImage));
+        if (fs.existsSync(oldCover)) fs.unlinkSync(oldCover);
+      }
+      coverImage = `/uploads/${cover.filename}`;
+    }
+
+    const video = await prisma.video.update({
+      where: { id },
+      data: {
+        title: title?.trim() || existing.title,
+        videoType: finalVideoType,
+        videoUrl: finalVideoUrl,
+        coverImage,
+        sortOrder: sort_order !== undefined && sort_order !== "" ? Number(sort_order) : existing.sortOrder,
+        isActive: is_active === undefined ? existing.isActive : (is_active === "true" || is_active === true),
+      },
+    });
+
+    res.json({ success: true, data: video });
+  } catch (err) {
+    console.error("PUT /admin/videos/:id error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+router.delete("/videos/:id", async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    const existing = await prisma.video.findUnique({ where: { id } });
+    if (!existing) return res.status(404).json({ success: false, error: { message: "Video not found" } });
+
+    const coverPath = existing.coverImage?.startsWith("/uploads/") ? path.join(uploadsDir, path.basename(existing.coverImage)) : null;
+    if (coverPath && fs.existsSync(coverPath)) fs.unlinkSync(coverPath);
+
+    if (existing.videoType === "self_hosted" && existing.videoUrl.startsWith("/uploads/")) {
+      const vidPath = path.join(uploadsDir, path.basename(existing.videoUrl));
+      if (fs.existsSync(vidPath)) fs.unlinkSync(vidPath);
+    }
+
+    await prisma.video.delete({ where: { id } });
+    res.json({ success: true, data: { message: "Video deleted" } });
+  } catch (err) {
+    console.error("DELETE /admin/videos/:id error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+// ─── Founders (admin CRUD) ──────────────────────────────────
+
+// GET /admin/founders — all founders (image may be null)
+router.get("/founders", async (_req, res) => {
+  try {
+    const founders = await prisma.founder.findMany({ orderBy: [{ sortOrder: "asc" }, { id: "asc" }] });
+    const mapped = founders.map((f) => ({
+      id: f.id,
+      title: f.title,
+      name: f.name,
+      role: f.role,
+      message: f.message,
+      image_url: f.imageUrl,
+      sort_order: f.sortOrder,
+      is_active: f.isActive,
+      created_at: f.createdAt,
+      updated_at: f.updatedAt,
+    }));
+    res.json({ success: true, data: mapped });
+  } catch (err) {
+    console.error("GET /admin/founders error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+// GET /admin/founders/:id
+router.get("/founders/:id", async (req, res) => {
+  try {
+    const founder = await prisma.founder.findUnique({ where: { id: Number(req.params.id) } });
+    if (!founder) return res.status(404).json({ success: false, error: { message: "Founder not found" } });
+    res.json({
+      success: true,
+      data: {
+        id: founder.id,
+        title: founder.title,
+        name: founder.name,
+        role: founder.role,
+        message: founder.message,
+        image_url: founder.imageUrl,
+        sort_order: founder.sortOrder,
+        is_active: founder.isActive,
+        created_at: founder.createdAt,
+        updated_at: founder.updatedAt,
+      },
+    });
+  } catch (err) {
+    console.error("GET /admin/founders/:id error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+// POST /admin/founders — body: title, name, role, message, sort_order, is_active
+// field: image (optional portrait)
+router.post("/founders", mediaUpload.single("image"), async (req, res) => {
+  try {
+    const { title, name, role, message, sort_order, is_active } = req.body;
+    if (!name || !name.trim() || !role || !role.trim() || !message || !message.trim()) {
+      return res.status(400).json({ success: false, error: { message: "Name, role and message are required" } });
+    }
+
+    let sortOrder = sort_order !== undefined && sort_order !== "" ? Number(sort_order) : null;
+    if (sortOrder === null || Number.isNaN(sortOrder)) {
+      const maxSort = await prisma.founder.aggregate({ _max: { sortOrder: true } });
+      sortOrder = (maxSort._max.sortOrder ?? -1) + 1;
+    }
+
+    const founder = await prisma.founder.create({
+      data: {
+        title: title?.trim() ?? "Founder's Message",
+        name: name.trim(),
+        role: role.trim(),
+        message: message.trim(),
+        imageUrl: req.file ? `/uploads/${req.file.filename}` : null,
+        sortOrder,
+        isActive: is_active === undefined ? true : (is_active === "true" || is_active === true),
+      },
+    });
+
+    res.status(201).json({ success: true, data: founder });
+  } catch (err) {
+    console.error("POST /admin/founders error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+// PUT /admin/founders/:id — optional image replacement
+router.put("/founders/:id", mediaUpload.single("image"), async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    const existing = await prisma.founder.findUnique({ where: { id } });
+    if (!existing) return res.status(404).json({ success: false, error: { message: "Founder not found" } });
+
+    const { title, name, role, message, sort_order, is_active, remove_image } = req.body;
+
+    let nextImage = existing.imageUrl;
+    if (req.file) {
+      if (existing.imageUrl && existing.imageUrl.startsWith("/uploads/")) {
+        const oldImg = path.join(uploadsDir, path.basename(existing.imageUrl));
+        if (fs.existsSync(oldImg)) fs.unlinkSync(oldImg);
+      }
+      nextImage = `/uploads/${req.file.filename}`;
+    } else if (remove_image === "true" || remove_image === true) {
+      if (existing.imageUrl && existing.imageUrl.startsWith("/uploads/")) {
+        const oldImg = path.join(uploadsDir, path.basename(existing.imageUrl));
+        if (fs.existsSync(oldImg)) fs.unlinkSync(oldImg);
+      }
+      nextImage = null;
+    }
+
+    const founder = await prisma.founder.update({
+      where: { id },
+      data: {
+        title: title !== undefined && title !== "" ? title.trim() : existing.title,
+        name: name !== undefined && name !== "" ? name.trim() : existing.name,
+        role: role !== undefined && role !== "" ? role.trim() : existing.role,
+        message: message !== undefined && message !== "" ? message.trim() : existing.message,
+        imageUrl: nextImage,
+        sortOrder: sort_order !== undefined && sort_order !== "" ? Number(sort_order) : existing.sortOrder,
+        isActive: is_active === undefined ? existing.isActive : (is_active === "true" || is_active === true),
+      },
+    });
+
+    res.json({ success: true, data: founder });
+  } catch (err) {
+    console.error("PUT /admin/founders/:id error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+// DELETE /admin/founders/:id — removes founder and its image
+router.delete("/founders/:id", async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    const existing = await prisma.founder.findUnique({ where: { id } });
+    if (!existing) return res.status(404).json({ success: false, error: { message: "Founder not found" } });
+
+    if (existing.imageUrl && existing.imageUrl.startsWith("/uploads/")) {
+      const imgPath = path.join(uploadsDir, path.basename(existing.imageUrl));
+      if (fs.existsSync(imgPath)) fs.unlinkSync(imgPath);
+    }
+
+    await prisma.founder.delete({ where: { id } });
+    res.json({ success: true, data: { message: "Founder deleted" } });
+  } catch (err) {
+    console.error("DELETE /admin/founders/:id error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+// ─── Fabric Categories (Sample Swatches) ─────────────────────
+
+router.get("/fabric-categories", async (_req, res) => {
+  try {
+    const items = await prisma.fabricCategory.findMany({ orderBy: [{ sortOrder: "asc" }, { id: "asc" }] });
+    const mapped = items.map((f) => ({
+      id: f.id,
+      title: f.title,
+      description: f.description,
+      image_url: f.imageUrl,
+      sort_order: f.sortOrder,
+      is_active: f.isActive,
+      created_at: f.createdAt,
+      updated_at: f.updatedAt,
+    }));
+    res.json({ success: true, data: mapped });
+  } catch (err) {
+    console.error("GET /admin/fabric-categories error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+// GET /admin/fabric-categories/:id
+router.get("/fabric-categories/:id", async (req, res) => {
+  try {
+    const item = await prisma.fabricCategory.findUnique({ where: { id: Number(req.params.id) } });
+    if (!item) return res.status(404).json({ success: false, error: { message: "Fabric category not found" } });
+    res.json({
+      success: true,
+      data: {
+        id: item.id,
+        title: item.title,
+        description: item.description,
+        image_url: item.imageUrl,
+        sort_order: item.sortOrder,
+        is_active: item.isActive,
+        created_at: item.createdAt,
+        updated_at: item.updatedAt,
+      },
+    });
+  } catch (err) {
+    console.error("GET /admin/fabric-categories/:id error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+// POST /admin/fabric-categories — body: title, description, sort_order, is_active
+// field: image (optional fabric swatch image)
+router.post("/fabric-categories", mediaUpload.single("image"), async (req, res) => {
+  try {
+    const { title, description, sort_order, is_active } = req.body;
+    if (!title || !title.trim() || !description || !description.trim()) {
+      return res.status(400).json({ success: false, error: { message: "Title and description are required" } });
+    }
+
+    let sortOrder = sort_order !== undefined && sort_order !== "" ? Number(sort_order) : null;
+    if (sortOrder === null || Number.isNaN(sortOrder)) {
+      const maxSort = await prisma.fabricCategory.aggregate({ _max: { sortOrder: true } });
+      sortOrder = (maxSort._max.sortOrder ?? -1) + 1;
+    }
+
+    const item = await prisma.fabricCategory.create({
+      data: {
+        title: title.trim(),
+        description: description.trim(),
+        imageUrl: req.file ? `/uploads/${req.file.filename}` : null,
+        sortOrder,
+        isActive: is_active === undefined ? true : (is_active === "true" || is_active === true),
+      },
+    });
+
+    res.status(201).json({ success: true, data: item });
+  } catch (err) {
+    console.error("POST /admin/fabric-categories error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+// PUT /admin/fabric-categories/:id — optional image replacement
+router.put("/fabric-categories/:id", mediaUpload.single("image"), async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    const existing = await prisma.fabricCategory.findUnique({ where: { id } });
+    if (!existing) return res.status(404).json({ success: false, error: { message: "Fabric category not found" } });
+
+    const { title, description, sort_order, is_active, remove_image } = req.body;
+
+    let nextImage = existing.imageUrl;
+    if (req.file) {
+      if (existing.imageUrl && existing.imageUrl.startsWith("/uploads/")) {
+        const oldImg = path.join(uploadsDir, path.basename(existing.imageUrl));
+        if (fs.existsSync(oldImg)) fs.unlinkSync(oldImg);
+      }
+      nextImage = `/uploads/${req.file.filename}`;
+    } else if (remove_image === "true" || remove_image === true) {
+      if (existing.imageUrl && existing.imageUrl.startsWith("/uploads/")) {
+        const oldImg = path.join(uploadsDir, path.basename(existing.imageUrl));
+        if (fs.existsSync(oldImg)) fs.unlinkSync(oldImg);
+      }
+      nextImage = null;
+    }
+
+    const item = await prisma.fabricCategory.update({
+      where: { id },
+      data: {
+        title: title !== undefined && title !== "" ? title.trim() : existing.title,
+        description: description !== undefined && description !== "" ? description.trim() : existing.description,
+        imageUrl: nextImage,
+        sortOrder: sort_order !== undefined && sort_order !== "" ? Number(sort_order) : existing.sortOrder,
+        isActive: is_active === undefined ? existing.isActive : (is_active === "true" || is_active === true),
+      },
+    });
+
+    res.json({ success: true, data: item });
+  } catch (err) {
+    console.error("PUT /admin/fabric-categories/:id error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+// DELETE /admin/fabric-categories/:id — removes item and its image
+router.delete("/fabric-categories/:id", async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    const existing = await prisma.fabricCategory.findUnique({ where: { id } });
+    if (!existing) return res.status(404).json({ success: false, error: { message: "Fabric category not found" } });
+
+    if (existing.imageUrl && existing.imageUrl.startsWith("/uploads/")) {
+      const imgPath = path.join(uploadsDir, path.basename(existing.imageUrl));
+      if (fs.existsSync(imgPath)) fs.unlinkSync(imgPath);
+    }
+
+    await prisma.fabricCategory.delete({ where: { id } });
+    res.json({ success: true, data: { message: "Fabric category deleted" } });
+  } catch (err) {
+    console.error("DELETE /admin/fabric-categories/:id error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
 // ─── Enquiries ────────────────────────────────────────────────
 
 router.get("/enquiries", async (req, res) => {
@@ -729,6 +1530,94 @@ router.delete("/orders/:id", async (req, res) => {
     res.json({ success: true, data: { message: "Order deleted" } });
   } catch (err) {
     console.error("DELETE /admin/orders/:id error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+// ─── Users / Customers ────────────────────────────────────────
+
+router.get("/users", async (_req, res) => {
+  try {
+    const [users, spendByUser, guestOrderCount, totalOrderCount] = await Promise.all([
+      prisma.user.findMany({
+        orderBy: { createdAt: "desc" },
+        include: { _count: { select: { orders: true } } },
+      }),
+      prisma.order.groupBy({
+        by: ["userId"],
+        where: { userId: { not: null } },
+        _sum: { price: true },
+      }),
+      prisma.order.count({ where: { userId: null } }),
+      prisma.order.count(),
+    ]);
+
+    const spendMap = new Map(spendByUser.map((s) => [s.userId, Number(s._sum.price || 0)]));
+
+    const mapped = users.map((u) => ({
+      id: u.id,
+      name: u.name,
+      email: u.email,
+      phone: u.phone,
+      total_orders: u._count.orders,
+      total_spent: spendMap.get(u.id) || 0,
+      created_at: u.createdAt,
+    }));
+
+    res.json({
+      success: true,
+      data: mapped,
+      meta: {
+        total_users: mapped.length,
+        total_orders: totalOrderCount,
+        registered_orders: totalOrderCount - guestOrderCount,
+        guest_orders: guestOrderCount,
+      },
+    });
+  } catch (err) {
+    console.error("GET /admin/users error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+router.get("/users/:id", async (req, res) => {
+  try {
+    const user = await prisma.user.findUnique({
+      where: { id: Number(req.params.id) },
+      include: {
+        orders: {
+          orderBy: { createdAt: "desc" },
+          include: { items: true },
+        },
+      },
+    });
+    if (!user) return res.status(404).json({ success: false, error: { message: "User not found" } });
+
+    const ordersTotal = user.orders.reduce((sum, o) => sum + Number(o.price || 0), 0);
+
+    res.json({
+      success: true,
+      data: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        phone: user.phone,
+        created_at: user.createdAt,
+        total_orders: user.orders.length,
+        total_spent: ordersTotal,
+        orders: user.orders.map((o) => ({
+          id: o.id,
+          reference: `ORD-${o.id}`,
+          status: o.status,
+          source: o.source,
+          price: o.price ? Number(o.price) : null,
+          items_count: o.items.length,
+          created_at: o.createdAt,
+        })),
+      },
+    });
+  } catch (err) {
+    console.error("GET /admin/users/:id error:", err);
     res.status(500).json({ success: false, error: { message: "Internal server error" } });
   }
 });
