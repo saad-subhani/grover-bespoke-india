@@ -1335,6 +1335,153 @@ router.delete("/fabric-categories/:id", async (req, res) => {
   }
 });
 
+// ─── Collections (Home Page Collections) ──────────────────────
+// Collections power the dynamic "Browse Collection" mosaic on the home page
+// (6 per gender). Each has an image and a name shown on hover.
+
+router.get("/collections", async (req, res) => {
+  try {
+    const { gender } = req.query;
+    const where = {};
+    if (gender) where.gender = gender;
+    const items = await prisma.collection.findMany({
+      where,
+      orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
+    });
+    const mapped = items.map((c) => ({
+      id: c.id,
+      name: c.name,
+      gender: c.gender,
+      image_url: c.imageUrl,
+      sort_order: c.sortOrder,
+      is_active: c.isActive,
+      created_at: c.createdAt,
+      updated_at: c.updatedAt,
+    }));
+    res.json({ success: true, data: mapped });
+  } catch (err) {
+    console.error("GET /admin/collections error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+// GET /admin/collections/:id
+router.get("/collections/:id", async (req, res) => {
+  try {
+    const item = await prisma.collection.findUnique({ where: { id: Number(req.params.id) } });
+    if (!item) return res.status(404).json({ success: false, error: { message: "Collection not found" } });
+    res.json({
+      success: true,
+      data: {
+        id: item.id,
+        name: item.name,
+        gender: item.gender,
+        image_url: item.imageUrl,
+        sort_order: item.sortOrder,
+        is_active: item.isActive,
+        created_at: item.createdAt,
+        updated_at: item.updatedAt,
+      },
+    });
+  } catch (err) {
+    console.error("GET /admin/collections/:id error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+// POST /admin/collections — body: name, gender, sort_order, is_active; field: image
+router.post("/collections", mediaUpload.single("image"), async (req, res) => {
+  try {
+    const { name, gender, sort_order, is_active } = req.body;
+    if (!name || !name.trim() || !gender || !gender.trim()) {
+      return res.status(400).json({ success: false, error: { message: "Name and gender are required" } });
+    }
+
+    let sortOrder = sort_order !== undefined && sort_order !== "" ? Number(sort_order) : null;
+    if (sortOrder === null || Number.isNaN(sortOrder)) {
+      const maxSort = await prisma.collection.aggregate({ _max: { sortOrder: true } });
+      sortOrder = (maxSort._max.sortOrder ?? -1) + 1;
+    }
+
+    const item = await prisma.collection.create({
+      data: {
+        name: name.trim(),
+        gender: gender.trim(),
+        imageUrl: req.file ? `/uploads/${req.file.filename}` : null,
+        sortOrder,
+        isActive: is_active === undefined ? true : (is_active === "true" || is_active === true),
+      },
+    });
+
+    res.status(201).json({ success: true, data: item });
+  } catch (err) {
+    console.error("POST /admin/collections error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+// PUT /admin/collections/:id — optional image replacement
+router.put("/collections/:id", mediaUpload.single("image"), async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    const existing = await prisma.collection.findUnique({ where: { id } });
+    if (!existing) return res.status(404).json({ success: false, error: { message: "Collection not found" } });
+
+    const { name, gender, sort_order, is_active, remove_image } = req.body;
+
+    let nextImage = existing.imageUrl;
+    if (req.file) {
+      if (existing.imageUrl && existing.imageUrl.startsWith("/uploads/")) {
+        const oldImg = path.join(uploadsDir, path.basename(existing.imageUrl));
+        if (fs.existsSync(oldImg)) fs.unlinkSync(oldImg);
+      }
+      nextImage = `/uploads/${req.file.filename}`;
+    } else if (remove_image === "true" || remove_image === true) {
+      if (existing.imageUrl && existing.imageUrl.startsWith("/uploads/")) {
+        const oldImg = path.join(uploadsDir, path.basename(existing.imageUrl));
+        if (fs.existsSync(oldImg)) fs.unlinkSync(oldImg);
+      }
+      nextImage = null;
+    }
+
+    const item = await prisma.collection.update({
+      where: { id },
+      data: {
+        name: name !== undefined && name !== "" ? name.trim() : existing.name,
+        gender: gender !== undefined && gender !== "" ? gender.trim() : existing.gender,
+        imageUrl: nextImage,
+        sortOrder: sort_order !== undefined && sort_order !== "" ? Number(sort_order) : existing.sortOrder,
+        isActive: is_active === undefined ? existing.isActive : (is_active === "true" || is_active === true),
+      },
+    });
+
+    res.json({ success: true, data: item });
+  } catch (err) {
+    console.error("PUT /admin/collections/:id error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+// DELETE /admin/collections/:id — removes item and its image
+router.delete("/collections/:id", async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    const existing = await prisma.collection.findUnique({ where: { id } });
+    if (!existing) return res.status(404).json({ success: false, error: { message: "Collection not found" } });
+
+    if (existing.imageUrl && existing.imageUrl.startsWith("/uploads/")) {
+      const imgPath = path.join(uploadsDir, path.basename(existing.imageUrl));
+      if (fs.existsSync(imgPath)) fs.unlinkSync(imgPath);
+    }
+
+    await prisma.collection.delete({ where: { id } });
+    res.json({ success: true, data: { message: "Collection deleted" } });
+  } catch (err) {
+    console.error("DELETE /admin/collections/:id error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
 // ─── Enquiries ────────────────────────────────────────────────
 
 router.get("/enquiries", async (req, res) => {

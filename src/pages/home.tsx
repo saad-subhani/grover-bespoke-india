@@ -5,20 +5,8 @@ import Preloader from "../components/Preloader"
 import Navbar from "../components/navbar"
 import HeroVideo from "../assets/GettyImages-1140447999.mp4"
 import grovershop from "../assets/grovershop.jpg"
-import men1 from "../assets/men1.jpg"
-import men2 from "../assets/men2.jpg"
-import men3 from "../assets/men3.jpg"
-import men4 from "../assets/men4.jpg"
-import men5 from "../assets/men5.jpg"
-import men6 from "../assets/men6.jpg"
 import layermen1 from "../assets/layer-men1.jpg"
 import layermen2 from "../assets/layer-men2.jpg"
-import women1 from "../assets/women1.jpg"
-import women2 from "../assets/women2.jpg"
-import women3 from "../assets/women3.jpg"
-import women4 from "../assets/women4.jpg"
-import women5 from "../assets/women5.jpg"
-import women6 from "../assets/women6.jpg"
 import layerwomen1 from "../assets/layer-women1.jpg"
 import suit1 from "../assets/suit1.jpg"
 import suit2 from "../assets/suit2.jpg"
@@ -30,6 +18,7 @@ import cloth3 from "../assets/cloth3.png"
 import cloth4 from "../assets/cloth4.png"
 
 import BookingSection from "../components/BookingSection";
+import CollectionMosaic from "../components/CollectionMosaic";
 import Footer from "../components/footer";
 import { usePageMeta } from "../lib/usePageMeta";
 import { fetchTestimonials } from "../services/api";
@@ -679,139 +668,14 @@ export default function Home() {
       </section>
 
     {/* MEN'S COLLECTION SECTION */}
-  <section className="bg-white px-6 py-32">
-
-    <div className="mx-auto max-w-7xl">
-
-      {/* Small Heading */}
-      <p
-        className="
-                    text-center
-                    mb-[10px]
-
-                    text-[14px] 
-
-                    text-[#8f8f8f]
-                  "
-                  style={{
-                    fontFamily: "Open Sans",
-                    fontWeight: 700,
-                  }}
-            >
-        Browse Collection
-      </p>
-
-      {/* Main Title */}
-      <h2 className="heading-h2 text-center">
-        Men’s{" "}
-
-        <span className="italic">
-          Collection
-        </span>
-      </h2>
-
-      {/* Subtitle */}
-      <p
-        className="
-                  mx-auto
-                  text-center
-                
-                  mt-[22px]
-                  
-                  mb-[-22px]
-
-                  max-w-[520px]
-
-                  text-[14px]
-
-                  leading-[1.7]
-
-                  tracking-[-1.3px]
-
-                  text-[#9a9a9a]
-
-                  font-[600]
-                "
-                style={{
-                  fontFamily: "Open Sans",
-                }}
-              >
-        Timeless styles with a focus on fit, structure,
-        and everyday confidence.
-      </p>
-
-    {/* Gallery Layout */}
-      <div className="mt-20 grid grid-cols-2 gap-2 sm:gap-4 lg:grid-cols-4 lg:grid-rows-2">
-
-        {/* LEFT LARGE IMAGE (Top Right on Mobile, Left on Desktop) */}
-        <div className="col-start-2 row-span-2 row-start-1 lg:col-start-1 lg:row-start-1 h-full min-h-[400px] lg:h-[760px] overflow-hidden">
-          <img
-            src={men3}
-            alt="Women Suit"
-            className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
-          />
-        </div>
-
-        {/* TOP LEFT (Top Left on Mobile, Center Top Left on Desktop) */}
-        <div className="col-start-1 row-start-1 lg:col-start-2 lg:row-start-1 h-[240px] sm:h-[300px] lg:h-[370px] overflow-hidden">
-          <img
-            src={men4}
-            alt="men suit"
-            className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
-          />
-        </div>
-
-        {/* TOP RIGHT (Middle Left on Mobile, Center Top Right on Desktop) */}
-        <div className="col-start-1 row-start-2 lg:col-start-3 lg:row-start-1 h-[240px] sm:h-[300px] lg:h-[370px] overflow-hidden">
-          <img
-            src={men6}
-            alt="men suit"
-            className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
-          />
-        </div>
-
-        {/* RIGHT LARGE IMAGE (Bottom Left on Mobile, Right on Desktop) */}
-        <div className="col-start-1 row-span-2 row-start-3 lg:col-start-4 lg:row-start-1 lg:row-span-2 h-full min-h-[400px] lg:h-[760px] overflow-hidden">
-          <img
-            src={men1}
-            alt="men suit"
-            className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
-          />
-        </div>
-
-        {/* BOTTOM LEFT (Bottom Right 1 on Mobile, Center Bottom Left on Desktop) */}
-        <div className="col-start-2 row-start-3 lg:col-start-2 lg:row-start-2 h-[240px] sm:h-[300px] lg:h-[370px] overflow-hidden">
-          <img
-            src={men2}
-            alt="men suit"
-            className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
-          />
-        </div>
-
-        {/* BOTTOM RIGHT (Bottom Right 2 on Mobile, Center Bottom Right on Desktop) */}
-        <div className="col-start-2 row-start-4 lg:col-start-3 lg:row-start-2 h-[240px] sm:h-[300px] lg:h-[370px] overflow-hidden">
-          <img
-            src={men5}
-            alt="men suit"
-            className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
-          />
-        </div>
-
-      </div>
-
-
-      {/* Button */}
-      <div className="mt-16 flex justify-center">
-
-        <button className="button-base button-outline">
-          View Collection
-        </button>
-
-      </div>
-
-    </div>
-
-  </section>
+    <CollectionMosaic
+      gender="male"
+      eyebrow="Browse Collection"
+      titleStart="Men’s"
+      titleItalic="Collection"
+      subtitle="Timeless styles with a focus on fit, structure, and everyday confidence."
+      viewCollectionTo="/category/men"
+    />
 
 
   {/* FEATURE IMAGE SECTION */}
@@ -848,116 +712,14 @@ export default function Home() {
 
 
   {/* WOMEN'S COLLECTION SECTION */}
-  <section className="bg-[#ffffff] px-6 py-32">
-
-    <div className="mx-auto max-w-7xl">
-
-      {/* Small Heading */}
-      <p
-         className="
-                    text-center
-                    mb-[10px]
-
-                    text-[14px] 
-
-                    text-[#8f8f8f]
-                  "
-                  style={{
-                    fontFamily: "Open Sans",
-                    fontWeight: 700,
-                  }}
-            >
-        Browse Collection
-      </p>
-
-      {/* Main Title */}
-      <h2 className="heading-h2 text-center">
-        Women’s
-        <span className="italic"> Collection</span>
-      </h2>
-
-      {/* Subtitle */}
-      <p
-        className="mx-auto mt-6 max-w-2xl text-center text-[15px] leading-[1.7] tracking-[-4%] text-gray-500 font-[600]"
-        style={{
-          fontFamily: "open sans",
-        }}
-      >
-        Modern, comfortable, and tailored to suit your
-        style and personality.
-      </p>
-
-      {/* Gallery Layout */}
-      <div className="mt-20 grid grid-cols-2 gap-2 sm:gap-4 lg:grid-cols-4 lg:grid-rows-2">
-
-        {/* LEFT LARGE IMAGE (Top Right on Mobile, Left on Desktop) */}
-        <div className="col-start-2 row-span-2 row-start-1 lg:col-start-1 lg:row-start-1 h-full min-h-[400px] lg:h-[760px] overflow-hidden">
-          <img
-            src={women6}
-            alt="Women Suit"
-            className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
-          />
-        </div>
-
-        {/* TOP LEFT (Top Left on Mobile, Center Top Left on Desktop) */}
-        <div className="col-start-1 row-start-1 lg:col-start-2 lg:row-start-1 h-[240px] sm:h-[300px] lg:h-[370px] overflow-hidden">
-          <img
-            src={women4}
-            alt="Women Suit"
-            className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
-          />
-        </div>
-
-        {/* TOP RIGHT (Middle Left on Mobile, Center Top Right on Desktop) */}
-        <div className="col-start-1 row-start-2 lg:col-start-3 lg:row-start-1 h-[240px] sm:h-[300px] lg:h-[370px] overflow-hidden">
-          <img
-            src={women2}
-            alt="Women Suit"
-            className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
-          />
-        </div>
-
-        {/* RIGHT LARGE IMAGE (Bottom Left on Mobile, Right on Desktop) */}
-        <div className="col-start-1 row-span-2 row-start-3 lg:col-start-4 lg:row-start-1 lg:row-span-2 h-full min-h-[400px] lg:h-[760px] overflow-hidden">
-          <img
-            src={women5}
-            alt="Women Suit"
-            className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
-          />
-        </div>
-
-        {/* BOTTOM LEFT (Bottom Right 1 on Mobile, Center Bottom Left on Desktop) */}
-        <div className="col-start-2 row-start-3 lg:col-start-2 lg:row-start-2 h-[240px] sm:h-[300px] lg:h-[370px] overflow-hidden">
-          <img
-            src={women3}
-            alt="Women Suit"
-            className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
-          />
-        </div>
-
-        {/* BOTTOM RIGHT (Bottom Right 2 on Mobile, Center Bottom Right on Desktop) */}
-        <div className="col-start-2 row-start-4 lg:col-start-3 lg:row-start-2 h-[240px] sm:h-[300px] lg:h-[370px] overflow-hidden">
-          <img
-            src={women1}
-            alt="Women Suit"
-            className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
-          />
-        </div>
-
-      </div>
-
-      {/* Button */}
-      <div className="mt-16 flex justify-center">
-
-        <button className="button-base button-outline">
-          View Collection
-        </button>
-
-      </div>
-
-    </div>
-
-  </section>
+  <CollectionMosaic
+    gender="female"
+    eyebrow="Browse Collection"
+    titleStart="Women’s"
+    titleItalic="Collection"
+    subtitle="Modern, comfortable, and tailored to suit your style and personality."
+    viewCollectionTo="/category/women"
+  />
 
     {/* FEATURE IMAGE SECTION */}
     <section ref={featureWomenSectionRef} className="relative mx-auto flex w-full max-w-[1920px] h-[700px] justify-center overflow-hidden bg-white">

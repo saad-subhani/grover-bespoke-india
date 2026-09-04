@@ -266,6 +266,40 @@ router.get("/fabric-categories", async (_req, res) => {
   }
 });
 
+// GET /collections — active collections for the home page
+//   ?gender=male|female → 6 per-gender Browse Collection mosaics (excludes featured)
+//   ?featured=true       → featured collections ("Featured Collections" section)
+router.get("/collections", async (req, res) => {
+  try {
+    const { gender, featured } = req.query;
+    const where = { isActive: true };
+    if (featured !== undefined) {
+      where.isFeatured = featured === "true" || featured === true;
+      if (gender) where.gender = gender;
+    } else {
+      where.isFeatured = false;
+      if (gender) where.gender = gender;
+    }
+
+    const items = await prisma.collection.findMany({
+      where,
+      orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
+    });
+    const mapped = items.map((c) => ({
+      id: c.id,
+      name: c.name,
+      gender: c.gender,
+      image_url: c.imageUrl,
+      sort_order: c.sortOrder,
+      is_featured: c.isFeatured,
+    }));
+    res.json({ success: true, data: mapped, meta: { total: mapped.length } });
+  } catch (err) {
+    console.error("GET /collections error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
 // ─── Products ─────────────────────────────────────────────────
 // GET /products — only active products
 router.get("/products", async (req, res) => {

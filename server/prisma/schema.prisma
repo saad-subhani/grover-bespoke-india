@@ -296,3 +296,21 @@ model FabricCategory {
   @@index([sortOrder])
   @@map("fabric_categories")
 }
+
+model Collection {
+  id         Int      @id @default(autoincrement())
+  name       String   @db.VarChar(200)
+  gender     String   @db.VarChar(20)
+  imageUrl   String?  @map("image_url") @db.VarChar(500)
+  sortOrder  Int      @default(0) @map("sort_order")
+  isActive   Boolean  @default(true) @map("is_active")
+  isFeatured Boolean  @default(false) @map("is_featured")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@index([isActive])
+  @@index([gender])
+  @@index([isFeatured])
+  @@index([sortOrder])
+  @@map("collections")
+}

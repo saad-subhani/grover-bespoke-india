@@ -218,6 +218,19 @@ export interface FabricCategory {
   is_active?: boolean;
 }
 
+// ─── Collection Types (Home Page Browse Collection Mosaic) ───
+
+export interface Collection {
+  id: number;
+  name: string;
+  gender: string;
+  image_url: string | null;
+  sort_order: number;
+  is_active?: boolean;
+  created_at?: string;
+  updated_at?: string;
+}
+
 // ─── API helpers ──────────────────────────────────────────────
 
 async function fetchAllPaginated<T>(url: string): Promise<T[]> {
@@ -433,6 +446,17 @@ export async function fetchFabricCategories(): Promise<FabricCategory[]> {
     if (!res.ok) throw new Error(`Failed to fetch fabric categories: ${res.status}`);
     const json = await res.json();
     return json.data as FabricCategory[];
+  });
+}
+
+export async function fetchCollections(params?: { gender?: string }): Promise<Collection[]> {
+  const searchParams = new URLSearchParams();
+  if (params?.gender) searchParams.set("gender", params.gender);
+  return cachedFetch(`collections-${params?.gender ?? "all"}`, async () => {
+    const res = await fetch(`${API_BASE}/collections?${searchParams.toString()}`);
+    if (!res.ok) throw new Error(`Failed to fetch collections: ${res.status}`);
+    const json = await res.json();
+    return json.data as Collection[];
   });
 }
 
@@ -1038,4 +1062,53 @@ export async function adminDeleteFabricCategory(id: number): Promise<void> {
     headers: getAuthHeaders(),
   });
   if (!res.ok) throw new Error("Failed to delete fabric category");
+}
+
+// ─── Admin: Collections (Home Page Browse Collection Mosaic) ─
+
+export async function adminGetCollections(gender?: string): Promise<Collection[]> {
+  const qs = gender ? `?gender=${encodeURIComponent(gender)}` : "";
+  const res = await fetch(`${API_BASE}/admin/collections${qs}`, { headers: getAuthHeaders() });
+  if (!res.ok) throw new Error("Failed to fetch collections");
+  const json = await res.json();
+  return json.data as Collection[];
+}
+
+export async function adminGetCollection(id: number): Promise<Collection> {
+  const res = await fetch(`${API_BASE}/admin/collections/${id}`, { headers: getAuthHeaders() });
+  if (!res.ok) throw new Error("Failed to fetch collection");
+  const json = await res.json();
+  return json.data as Collection;
+}
+
+export async function adminCreateCollection(payload: FormData): Promise<void> {
+  const res = await fetch(`${API_BASE}/admin/collections`, {
+    method: "POST",
+    headers: getAuthHeaders(),
+    body: payload,
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: { message: "Failed to create collection" } }));
+    throw new Error(err.error?.message || "Failed to create collection");
+  }
+}
+
+export async function adminUpdateCollection(id: number, payload: FormData): Promise<void> {
+  const res = await fetch(`${API_BASE}/admin/collections/${id}`, {
+    method: "PUT",
+    headers: getAuthHeaders(),
+    body: payload,
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: { message: "Failed to update collection" } }));
+    throw new Error(err.error?.message || "Failed to update collection");
+  }
+}
+
+export async function adminDeleteCollection(id: number): Promise<void> {
+  const res = await fetch(`${API_BASE}/admin/collections/${id}`, {
+    method: "DELETE",
+    headers: getAuthHeaders(),
+  });
+  if (!res.ok) throw new Error("Failed to delete collection");
 }

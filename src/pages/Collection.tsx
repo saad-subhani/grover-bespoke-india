@@ -119,7 +119,12 @@ const Collection = () => {
               MozOsxFontSmoothing: "grayscale",
             }}
           >
-            <span>Designed for the Modern Man</span>
+            Designed for the <span
+              className="home-hero-italic"
+              style={{ fontStyle: "italic" }}
+            >
+              Modern {genderLabel === "Women" ? "Woman" : "Man"}
+            </span>
 
           </motion.h1>
 

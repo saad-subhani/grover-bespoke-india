@@ -323,7 +323,7 @@ export default function AboutUs() {
                     fontFamily="Open Sans, sans-serif"
                   >
                     <textPath href="#outerRingPath2" startOffset="0%">
-                      ✦ COMFORT MEETS ELEGANCE  ✦ TAILORED STYLE GUIDANCE  ✦ EXPERT CRAFTSMANSHIP PROMISE  ✦ PREMIUM FABRIC SELECTION{"  "}
+                      ✦ COMFORT MEETS ELEGANCE ✦ TAILORED STYLE GUIDANCE ✦ EXPERT CRAFTSMANSHIP PROMISE ✦ PREMIUM FABRIC SELECTION ✦
                     </textPath>
                   </text>
                 </svg>

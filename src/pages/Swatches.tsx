@@ -83,7 +83,12 @@ const Swatches = () => {
                             MozOsxFontSmoothing: "grayscale",
                         }}
                     >
-                        <span>Choose What Feels Right</span>
+                        Choose What <span
+                            className="home-hero-italic"
+                            style={{ fontStyle: "italic" }}
+                        >
+                            Feels Right
+                        </span>
 
                     </motion.h1>
 
