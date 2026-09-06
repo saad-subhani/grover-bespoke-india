@@ -398,8 +398,8 @@ export default function AboutUs() {
       </section>
 
       {/* ─── 7. SCATTERED LETTERS ────────────────────────────────────────────── */}
-      <section className="section-block bg-paper-warm overflow-hidden relative min-h-[1100px] px-6">
-        <div className="mx-auto max-w-4xl text-center relative z-20 mb-32">
+      <section className="section-block bg-paper-warm overflow-hidden relative min-h-[680px] md:min-h-[1100px] px-6">
+        <div className="mx-auto max-w-4xl text-center relative z-20 mb-16 md:mb-32">
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -426,15 +426,15 @@ export default function AboutUs() {
           </motion.h2>
         </div>
 
-        <div className="relative max-w-6xl mx-auto h-[750px] mt-10">
+        <div className="relative max-w-6xl mx-auto h-[420px] sm:h-[550px] md:h-[750px] mt-10">
           <div className="absolute inset-0 font-display text-[#a2abb3]/90 select-none z-20">
             {[
-              { char: "G", cls: "absolute top-[16%] left-[16%] text-[130px] leading-none" },
-              { char: "r", cls: "absolute bottom-[12%] left-[21%] text-[130px] leading-none" },
-              { char: "o", cls: "absolute top-[33%] left-[45%] text-[130px] leading-none" },
-              { char: "v", cls: "absolute top-[2%] left-[50%] text-[130px] leading-none" },
-              { char: "e", cls: "absolute bottom-[22%] right-[20%] text-[130px] leading-none" },
-              { char: "r", cls: "absolute top-[34%] right-[0%] text-[130px] leading-none" },
+              { char: "G", cls: "absolute top-[16%] left-[16%] text-[64px] sm:text-[88px] md:text-[130px] leading-none" },
+              { char: "r", cls: "absolute bottom-[12%] left-[21%] text-[64px] sm:text-[88px] md:text-[130px] leading-none" },
+              { char: "o", cls: "absolute top-[33%] left-[45%] text-[64px] sm:text-[88px] md:text-[130px] leading-none" },
+              { char: "v", cls: "absolute top-[2%] left-[50%] text-[64px] sm:text-[88px] md:text-[130px] leading-none" },
+              { char: "e", cls: "absolute bottom-[22%] right-[20%] text-[64px] sm:text-[88px] md:text-[130px] leading-none" },
+              { char: "r", cls: "absolute top-[34%] right-[0%] text-[64px] sm:text-[88px] md:text-[130px] leading-none" },
             ].map(({ char, cls }, i) => (
               <span
                 key={char + i}
@@ -451,7 +451,7 @@ export default function AboutUs() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="absolute top-[22%] left-[2%] w-[200px] h-[280px] shadow-xl z-10 overflow-hidden"
+            className="absolute top-[22%] left-[2%] w-[110px] h-[150px] sm:w-[150px] sm:h-[210px] md:w-[200px] md:h-[280px] shadow-xl z-10 overflow-hidden"
           >
             <div ref={scatter1Ref} className="absolute inset-0 w-full h-[115%]">
               <img src={scatter1} alt="Craft" className="w-full h-full object-cover" />
@@ -464,7 +464,7 @@ export default function AboutUs() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="absolute top-[38%] left-[24%] w-[280px] h-[360px] shadow-xl z-10 overflow-hidden"
+            className="absolute top-[38%] left-[24%] w-[150px] h-[190px] sm:w-[200px] sm:h-[260px] md:w-[280px] md:h-[360px] shadow-xl z-10 overflow-hidden"
           >
             <div ref={scatter2Ref} className="absolute inset-0 w-full h-[115%]">
               <img src={scatter2} alt="Style" className="w-full h-full object-cover" />
@@ -477,7 +477,7 @@ export default function AboutUs() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.5 }}
-            className="absolute top-[8%] right-[22%] w-[300px] h-[480px] shadow-xl z-10 overflow-hidden"
+            className="absolute top-[8%] right-[22%] w-[160px] h-[260px] sm:w-[220px] sm:h-[350px] md:w-[300px] md:h-[480px] shadow-xl z-10 overflow-hidden"
           >
             <div ref={scatter3Ref} className="absolute inset-0 w-full h-[115%]">
               <img src={scatter3} alt="Menswear" className="w-full h-full object-cover" />
@@ -490,7 +490,7 @@ export default function AboutUs() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.6 }}
-            className="absolute top-[40%] right-[2%] w-[200px] h-[240px] shadow-xl z-10 overflow-hidden"
+            className="absolute top-[40%] right-[2%] w-[110px] h-[130px] sm:w-[150px] sm:h-[180px] md:w-[200px] md:h-[240px] shadow-xl z-10 overflow-hidden"
           >
             <div ref={scatter4Ref} className="absolute inset-0 w-full h-[115%]">
               <img src={scatter4} alt="Detail" className="w-full h-full object-cover" />
