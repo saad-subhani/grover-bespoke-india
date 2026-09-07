@@ -133,27 +133,27 @@ export default function AboutUs() {
 
       {/* ─── 2. ROOTS ────────────────────────────────────────────────────────── */}
       <section className="section-block bg-white px-6">
-        <div className="container-page grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+        <div className="container-page grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="flex flex-col pr-10"
+            className="flex flex-col md:pr-10"
           >
-            <div ref={rootsTailorContainerRef} className="relative h-[413px] w-[344px] overflow-hidden mb-12">
+            <div ref={rootsTailorContainerRef} className="relative h-[413px] w-[344px] overflow-hidden mb-8 md:mb-12">
               <div ref={rootsTailorRef} className="absolute top-0 left-0 w-full h-[115%]">
                 <img src={rootsTailor} alt="Tailoring" className="w-full h-full object-cover" />
               </div>
             </div>
-            <p className="section-kicker mb-6">Where It All Began</p>
-            <h2 className="heading-h2 mb-8">
+            <p className="section-kicker mb-3 md:mb-6">Where It All Began</p>
+            <h2 className="heading-h2 mb-4 md:mb-8">
               From tailoring roots <br /><span className="italic">to trusted name.</span>
             </h2>
-            <p className="body-copy-sm mb-6 max-w-[520px]">
+            <p className="body-copy-sm mb-4 md:mb-6 max-w-[520px]">
               Grover started in 1962 with a simple idea, to create well fitted clothing that people could feel confident in. Over the years, what began as a small tailoring setup has grown into a trusted name for generations.
             </p>
-            <p className="body-copy-sm mb-6 max-w-[520px]">
+            <p className="body-copy-sm mb-4 md:mb-6 max-w-[520px]">
               From fathers to sons, and now a new generation of clients, we have continued to carry forward the same values, attention to detail, consistency, and a personal approach to every garment.
             </p>
           </motion.div>
@@ -174,15 +174,15 @@ export default function AboutUs() {
 
       {/* ─── 3. FOUNDER SLIDER ───────────────────────────────────────────────── */}
       <section className="section-block bg-paper-warm px-6">
-        <div className="container-page grid grid-cols-1 md:grid-cols-[1fr_1.2fr] gap-20 items-center">
+        <div className="container-page grid grid-cols-1 md:grid-cols-[1fr_1.2fr] gap-10 md:gap-20 items-center">
           <div>
             <img src={slides[currentSlide].image_url || founderImg} alt={slides[currentSlide].name} className="h-[620px] w-full object-cover" />
           </div>
-          <div className="pl-10 relative">
-                <p className="section-kicker mb-6">Our Commitment</p>
-                <h2 className="heading-h2 mb-8">{slides[currentSlide].title}</h2>
-                <p className="body-copy mb-12 max-w-[500px] text-lg text-ink">{slides[currentSlide].message}</p>
-                <div className="flex items-center gap-4 mb-10">
+          <div className="md:pl-10 relative">
+                <p className="section-kicker mb-3 md:mb-6">Our Commitment</p>
+                <h2 className="heading-h2 mb-4 md:mb-8">{slides[currentSlide].title}</h2>
+                <p className="body-copy mb-6 md:mb-12 max-w-[500px] text-lg text-ink">{slides[currentSlide].message}</p>
+                <div className="flex items-center gap-4 mb-5 md:mb-10">
                   <div className="h-12 w-12 rounded-full bg-black shrink-0" />
                   <div>
                     <p className="font-sans text-sm font-bold leading-tight text-black">{slides[currentSlide].name}</p>
@@ -205,7 +205,7 @@ export default function AboutUs() {
 
       {/* ─── 4. OUR APPROACH ─────────────────────────────────────────────────── */}
       <section className="section-block bg-charcoal text-white px-6">
-        <div className="container-page grid grid-cols-1 md:grid-cols-2 gap-20">
+        <div className="container-page grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -213,12 +213,12 @@ export default function AboutUs() {
             transition={{ duration: 0.8 }}
             className="flex flex-col"
           >
-            <p className="section-kicker mb-6 text-white/60">WHAT WE BELIEVE</p>
-            <h2 className="heading-h2 mb-8">Our Approach</h2>
+            <p className="section-kicker mb-3 md:mb-6 text-white/60">WHAT WE BELIEVE</p>
+            <h2 className="heading-h2 mb-4 md:mb-8">Our Approach</h2>
             <p className="body-copy-sm max-w-[450px] text-white/60">
               We believe good clothing is not just about how it looks, but how it feels. It should fit naturally, move comfortably, and reflect your personality without trying too hard. Every outfit we create is shaped around the individual, not the other way around. That's what makes it truly personal.
             </p>
-            <div className="mt-16 flex items-center justify-start text-white/40">
+            <div className="mt-8 md:mt-16 flex items-center justify-start text-white/40">
               <div className="relative inline-flex items-center justify-center">
                 <Hexagon size={88} strokeWidth={0.5} />
                 <ArrowDown size={24} strokeWidth={1.5} className="absolute" />
@@ -284,7 +284,7 @@ export default function AboutUs() {
           {/* HEADING and PARAGRAPH — normal document flow above the button */}
           <motion.div
             style={{ opacity: contentOpacity, y: contentY }}
-            className="flex flex-col items-center text-center px-6 mb-12 pointer-events-none"
+            className="flex flex-col items-center text-center px-6 mb-6 md:mb-12 pointer-events-none"
           >
             <p className="section-kicker mb-3">Design For You</p>
             <h2 className="heading-h2 mb-5">
@@ -335,7 +335,7 @@ export default function AboutUs() {
               style={{ scale: buttonScale }}
               className="relative z-10 flex items-center justify-center w-[260px] h-[260px] shrink-0"
             >
-              <div className="relative w-[220px] h-[220px] bg-[#111] rounded-full flex items-center justify-center shadow-2xl overflow-hidden border-[8px] border-white">
+              <div className="relative w-[220px] h-[220px] bg-[#111] rounded-full flex items-center justify-center shadow-2xl overflow-hidden">
                 <img
                   src={buttonCenter}
                   alt="Button Fabric"
@@ -355,7 +355,7 @@ export default function AboutUs() {
       </section>
 
       {/* ─── 6. CONTINUING THE JOURNEY ───────────────────────────────────────── */}
-      <section ref={journeyContainerRef} className="relative w-full h-[700px] flex items-center z-20 overflow-hidden">
+      <section ref={journeyContainerRef} className="relative w-full h-[520px] md:h-[700px] flex items-center z-20 overflow-hidden">
         <div ref={journeyBgRef} className="absolute top-0 left-0 w-full h-[135%]">
           <img src={journeyBg} alt="Sewing Machine" className="w-full h-full object-cover object-center" />
         </div>
@@ -366,7 +366,7 @@ export default function AboutUs() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="section-kicker mb-4 text-white"
+            className="section-kicker mb-2 md:mb-4 text-white"
           >
             Today and Beyond
           </motion.p>
@@ -375,7 +375,7 @@ export default function AboutUs() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="heading-h2 mb-6 text-white"
+            className="heading-h2 mb-3 md:mb-6 text-white"
           >
             Continuing <span className="italic">the Journey</span>
           </motion.h2>
@@ -388,7 +388,7 @@ export default function AboutUs() {
           >
             While we stay rooted in our values, we continue to evolve with time. We understand changing styles, modern preferences, and the need for comfort along with elegance. Our focus remains simple, to offer clothing that feels right for today and stays relevant for years to come.
           </motion.p>
-          <div className="mt-10 flex items-center justify-start text-white/40">
+          <div className="mt-6 md:mt-10 flex items-center justify-start text-white/40">
             <div className="relative inline-flex items-center justify-center">
               <Hexagon size={88} strokeWidth={0.5} />
               <ArrowDown size={24} strokeWidth={1.5} className="absolute" />
@@ -399,13 +399,13 @@ export default function AboutUs() {
 
       {/* ─── 7. SCATTERED LETTERS ────────────────────────────────────────────── */}
       <section className="section-block bg-paper-warm overflow-hidden relative min-h-[680px] md:min-h-[1100px] px-6">
-        <div className="mx-auto max-w-4xl text-center relative z-20 mb-16 md:mb-32">
+        <div className="mx-auto max-w-4xl text-center relative z-20 mb-8 md:mb-32">
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="section-kicker mb-6 text-center"
+            className="section-kicker mb-3 md:mb-6 text-center"
           >
             For Every Occasions
           </motion.p>
@@ -426,15 +426,15 @@ export default function AboutUs() {
           </motion.h2>
         </div>
 
-        <div className="relative max-w-6xl mx-auto h-[420px] sm:h-[550px] md:h-[750px] mt-10">
+        <div className="relative max-w-6xl mx-auto h-[360px] sm:h-[550px] md:h-[750px] mt-6 md:mt-10 flex flex-row flex-wrap items-start justify-center gap-2 sm:block">
           <div className="absolute inset-0 font-display text-[#a2abb3]/90 select-none z-20">
             {[
-              { char: "G", cls: "absolute top-[16%] left-[16%] text-[64px] sm:text-[88px] md:text-[130px] leading-none" },
-              { char: "r", cls: "absolute bottom-[12%] left-[21%] text-[64px] sm:text-[88px] md:text-[130px] leading-none" },
-              { char: "o", cls: "absolute top-[33%] left-[45%] text-[64px] sm:text-[88px] md:text-[130px] leading-none" },
-              { char: "v", cls: "absolute top-[2%] left-[50%] text-[64px] sm:text-[88px] md:text-[130px] leading-none" },
-              { char: "e", cls: "absolute bottom-[22%] right-[20%] text-[64px] sm:text-[88px] md:text-[130px] leading-none" },
-              { char: "r", cls: "absolute top-[34%] right-[0%] text-[64px] sm:text-[88px] md:text-[130px] leading-none" },
+              { char: "G", cls: "absolute top-[16%] left-[16%] text-[48px] sm:text-[88px] md:text-[130px] leading-none" },
+              { char: "r", cls: "absolute bottom-[12%] left-[21%] text-[48px] sm:text-[88px] md:text-[130px] leading-none" },
+              { char: "o", cls: "absolute top-[33%] left-[45%] text-[48px] sm:text-[88px] md:text-[130px] leading-none" },
+              { char: "v", cls: "absolute top-[2%] left-[50%] text-[48px] sm:text-[88px] md:text-[130px] leading-none" },
+              { char: "e", cls: "absolute bottom-[22%] right-[20%] text-[48px] sm:text-[88px] md:text-[130px] leading-none" },
+              { char: "r", cls: "absolute top-[34%] right-[0%] text-[48px] sm:text-[88px] md:text-[130px] leading-none" },
             ].map(({ char, cls }, i) => (
               <span
                 key={char + i}
@@ -451,7 +451,7 @@ export default function AboutUs() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="absolute top-[22%] left-[2%] w-[110px] h-[150px] sm:w-[150px] sm:h-[210px] md:w-[200px] md:h-[280px] shadow-xl z-10 overflow-hidden"
+            className="relative shrink-0 w-[80px] h-[105px] sm:absolute sm:top-[22%] sm:left-[2%] sm:w-[150px] sm:h-[210px] md:w-[200px] md:h-[280px] shadow-xl z-10 overflow-hidden"
           >
             <div ref={scatter1Ref} className="absolute inset-0 w-full h-[115%]">
               <img src={scatter1} alt="Craft" className="w-full h-full object-cover" />
@@ -464,7 +464,7 @@ export default function AboutUs() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="absolute top-[38%] left-[24%] w-[150px] h-[190px] sm:w-[200px] sm:h-[260px] md:w-[280px] md:h-[360px] shadow-xl z-10 overflow-hidden"
+            className="relative shrink-0 w-[80px] h-[105px] sm:absolute sm:top-[38%] sm:left-[24%] sm:w-[200px] sm:h-[260px] md:w-[280px] md:h-[360px] shadow-xl z-10 overflow-hidden"
           >
             <div ref={scatter2Ref} className="absolute inset-0 w-full h-[115%]">
               <img src={scatter2} alt="Style" className="w-full h-full object-cover" />
@@ -477,7 +477,7 @@ export default function AboutUs() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.5 }}
-            className="absolute top-[8%] right-[22%] w-[160px] h-[260px] sm:w-[220px] sm:h-[350px] md:w-[300px] md:h-[480px] shadow-xl z-10 overflow-hidden"
+            className="relative shrink-0 w-[80px] h-[105px] sm:absolute sm:top-[8%] sm:right-[22%] sm:w-[220px] sm:h-[350px] md:w-[300px] md:h-[480px] shadow-xl z-10 overflow-hidden"
           >
             <div ref={scatter3Ref} className="absolute inset-0 w-full h-[115%]">
               <img src={scatter3} alt="Menswear" className="w-full h-full object-cover" />
@@ -490,7 +490,7 @@ export default function AboutUs() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.6 }}
-            className="absolute top-[40%] right-[2%] w-[110px] h-[130px] sm:w-[150px] sm:h-[180px] md:w-[200px] md:h-[240px] shadow-xl z-10 overflow-hidden"
+            className="relative shrink-0 w-[80px] h-[105px] sm:absolute sm:top-[40%] sm:right-[2%] sm:w-[150px] sm:h-[180px] md:w-[200px] md:h-[240px] shadow-xl z-10 overflow-hidden"
           >
             <div ref={scatter4Ref} className="absolute inset-0 w-full h-[115%]">
               <img src={scatter4} alt="Detail" className="w-full h-full object-cover" />

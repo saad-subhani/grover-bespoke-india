@@ -53,7 +53,7 @@ const Collection = () => {
           <div className="absolute inset-0 bg-black/35"></div>
           <Navbar variant="light" />
           <div className="relative z-10 flex h-screen flex-col items-center justify-center px-4 text-center text-white">
-            <h1 className="text-6xl md:text-8xl" style={{ fontFamily: "EditorsNote", fontWeight: 200 }}>
+            <h1 className="text-4xl md:text-8xl" style={{ fontFamily: "EditorsNote", fontWeight: 200 }}>
               Page <span className="italic">Not Found</span>
             </h1>
             <p className="mt-4 text-lg text-white/70" style={{ fontFamily: "Open Sans" }}>
@@ -101,7 +101,7 @@ const Collection = () => {
 
               max-w-[1200px]
 
-              text-[72px]
+              text-[40px]
               md:text-[98px]
 
               leading-[1]
@@ -199,7 +199,7 @@ const Collection = () => {
         fontFamily: "EditorsNote",
         fontWeight: 200,
       }}
-      className="text-5xl lg:text-6xl mb-6"
+      className="text-4xl lg:text-6xl mb-6"
     >
       Style That <span className="italic">Works for You</span>
     </h1>

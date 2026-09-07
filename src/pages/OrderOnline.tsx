@@ -137,7 +137,7 @@ export default function OrderOnline() {
           <Navbar />
           <div className="order-page-header mx-auto max-w-[1180px] px-6 pb-24 pt-16 lg:px-12">
             <Breadcrumb items="Home / Order Online" />
-            <h1 className="mobile-page-title mt-8 text-[48px] leading-none tracking-[-0.04em] md:text-[68px]" style={{ fontFamily: "EditorsNote", fontWeight: 300 }}>
+            <h1 className="mobile-page-title mt-8 text-[36px] leading-none tracking-[-0.04em] md:text-[68px]" style={{ fontFamily: "EditorsNote", fontWeight: 300 }}>
               Order Online
             </h1>
           </div>
@@ -173,7 +173,7 @@ export default function OrderOnline() {
             variants={motionVariants.fadeUp}
             initial="hidden"
             animate="show"
-            className="mobile-page-title mt-8 text-[48px] leading-none tracking-[-0.04em] md:text-[68px]"
+            className="mobile-page-title mt-8 text-[36px] leading-none tracking-[-0.04em] md:text-[68px]"
             style={{ fontFamily: "EditorsNote", fontWeight: 300 }}
           >
             Order Online
@@ -372,7 +372,7 @@ export default function OrderOnline() {
             className="rounded-[18px] bg-white px-8 py-9 text-center shadow-[0_18px_60px_rgba(0,0,0,0.08)] lg:sticky lg:top-8"
           >
             <img src={teleBooking} alt="Tele-booking illustration" className="mx-auto h-[170px] w-full object-contain" />
-            <h2 className="mt-5" style={{ fontSize: 36 }}>Tele-Booking</h2>
+            <h2 className="mt-5" style={{ fontSize: 32 }}>Tele-Booking</h2>
             <p className="mx-auto mt-3 max-w-[220px] text-[12px] leading-[1.5] text-[#9a9a9a]" style={{ fontFamily: "Open Sans", fontWeight: 500 }}>
               You can also make a booking with us directly through the telephone
             </p>

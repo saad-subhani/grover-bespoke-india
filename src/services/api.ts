@@ -50,6 +50,7 @@ export interface ProductDetail extends ProductListItem {
   packaging: string | null;
   inventory_mode: "unlimited" | "tracked";
   stock_quantity: number | null;
+  size_chart: string | null;
   images: ProductImage[];
   colors: ProductColor[];
   sizes: ProductSize[];
@@ -692,7 +693,7 @@ export async function adminGetCategories(): Promise<unknown[]> {
   return json.data;
 }
 
-export async function adminUploadProductImages(productId: number, files: File[]): Promise<void> {
+export async function adminUploadProductImages(productId: number, files: File[]): Promise<unknown[]> {
   const formData = new FormData();
   files.forEach((f) => formData.append("images", f));
   const token = localStorage.getItem("dashboard_token");
@@ -701,7 +702,37 @@ export async function adminUploadProductImages(productId: number, files: File[])
     headers: token ? { Authorization: `Bearer ${token}` } : {},
     body: formData,
   });
-  if (!res.ok) throw new Error("Failed to upload images");
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: { message: "Failed to upload images" } }));
+    throw new Error(err.error?.message || "Failed to upload images");
+  }
+  const json = await res.json();
+  return json.data as unknown[];
+}
+
+export async function adminUploadProductSizeChart(productId: number, file: File): Promise<{ size_chart: string }> {
+  const formData = new FormData();
+  formData.append("size_chart", file);
+  const token = localStorage.getItem("dashboard_token");
+  const res = await fetch(`${API_BASE}/admin/products/${productId}/size-chart`, {
+    method: "POST",
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+    body: formData,
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: { message: "Failed to upload size chart" } }));
+    throw new Error(err.error?.message || "Failed to upload size chart");
+  }
+  const json = await res.json();
+  return json.data as { size_chart: string };
+}
+
+export async function adminDeleteProductSizeChart(productId: number): Promise<void> {
+  const res = await fetch(`${API_BASE}/admin/products/${productId}/size-chart`, {
+    method: "DELETE",
+    headers: getAuthHeaders(),
+  });
+  if (!res.ok) throw new Error("Failed to delete size chart");
 }
 
 export async function adminDeleteProductImage(productId: number, imageId: number): Promise<void> {

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { Heart, Minus, Plus, Ruler, Share2, Truck } from "lucide-react";
+import { Heart, Minus, Plus, Ruler, Share2, Truck, X } from "lucide-react";
 import Navbar from "../components/navbar";
 import BookingSection from "../components/BookingSection";
 import Footer from "../components/footer";
@@ -23,6 +23,7 @@ export default function DetailPage() {
   const [selectedColor, setSelectedColor] = useState<number | null>(null);
   const [selectedSize, setSelectedSize] = useState<number | null>(null);
   const [quantity, setQuantity] = useState(1);
+  const [sizeChartOpen, setSizeChartOpen] = useState(false);
   const navigate = useNavigate();
   const { addItem, openSideCart } = useCart();
 
@@ -60,6 +61,21 @@ export default function DetailPage() {
   };
 
   const isOutOfStock = product?.inventory_mode === "tracked" && (product.stock_quantity ?? 0) <= 0;
+
+  // Close the size chart modal with Escape and lock body scroll while it's open
+  useEffect(() => {
+    if (!sizeChartOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSizeChartOpen(false);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [sizeChartOpen]);
 
   if (loading) {
     return (
@@ -197,14 +213,17 @@ export default function DetailPage() {
               <div className="mt-9 border-t border-[#e3e3e3] pt-7">
                 <div className="flex items-center justify-between">
                   <p className="detail-label">Select your size</p>
-                  <button
-                    type="button"
-                    className="flex items-center gap-1 text-[12px] uppercase text-black underline underline-offset-2"
-                    style={{ fontFamily: "Open Sans", fontWeight: 700 }}
-                  >
-                    <Ruler className="h-4 w-4" />
-                    Size Guide
-                  </button>
+                  {product.size_chart && (
+                    <button
+                      type="button"
+                      onClick={() => setSizeChartOpen(true)}
+                      className="flex items-center gap-1 text-[12px] uppercase text-black underline underline-offset-2"
+                      style={{ fontFamily: "Open Sans", fontWeight: 700 }}
+                    >
+                      <Ruler className="h-4 w-4" />
+                      Size Chart
+                    </button>
+                  )}
                 </div>
 
                 <div className="mt-5 flex flex-wrap gap-4">
@@ -232,6 +251,20 @@ export default function DetailPage() {
                     );
                   })}
                 </div>
+              </div>
+            )}
+
+            {!product.sizes?.length && product.size_chart && (
+              <div className="mt-9 border-t border-[#e3e3e3] pt-7">
+                <button
+                  type="button"
+                  onClick={() => setSizeChartOpen(true)}
+                  className="flex items-center gap-2 text-[12px] uppercase text-black underline underline-offset-2"
+                  style={{ fontFamily: "Open Sans", fontWeight: 700 }}
+                >
+                  <Ruler className="h-4 w-4" />
+                  View Size Chart
+                </button>
               </div>
             )}
 
@@ -386,6 +419,35 @@ export default function DetailPage() {
             })}
           </div>
         </section>
+      )}
+
+      {sizeChartOpen && product.size_chart && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center" role="dialog" aria-modal="true" aria-label="Size chart">
+          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setSizeChartOpen(false)} />
+          <div className="relative mx-4 max-h-[92vh] w-auto max-w-3xl overflow-y-auto rounded-lg bg-white p-6 shadow-2xl">
+            <div className="mb-4 flex items-center justify-between gap-8">
+              <h2
+                className="text-[14px] font-semibold uppercase tracking-wide text-black"
+                style={{ fontFamily: "Open Sans" }}
+              >
+                Size Guide
+              </h2>
+              <button
+                type="button"
+                onClick={() => setSizeChartOpen(false)}
+                aria-label="Close size chart"
+                className="rounded-full p-1.5 text-gray-500 transition hover:bg-gray-100 hover:text-black"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <img
+              src={product.size_chart}
+              alt={`${product.name} size chart`}
+              className="mx-auto max-h-[80vh] w-auto object-contain"
+            />
+          </div>
+        </div>
       )}
 
       <RelatedProducts categoryId={product.category_id} gender={product.gender} excludeId={product.id} />

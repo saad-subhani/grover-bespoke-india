@@ -63,26 +63,27 @@ export default function Footer({ variant = "default" }: FooterProps) {
       viewport={motionViewport}
       className="w-full overflow-hidden"
     >
-      {!isPlain && <FeatureStrip />}
+      {!isPlain && <div className="hidden lg:block"><FeatureStrip /></div>}
 
       <div className="footer-main bg-white py-16">
         <Container size="wide">
           <div className="footer-content grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
-            <div className="footer-brand lg:col-span-5 lg:pr-8">
-              <Link to="/" aria-label="Grover Bespoke home">
+            <div className="footer-brand relative lg:col-span-5 lg:pr-8">
+              <Link to="/" aria-label="Grover Bespoke home" className="mb-4 inline-block lg:mb-0">
                 <img
                   src={logo}
                   alt="Grover Bespoke"
-                  className="footer-logo mb-6 h-10 w-auto object-contain"
+                  className="footer-logo h-10 w-auto object-contain lg:mb-6"
                 />
               </Link>
+              <span className="absolute right-0 top-0 text-[10px] font-bold tracking-[0.2em] text-ink lg:hidden">BESPOKE</span>
 
-              <p className="footer-description body-copy max-w-md" style={{ fontWeight: 400 }}>
+              <p className="footer-description body-copy max-w-md mt-2 lg:mt-0" style={{ fontWeight: 400 }}>
                 Established in 1962, Grover brings 60+ years of bespoke tailoring expertise,
                 crafting premium custom formal, ethnic, casual, and luxury wear.
               </p>
 
-              <div className="footer-contact body-copy mt-8 space-y-4" style={{ fontWeight: 400 }}>
+              <div className="footer-contact body-copy mt-5 lg:mt-8 lg:space-y-4" style={{ fontWeight: 400 }}>
                 <div className="footer-contact-row flex items-center gap-3">
                   <Mail className="footer-contact-icon h-5 w-5 text-ink" strokeWidth={1.5} />
                   <a href="mailto:groverbespoke@gmail.com" className="transition-colors hover:text-ink">
@@ -112,13 +113,13 @@ export default function Footer({ variant = "default" }: FooterProps) {
               </div>
             </div>
 
-            <div className="footer-link-groups grid grid-cols-1 gap-8 sm:grid-cols-3 lg:col-span-7">
+            <div className="footer-link-groups sm:grid sm:grid-cols-3 sm:gap-8 lg:col-span-7">
               {linkGroups.map((group) => (
                 <div key={group.title} className="footer-link-group sm:border-l sm:border-line sm:pl-6 lg:pl-10">
-                  <h3 className="heading-h3 mb-6 font-sans" style={{ fontSize: 18 }}>
+                  <h3 className="heading-h3 font-sans lg:mb-6" style={{ fontSize: 18 }}>
                     {group.title}
                   </h3>
-                  <div className="footer-links body-copy space-y-4" style={{ fontWeight: 400 }}>
+                  <div className="footer-links body-copy lg:space-y-4" style={{ fontWeight: 400 }}>
                     {group.links.map((link) => (
                       <Link key={link.label} to={link.to} className="block transition-colors hover:text-ink">
                         {link.label}

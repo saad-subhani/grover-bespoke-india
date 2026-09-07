@@ -118,7 +118,7 @@ export default function Home() {
 
               max-w-[1200px]
 
-              text-[72px]
+              text-[40px]
               md:text-[98px]
 
               leading-[1]
@@ -227,9 +227,9 @@ export default function Home() {
       </section>
 
       {/* SECOND SECTION */}
-      <section className="bg-[#fefcf9] px-6 py-24 lg:px-12 lg:py-28">
+      <section className="bg-[#fefcf9] px-6 py-14 lg:px-12 lg:py-28">
 
-        <div className="mx-auto grid max-w-[1180px] grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="mx-auto grid max-w-[1180px] grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-16">
 
           {/* Left Image */}
           <motion.div
@@ -375,14 +375,14 @@ export default function Home() {
         </div>
       </section>
       
-      <div className="bg-[#fdfbf8] px-6 py-16 lg:px-12">
+      <div className="bg-[#fdfbf8] px-6 py-10 lg:px-12 lg:py-16">
         <div className="h-px w-full bg-[#cdc6be]"></div>
       </div>
 
 
 
       {/* HOW IT WORKS SECTION */}
-      <section className="bg-[#fdfbf8] px-6 py-32 pb-48">
+      <section className="bg-[#fdfbf8] px-6 py-16 pb-28 lg:px-12 lg:py-32 lg:pb-48">
 
         <div className="mx-auto max-w-4xl text-center">
 
@@ -392,8 +392,9 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="
-                  mb-[30px]
+className="
+                  mb-[15px]
+                  md:mb-[30px]
 
                   text-[14px] 
 
@@ -419,7 +420,7 @@ export default function Home() {
           </motion.h2>
 
           {/* Timeline */}
-          <div className="mt-14 flex flex-col items-center">
+          <div className="mt-6 md:mt-14 flex flex-col items-center">
 
             {/* STEP 1 */}
             <motion.div
@@ -679,7 +680,7 @@ export default function Home() {
 
 
   {/* FEATURE IMAGE SECTION */}
-<section ref={featureSectionRef} className="relative mx-auto flex w-full max-w-[1920px] h-[700px] justify-center overflow-hidden bg-white">
+<section ref={featureSectionRef} className="relative mx-auto flex w-full max-w-[1920px] h-[320px] md:h-[700px] justify-center overflow-hidden bg-white">
 
   {/* Background Blurred Image */}
   <div 
@@ -697,13 +698,13 @@ export default function Home() {
   <div className="absolute inset-0 bg-black/5"></div>
 
   {/* Front Image */}
-  <div className="relative z-10 flex h-full items-start justify-center">
+  <div className="relative z-10 flex h-full items-center justify-center md:items-start">
 
     <img
       ref={featureFrontImgRef}
       src={layermen2}
       alt="Fashion"
-      className="h-[135%] object-cover"
+      className="h-[230px] w-[430px] max-w-full object-cover md:h-[135%] md:w-auto"
     />
 
   </div>
@@ -722,7 +723,7 @@ export default function Home() {
   />
 
     {/* FEATURE IMAGE SECTION */}
-    <section ref={featureWomenSectionRef} className="relative mx-auto flex w-full max-w-[1920px] h-[700px] justify-center overflow-hidden bg-white">
+    <section ref={featureWomenSectionRef} className="relative mx-auto flex w-full max-w-[1920px] h-[320px] md:h-[700px] justify-center overflow-hidden bg-white">
 
   {/* Background Blurred Image */}
   <div 
@@ -740,13 +741,13 @@ export default function Home() {
   <div className="absolute inset-0 bg-black/5"></div>
 
   {/* Front Image */}
-  <div className="relative z-10 flex h-full items-start justify-center">
+  <div className="relative z-10 flex h-full items-center justify-center md:items-start">
 
     <img
       ref={featureWomenFrontImgRef}
       src={layerwomen1}
       alt="Fashion"
-      className="h-[135%] object-cover"
+      className="h-[230px] w-[430px] max-w-full object-cover md:h-[135%] md:w-auto"
     />
 
   </div>
@@ -754,7 +755,7 @@ export default function Home() {
 </section>
 
     {/* FOR EVERY OCCASION SECTION */}
-<section className="bg-[#ffffff] px-[14px] py-28">
+<section className="bg-[#ffffff] px-[14px] py-14 lg:py-28">
 
   <div className="mx-auto max-w-[1850px]">
 
@@ -764,7 +765,7 @@ export default function Home() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.8 }}
-      className="mb-16 flex items-center justify-between"
+      className="mb-8 md:mb-16 flex items-center justify-between"
     >
 
       {/* Left Content */}
@@ -796,11 +797,11 @@ export default function Home() {
 
     </motion.div>
 
-    {/* Cards Grid */}
-    <div className="grid grid-cols-1 gap-[8px] md:grid-cols-3">
+    {/* Cards Slider (mobile) / Grid (desktop) */}
+    <div className="flex gap-[14px] overflow-x-auto snap-x snap-mandatory pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-3 md:gap-[8px] md:overflow-visible md:pb-0 md:snap-none">
 
       {/* CARD 1 */}
-      <div>
+      <div className="w-[78%] shrink-0 snap-center md:w-auto md:shrink md:snap-none">
 
         <div className="overflow-hidden">
 
@@ -810,7 +811,8 @@ export default function Home() {
             src={suit2}
             alt="Business Wear"
             className="
-              h-[600px]
+              h-[300px]
+              md:h-[600px]
               w-full
               object-cover
             "
@@ -827,7 +829,7 @@ export default function Home() {
       </div>
 
       {/* CARD 2 */}
-      <div>
+      <div className="w-[78%] shrink-0 snap-center md:w-auto md:shrink md:snap-none">
 
         <div className="overflow-hidden">
 
@@ -837,7 +839,8 @@ export default function Home() {
             src={suit1}
             alt="Evening Wear"
             className="
-              h-[600px]
+              h-[300px]
+              md:h-[600px]
               w-full
               object-cover
             "
@@ -854,7 +857,7 @@ export default function Home() {
       </div>
 
       {/* CARD 3 */}
-      <div>
+      <div className="w-[78%] shrink-0 snap-center md:w-auto md:shrink md:snap-none">
 
         <div className="overflow-hidden">
 
@@ -864,7 +867,8 @@ export default function Home() {
             src={suit3}
             alt="Wedding Wear"
             className="
-              h-[600px]
+              h-[300px]
+              md:h-[600px]
               w-full
               object-cover
             "
@@ -887,7 +891,7 @@ export default function Home() {
 </section>
 
 {/* CRAFTSMANSHIP SECTION */}
-<section ref={craftsmanshipRef} className="bg-[#ffffff] py-28 overflow-hidden mt-[-70px]">
+<section ref={craftsmanshipRef} className="bg-[#ffffff] py-14 lg:py-28 overflow-hidden mt-[-70px]">
 
   <div className="grid grid-cols-1 items-center lg:grid-cols-3">
 
@@ -1013,7 +1017,7 @@ export default function Home() {
 
 </section>
 
-<section className="bg-[#ffffff] py-28 overflow-hidden mt-[-100px]">
+<section className="bg-[#ffffff] py-14 lg:py-28 overflow-hidden mt-[-100px]">
 
   {/* Testimonials */}
       <motion.p
@@ -1053,7 +1057,7 @@ export default function Home() {
       </motion.h2>
   
   {/* TESTIMONIAL SLIDER */}
-  <div className="mt-[90px] overflow-hidden w-full relative">
+  <div className="mt-[40px] md:mt-[90px] overflow-hidden w-full relative">
     <style>
       {`
         @keyframes marquee {
@@ -1128,7 +1132,7 @@ export default function Home() {
 
 {/* FABRIC SWATCHES SECTION */}
 
-<section className="bg-[#f8f8f8] py-32 overflow-hidden flex flex-col">
+<section className="bg-[#f8f8f8] py-16 lg:py-32 overflow-hidden flex flex-col">
 
   <div className="mx-auto max-w-7xl px-6 text-center">
 
@@ -1186,7 +1190,7 @@ export default function Home() {
   </div>
 
   {/* FABRIC SWATCH SLIDER */}
-  <div className="mt-[90px] overflow-hidden w-full relative order-2 md:order-3">
+  <div className="mt-[40px] md:mt-[90px] overflow-hidden w-full relative order-2 md:order-3">
     <div className="animate-marquee items-center py-10">
       {[
         { src: cloth2, w: "w-[350px]" },

@@ -23,7 +23,7 @@ const storage = multer.diskStorage({
 
 const upload = multer({
   storage,
-  limits: { fileSize: 5 * 1024 * 1024 },
+  limits: { fileSize: 10 * 1024 * 1024 },
   fileFilter: (_req, file, cb) => {
     const allowed = /jpeg|jpg|png|gif|webp|svg/;
     const ext = allowed.test(path.extname(file.originalname).toLowerCase());
@@ -32,6 +32,20 @@ const upload = multer({
     cb(new Error("Only image files (jpg, png, gif, webp, svg) are allowed"));
   },
 });
+
+// Central handler for multer / upload errors -> returns clean JSON
+const uploadErrorHandler = (err, _req, res, next) => {
+  if (err) {
+    if (err.code === "LIMIT_FILE_SIZE") {
+      return res.status(413).json({ success: false, error: { message: "File(s) too large. Max size is 10MB per image." } });
+    }
+    if (err.code === "LIMIT_UNEXPECTED_FILE") {
+      return res.status(400).json({ success: false, error: { message: "Too many images. Max 10 per upload." } });
+    }
+    return res.status(400).json({ success: false, error: { message: err.message || "File upload failed" } });
+  }
+  next();
+};
 
 const router = Router();
 
@@ -185,6 +199,7 @@ router.get("/products/:id", async (req, res) => {
         status: product.status,
         inventory_mode: product.inventoryMode,
         stock_quantity: product.stockQuantity,
+        size_chart: product.sizeChart,
         images: product.images.map((i) => ({ id: i.id, image_url: i.imageUrl, sort_order: i.sortOrder })),
         colors: product.colors.map((c) => ({ id: c.id, name: c.name, code: c.code, image_url: c.imageUrl, is_default: c.isDefault })),
         sizes: product.sizes.map((s) => ({ id: s.id, size_label: s.sizeLabel, is_available: s.isAvailable })),
@@ -200,7 +215,7 @@ router.get("/products/:id", async (req, res) => {
 // POST /admin/products
 router.post("/products", async (req, res) => {
   try {
-    const { sku, name, slug, gender, category_id, price, currency, description, materials, details, packaging, status, inventory_mode, stock_quantity, images, colors, sizes, sub_category_ids } = req.body;
+    const { sku, name, slug, gender, category_id, price, currency, description, materials, details, packaging, status, inventory_mode, stock_quantity, size_chart, images, colors, sizes, sub_category_ids } = req.body;
 
     if (!sku || !name || !slug || !gender || price === undefined) {
       return res.status(400).json({ success: false, error: { message: "Missing required fields: sku, name, slug, gender, price" } });
@@ -226,6 +241,7 @@ router.post("/products", async (req, res) => {
         status: status || "active",
         inventoryMode: inventory_mode || "unlimited",
         stockQuantity: inventory_mode === "tracked" ? (stock_quantity || 0) : null,
+        sizeChart: size_chart || null,
         images: images?.length ? { create: images.map((img, i) => ({ imageUrl: img.image_url || img.imageUrl, sortOrder: img.sort_order ?? i })) } : undefined,
         colors: colors?.length ? { create: colors.map((c) => ({ name: c.name, code: c.code, imageUrl: c.image_url || null, isDefault: c.is_default || false })) } : undefined,
         sizes: sizes?.length ? { create: sizes.map((s) => ({ sizeLabel: s.size_label || s.sizeLabel, isAvailable: s.is_available ?? true })) } : undefined,
@@ -248,7 +264,7 @@ router.put("/products/:id", async (req, res) => {
     const existing = await prisma.product.findUnique({ where: { id } });
     if (!existing) return res.status(404).json({ success: false, error: { message: "Product not found" } });
 
-    const { sku, name, slug, gender, category_id, price, currency, description, materials, details, packaging, status, inventory_mode, stock_quantity, images, colors, sizes, sub_category_ids } = req.body;
+    const { sku, name, slug, gender, category_id, price, currency, description, materials, details, packaging, status, inventory_mode, stock_quantity, size_chart, images, colors, sizes, sub_category_ids } = req.body;
 
     // Check unique constraints if changed
     if (sku && sku !== existing.sku) {
@@ -277,8 +293,15 @@ router.put("/products/:id", async (req, res) => {
         status: status || existing.status,
         inventoryMode: inventory_mode || existing.inventoryMode,
         stockQuantity: inventory_mode === "tracked" ? (stock_quantity || 0) : null,
+        sizeChart: size_chart !== undefined ? (size_chart || null) : existing.sizeChart,
       },
     });
+
+    // If the size chart was explicitly cleared, remove the uploaded file too
+    if (size_chart === null && existing.sizeChart && existing.sizeChart.startsWith("/uploads/")) {
+      const oldFile = path.join(uploadsDir, path.basename(existing.sizeChart));
+      if (fs.existsSync(oldFile)) fs.unlinkSync(oldFile);
+    }
 
     // Replace child relations only when payload includes them
     if (images !== undefined) {
@@ -363,6 +386,11 @@ router.patch("/products/:id/inventory", async (req, res) => {
 router.delete("/products/:id", async (req, res) => {
   try {
     const id = Number(req.params.id);
+    const existing = await prisma.product.findUnique({ where: { id } });
+    if (existing && existing.sizeChart && existing.sizeChart.startsWith("/uploads/")) {
+      const chartFile = path.join(uploadsDir, path.basename(existing.sizeChart));
+      if (fs.existsSync(chartFile)) fs.unlinkSync(chartFile);
+    }
     await prisma.productImage.deleteMany({ where: { productId: id } });
     await prisma.productColor.deleteMany({ where: { productId: id } });
     await prisma.productSize.deleteMany({ where: { productId: id } });
@@ -403,7 +431,7 @@ router.post("/products/:id/images", upload.array("images", 10), async (req, res)
     console.error("POST /admin/products/:id/images error:", err);
     res.status(500).json({ success: false, error: { message: "Internal server error" } });
   }
-});
+}, uploadErrorHandler);
 
 // DELETE /admin/products/:id/images/:imageId
 router.delete("/products/:id/images/:imageId", async (req, res) => {
@@ -445,6 +473,66 @@ router.patch("/products/:id/images/reorder", async (req, res) => {
     res.json({ success: true, data: { message: "Reordered" } });
   } catch (err) {
     console.error("PATCH /admin/products/:id/images/reorder error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+// ─── Product size chart (single image) ───────────────────────
+
+// POST /admin/products/:id/size-chart — upload / replace the size chart image
+router.post("/products/:id/size-chart", upload.single("size_chart"), async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    const existing = await prisma.product.findUnique({ where: { id } });
+    if (!existing) {
+      // Clean up the uploaded file if the product doesn't exist
+      if (req.file) {
+        const orphan = path.join(uploadsDir, req.file.filename);
+        if (fs.existsSync(orphan)) fs.unlinkSync(orphan);
+      }
+      return res.status(404).json({ success: false, error: { message: "Product not found" } });
+    }
+
+    if (!req.file) {
+      return res.status(400).json({ success: false, error: { message: "Size chart image is required" } });
+    }
+
+    const sizeChartUrl = `/uploads/${req.file.filename}`;
+
+    // Replace: delete the previous uploaded size chart file if any
+    if (existing.sizeChart && existing.sizeChart.startsWith("/uploads/")) {
+      const oldFile = path.join(uploadsDir, path.basename(existing.sizeChart));
+      if (fs.existsSync(oldFile)) fs.unlinkSync(oldFile);
+    }
+
+    const product = await prisma.product.update({
+      where: { id },
+      data: { sizeChart: sizeChartUrl },
+    });
+
+    res.status(201).json({ success: true, data: { id: product.id, size_chart: product.sizeChart } });
+  } catch (err) {
+    console.error("POST /admin/products/:id/size-chart error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+}, uploadErrorHandler);
+
+// DELETE /admin/products/:id/size-chart — remove the size chart image
+router.delete("/products/:id/size-chart", async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    const existing = await prisma.product.findUnique({ where: { id } });
+    if (!existing) return res.status(404).json({ success: false, error: { message: "Product not found" } });
+
+    if (existing.sizeChart && existing.sizeChart.startsWith("/uploads/")) {
+      const oldFile = path.join(uploadsDir, path.basename(existing.sizeChart));
+      if (fs.existsSync(oldFile)) fs.unlinkSync(oldFile);
+    }
+
+    const product = await prisma.product.update({ where: { id }, data: { sizeChart: null } });
+    res.json({ success: true, data: { id: product.id, size_chart: null } });
+  } catch (err) {
+    console.error("DELETE /admin/products/:id/size-chart error:", err);
     res.status(500).json({ success: false, error: { message: "Internal server error" } });
   }
 });
@@ -702,7 +790,7 @@ router.post("/images", upload.single("image"), async (req, res) => {
     console.error("POST /admin/images error:", err);
     res.status(500).json({ success: false, error: { message: "Internal server error" } });
   }
-});
+}, uploadErrorHandler);
 
 // ─── Testimonials (admin CRUD) ────────────────────────────────
 

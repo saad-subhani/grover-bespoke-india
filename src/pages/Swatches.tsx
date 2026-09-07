@@ -65,7 +65,7 @@ const Swatches = () => {
 
               max-w-[1200px]
 
-              text-[72px]
+              text-[40px]
               md:text-[98px]
 
               leading-[1]

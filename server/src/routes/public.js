@@ -385,6 +385,7 @@ router.get("/products/:slug", async (req, res) => {
         packaging: product.packaging,
         inventory_mode: product.inventoryMode,
         stock_quantity: product.stockQuantity,
+        size_chart: product.sizeChart,
         images: product.images.map((i) => ({ id: i.id, image_url: i.imageUrl, sort_order: i.sortOrder })),
         colors: product.colors.map((c) => ({ id: c.id, name: c.name, code: c.code, image_url: c.imageUrl, is_default: c.isDefault })),
         sizes: product.sizes.map((s) => ({ id: s.id, size_label: s.sizeLabel, is_available: s.isAvailable })),

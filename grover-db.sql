@@ -443,6 +443,7 @@ CREATE TABLE `products` (
   `status` varchar(20) NOT NULL DEFAULT 'active',
   `inventory_mode` varchar(20) NOT NULL DEFAULT 'unlimited',
   `stock_quantity` int(11) DEFAULT NULL,
+  `size_chart` varchar(500) DEFAULT NULL,
   `created_at` datetime(3) NOT NULL DEFAULT current_timestamp(3),
   `updated_at` datetime(3) NOT NULL,
   PRIMARY KEY (`id`),

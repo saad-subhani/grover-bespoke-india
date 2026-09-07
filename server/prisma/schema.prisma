@@ -72,6 +72,7 @@ model Product {
   status         String   @default("active") @db.VarChar(20)
   inventoryMode  String   @default("unlimited") @map("inventory_mode") @db.VarChar(20)
   stockQuantity  Int?     @map("stock_quantity")
+  sizeChart      String?  @map("size_chart") @db.VarChar(500)
   createdAt      DateTime @default(now()) @map("created_at")
   updatedAt      DateTime @updatedAt @map("updated_at")
 

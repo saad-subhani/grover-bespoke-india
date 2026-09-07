@@ -142,7 +142,7 @@ export default function BlogDetail() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.1 }}
-            className="mx-auto mt-5 max-w-[900px] text-[48px] leading-none tracking-[-0.04em] md:text-[68px]"
+            className="mx-auto mt-5 max-w-[900px] text-[36px] leading-none tracking-[-0.04em] md:text-[68px]"
             style={{ fontFamily: "EditorsNote", fontWeight: 300 }}
           >
             {post.title}
