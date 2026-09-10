@@ -391,7 +391,7 @@ export default function DetailPage() {
                   Looking for a different fabric?
                 </h2>
                 <p
-                  className="mt-4 max-w-[420px] text-[13px] leading-[1.6] text-[#9a9a9a]"
+                  className="mt-4 text-[13px] leading-[1.6] text-[#9a9a9a]"
                   style={{ fontFamily: "Open Sans", fontWeight: 500 }}
                 >
                   Explore our fabric collection and choose the fabric that best suits your style. Found
