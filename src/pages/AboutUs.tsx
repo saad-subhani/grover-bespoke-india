@@ -5,7 +5,7 @@ import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 
 // Assets
-import heroBg from "../assets/about/head.png";
+import heroBg from "../assets/about/about-hero-bg.mp4";
 import rootsTailor from "../assets/about/Mask group (1).png";
 import rootsShop from "../assets/grovershop.jpg";
 import founderImg from "../assets/about/Group 480957174.png";
@@ -107,7 +107,14 @@ export default function AboutUs() {
 
       {/* ─── 1. HERO ─────────────────────────────────────────────────────────── */}
       <section className="relative flex h-screen w-full flex-col overflow-hidden">
-        <img src={heroBg} alt="Hero" className="absolute inset-0 h-full w-full object-cover object-top" />
+        <video
+          src={heroBg}
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute inset-0 h-full w-full object-cover object-top"
+        />
         <div className="absolute inset-0 bg-black/40" />
         <Navbar variant="light" />
         <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 text-center text-white">
