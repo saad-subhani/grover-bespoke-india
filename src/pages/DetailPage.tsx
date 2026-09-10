@@ -380,6 +380,46 @@ export default function DetailPage() {
         </aside>
       </div>
 
+      <section className="border-t border-[#e3e3e3] px-8 py-14">
+        <div className="mx-auto max-w-[980px]">
+          <p
+            className="text-[11px] uppercase tracking-widest text-[#9a9a9a]"
+            style={{ fontFamily: "Open Sans", fontWeight: 600 }}
+          >
+            Custom Fabric
+          </p>
+          <h2
+            className="mt-4 text-[28px] font-semibold leading-tight text-[#3d3d3d]"
+            style={{ fontFamily: "Open Sans" }}
+          >
+            Looking for a different fabric?
+          </h2>
+          <p
+            className="mt-4 max-w-[520px] text-[14px] leading-[1.6] text-[#9a9a9a]"
+            style={{ fontFamily: "Open Sans", fontWeight: 500 }}
+          >
+            Explore our fabric collection and choose the fabric that best suits your style. Found
+            something you like? Send us an enquiry and our team will get in touch to assist you.
+          </p>
+          <div className="mt-7 flex items-center gap-8">
+            <a
+              href="/swatches"
+              className="text-[13px] font-semibold uppercase tracking-wide text-black underline underline-offset-4 transition hover:text-gray-600"
+              style={{ fontFamily: "Open Sans" }}
+            >
+              View Fabric Collection →
+            </a>
+            <a
+              href="/enquire-now"
+              className="text-[13px] font-semibold uppercase tracking-wide text-black underline underline-offset-4 transition hover:text-gray-600"
+              style={{ fontFamily: "Open Sans" }}
+            >
+              Inquire Now →
+            </a>
+          </div>
+        </div>
+      </section>
+
       {infoSections.length > 0 && (
         <section className="px-8 py-14">
           <div className="mx-auto grid max-w-[980px] gap-x-16 gap-y-0 lg:grid-cols-2">
