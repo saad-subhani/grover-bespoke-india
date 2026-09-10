@@ -693,6 +693,30 @@ export async function adminGetCategories(): Promise<unknown[]> {
   return json.data;
 }
 
+export async function adminCreateCategory(payload: { name: string; slug: string; gender: string; parent_id: number | null }): Promise<void> {
+  const res = await fetch(`${API_BASE}/admin/categories`, {
+    method: "POST",
+    headers: { ...getAuthHeaders(), "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: { message: "Failed to create category" } }));
+    throw new Error(err.error?.message || "Failed to create category");
+  }
+}
+
+export async function adminUpdateCategory(id: number, payload: { name: string; slug: string; gender: string; image_url: string | null; parent_id: number | null }): Promise<void> {
+  const res = await fetch(`${API_BASE}/admin/categories/${id}`, {
+    method: "PUT",
+    headers: { ...getAuthHeaders(), "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: { message: "Failed to update category" } }));
+    throw new Error(err.error?.message || "Failed to update category");
+  }
+}
+
 export async function adminUploadProductImages(productId: number, files: File[]): Promise<unknown[]> {
   const formData = new FormData();
   files.forEach((f) => formData.append("images", f));

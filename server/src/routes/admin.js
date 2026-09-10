@@ -936,7 +936,7 @@ const mediaStorage = multer.diskStorage({
 });
 const mediaUpload = multer({
   storage: mediaStorage,
-  limits: { fileSize: 200 * 1024 * 1024 },
+  limits: { fileSize: 500 * 1024 * 1024 },
   fileFilter: (_req, file, cb) => {
     const imageRe = /jpeg|jpg|png|gif|webp|svg/;
     const videoRe = /mp4|webm|ogg|mov|m4v/;
@@ -1042,6 +1042,14 @@ router.post("/videos", mediaUpload.fields([{ name: "cover", maxCount: 1 }, { nam
     console.error("POST /admin/videos error:", err);
     res.status(500).json({ success: false, error: { message: "Internal server error" } });
   }
+}, (err, _req, res, _next) => {
+  if (err) {
+    if (err.code === "LIMIT_FILE_SIZE") {
+      return res.status(413).json({ success: false, error: { message: "File too large. Max video size is 500MB." } });
+    }
+    return res.status(400).json({ success: false, error: { message: err.message || "File upload failed" } });
+  }
+  _next();
 });
 
 // PUT /admin/videos/:id
@@ -1110,6 +1118,14 @@ router.put("/videos/:id", mediaUpload.fields([{ name: "cover", maxCount: 1 }, { 
     console.error("PUT /admin/videos/:id error:", err);
     res.status(500).json({ success: false, error: { message: "Internal server error" } });
   }
+}, (err, _req, res, _next) => {
+  if (err) {
+    if (err.code === "LIMIT_FILE_SIZE") {
+      return res.status(413).json({ success: false, error: { message: "File too large. Max video size is 500MB." } });
+    }
+    return res.status(400).json({ success: false, error: { message: err.message || "File upload failed" } });
+  }
+  _next();
 });
 
 router.delete("/videos/:id", async (req, res) => {

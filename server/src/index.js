@@ -13,7 +13,17 @@ const app = express();
 const PORT = process.env.PORT || 4000;
 
 // Middleware
-app.use(cors({ origin: ["http://localhost:5173", "http://localhost:5174", "http://localhost:4173"], credentials: true }));
+const allowedOrigins = [
+  "http://localhost:5173",
+  "http://localhost:5174",
+  "http://localhost:4173",
+  "https://groverbespokeindia.com",
+  "https://www.groverbespokeindia.com",
+];
+app.use(cors({ origin: (origin, callback) => {
+  if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+  callback(new Error("Not allowed by CORS"));
+}, credentials: true }));
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true }));
 
@@ -56,6 +66,7 @@ app.use((err, _req, res, _next) => {
   res.status(500).json({ success: false, error: { message: "Internal server error" } });
 });
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
   console.log(`Grover Bespoke API running on http://localhost:${PORT}`);
 });
+server.requestTimeout = 600000; // 10 minutes for large video uploads
