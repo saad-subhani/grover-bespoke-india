@@ -7,9 +7,10 @@ import type { PublicVideo } from '../services/api';
 
 interface VideoMediaProps {
   video: PublicVideo;
+  onEnded?: () => void;
 }
 
-function VideoMedia({ video }: VideoMediaProps) {
+function VideoMedia({ video, onEnded }: VideoMediaProps) {
   const isYoutube = video.video_type === "youtube";
   const isSelfHosted = video.video_type === "self_hosted";
 
@@ -34,6 +35,7 @@ function VideoMedia({ video }: VideoMediaProps) {
         controls
         playsInline
         preload="metadata"
+        onEnded={onEnded}
       />
     );
   }
@@ -47,6 +49,7 @@ function VideoMedia({ video }: VideoMediaProps) {
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
       allowFullScreen
       loading="lazy"
+      onLoad={() => {}}
     />
   );
 }
@@ -72,6 +75,11 @@ export default function UnderstandingFabric() {
 
   const activeVideo = videos[activeIndex] || null;
   const thumbVideos = videos.filter((_, i) => i < 3);
+
+  const handleVideoEnded = () => {
+    if (videos.length < 2) return;
+    setActiveIndex((prev) => (prev + 1) % videos.length);
+  };
 
   return (
     <section className="w-full min-h-screen bg-white py-24 px-6 md:px-12 lg:px-24 mb-[200px] overflow-hidden">
@@ -148,7 +156,7 @@ export default function UnderstandingFabric() {
           >
             {activeVideo ? (
               <div className="relative h-full w-full">
-                <VideoMedia video={activeVideo} />
+                <VideoMedia video={activeVideo} onEnded={handleVideoEnded} />
               </div>
             ) : (
               <div ref={tailorImgRef} className="absolute top-0 left-0 w-full h-[115%]">
