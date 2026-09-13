@@ -85,7 +85,7 @@ const CollectionMosaic = ({
         {loading ? (
           <div className="mt-20 flex justify-center text-sm text-gray-400">Loading collection...</div>
         ) : (
-          <div className="mt-20 grid grid-cols-2 gap-2 sm:gap-4 lg:grid-cols-4 lg:grid-rows-2">
+          <div className="mt-14 grid grid-cols-2 gap-2 sm:gap-4 lg:mt-20 lg:grid-cols-4 lg:grid-rows-2">
             {POSITIONS.map((position, i) => {
               const item = collections[i];
               return (
@@ -118,7 +118,7 @@ const CollectionMosaic = ({
         )}
 
         {/* Button */}
-        <div className="mt-16 flex justify-center">
+        <div className="mt-8 flex justify-center lg:mt-16">
           <Link to={linkTo} className="button-base button-outline">
             {viewCollectionLabel}
           </Link>

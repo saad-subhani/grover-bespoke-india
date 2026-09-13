@@ -302,7 +302,7 @@
   @media (max-width: 767px) {
     .heading-h2 {
       font-size: 32px !important;
-      line-height: 50px;
+      line-height: 38px;
     }
   }
 
@@ -681,7 +681,25 @@
 
   .booking-cta-container {
     min-height: auto;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "image-left image-bottom"
+      "copy copy";
+    column-gap: 0.25rem;
+    row-gap: 1.75rem;
+  }
+
+  .booking-cta-image-left {
+    grid-area: image-left;
+  }
+
+  .booking-cta-image-bottom {
+    grid-area: image-bottom;
+  }
+
+  .booking-cta-copy {
+    grid-area: copy;
   }
 
   .booking-cta-image img {
@@ -726,11 +744,15 @@
   }
 
   .booking-cta-image-left {
-    width: min(76vw, 15.5rem);
+    width: min(46vw, 11.5rem) !important;
+    aspect-ratio: 4 / 5 !important;
+    margin: 0 auto !important;
   }
 
   .booking-cta-image-bottom {
-    width: min(76vw, 15.5rem);
+    width: min(46vw, 11.5rem) !important;
+    aspect-ratio: 4 / 5 !important;
+    margin: 0 auto !important;
   }
 
   .feature-strip-section {
@@ -915,4 +937,17 @@
 ::-webkit-scrollbar {
   width: 0;
   background: transparent;
+}
+
+/* Global mobile: reduce vertical section spacing (desktop untouched) */
+@media (max-width: 767px) {
+  .py-10 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+  .py-14 { padding-top: 1.75rem; padding-bottom: 1.75rem; }
+  .py-16 { padding-top: 2rem; padding-bottom: 2rem; }
+  .py-20 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+  .py-24 { padding-top: 3rem; padding-bottom: 3rem; }
+  .py-28 { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+  .py-32 { padding-top: 4rem; padding-bottom: 4rem; }
+  .pb-28 { padding-bottom: 3.5rem; }
+  .pb-48 { padding-bottom: 6rem; }
 }

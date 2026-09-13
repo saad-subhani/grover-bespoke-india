@@ -162,7 +162,7 @@ export default function Home() {
 
               text-center
 
-              text-[17px]
+              text-[14px] md:text-[17px]
 
               leading-[25px]
 
@@ -178,7 +178,6 @@ export default function Home() {
             }}
           >
             Suits made with care, precision, and years of experience, designed
-            <br />
             to fit you perfectly and feel like your own.
           </motion.p>
 
@@ -229,7 +228,7 @@ export default function Home() {
       {/* SECOND SECTION */}
       <section className="bg-[#fefcf9] px-6 py-14 lg:px-12 lg:py-28">
 
-        <div className="mx-auto grid max-w-[1180px] grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-16">
+        <div className="mx-auto grid max-w-[1180px] grid-cols-1 items-center gap-[14px] lg:grid-cols-2 lg:gap-16">
 
           {/* Left Image */}
           <motion.div
@@ -238,7 +237,7 @@ export default function Home() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 1, ease: "easeOut" }}
-            className="relative h-[620px] w-full overflow-hidden order-2 lg:order-1"
+            className="relative h-[620px] w-full overflow-hidden order-1 lg:order-1"
           >
             <div 
               ref={whoWeAreImgRef}
@@ -261,7 +260,7 @@ export default function Home() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 1, ease: "easeOut" }}
-              className="order-1 lg:order-none text-center lg:text-left"
+              className="order-2 lg:order-none text-center lg:text-left pt-4 lg:pt-0"
             >
               {/* SMALL LABEL */}
               <motion.p
@@ -312,7 +311,7 @@ export default function Home() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, delay: 0.6 }}
                 className="
-                  mt-[20px]
+                  mt-4 lg:mt-[20px]
                   max-w-[700px]
                   text-[14px]
                   leading-[1.8]
@@ -337,7 +336,7 @@ export default function Home() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, delay: 0.7 }}
                 className="
-                  mt-[20px]
+                  mt-4 lg:mt-[20px]
                   max-w-[720px]
                   text-[14px]
                   leading-[2]
@@ -657,7 +656,7 @@ className="
               transition={{ duration: 0.8, delay: 1.0 }}
               whileHover={{ scale: 1.05, backgroundColor: "black", color: "white" }}
               whileTap={{ scale: 0.95 }}
-              className="button-base button-outline mt-16"
+              className="button-base button-outline mt-6 lg:mt-16"
             >
               Start Your Journey
             </motion.button>
@@ -704,7 +703,7 @@ className="
       ref={featureFrontImgRef}
       src={layermen2}
       alt="Fashion"
-      className="h-[230px] w-[430px] max-w-full object-cover md:h-[135%] md:w-auto"
+      className="h-full w-full object-contain md:h-[135%] md:w-auto md:object-cover"
     />
 
   </div>
@@ -747,7 +746,7 @@ className="
       ref={featureWomenFrontImgRef}
       src={layerwomen1}
       alt="Fashion"
-      className="h-[230px] w-[430px] max-w-full object-cover md:h-[135%] md:w-auto"
+      className="h-full w-full object-contain md:h-[135%] md:w-auto md:object-cover"
     />
 
   </div>
@@ -755,7 +754,7 @@ className="
 </section>
 
     {/* FOR EVERY OCCASION SECTION */}
-<section className="bg-[#ffffff] px-[14px] py-14 lg:py-28">
+<section className="bg-[#ffffff] px-[14px] py-28 pb-40 lg:py-28">
 
   <div className="mx-auto max-w-[1850px]">
 
@@ -765,7 +764,7 @@ className="
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.8 }}
-      className="mb-8 md:mb-16 flex items-center justify-between"
+      className="mb-8 flex flex-col items-center gap-6 text-center md:mb-16 md:flex-row md:items-center md:justify-between md:text-left"
     >
 
       {/* Left Content */}
@@ -790,7 +789,7 @@ className="
       <motion.button
         whileHover={{ scale: 1.05, backgroundColor: "black", color: "white" }}
         whileTap={{ scale: 0.95 }}
-        className="button-base button-outline hidden md:block"
+        className="button-base button-outline block"
       >
         Explore Collections
       </motion.button>
@@ -811,7 +810,7 @@ className="
             src={suit2}
             alt="Business Wear"
             className="
-              h-[300px]
+              h-[420px]
               md:h-[600px]
               w-full
               object-cover
@@ -839,7 +838,7 @@ className="
             src={suit1}
             alt="Evening Wear"
             className="
-              h-[300px]
+              h-[420px]
               md:h-[600px]
               w-full
               object-cover
@@ -867,7 +866,7 @@ className="
             src={suit3}
             alt="Wedding Wear"
             className="
-              h-[300px]
+              h-[420px]
               md:h-[600px]
               w-full
               object-cover
@@ -891,7 +890,7 @@ className="
 </section>
 
 {/* CRAFTSMANSHIP SECTION */}
-<section ref={craftsmanshipRef} className="bg-[#ffffff] py-14 lg:py-28 overflow-hidden mt-[-70px]">
+<section ref={craftsmanshipRef} className="bg-[#ffffff] py-24 lg:py-28 overflow-hidden mt-[-70px]">
 
   <div className="grid grid-cols-1 items-center lg:grid-cols-3">
 
@@ -901,7 +900,7 @@ className="
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 1 }}
-      className="relative h-[760px] overflow-hidden"
+      className="relative aspect-[4/3] overflow-hidden lg:h-[760px] lg:aspect-auto"
     >
 
       <img
@@ -923,7 +922,7 @@ className="
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 1 }}
-      className="relative flex h-[760px] flex-col items-center justify-center bg-[#f8f8f8] px-6 text-center lg:px-12"
+      className="relative flex flex-col items-center justify-center bg-[#f8f8f8] px-6 py-14 text-center lg:h-[760px] lg:px-12"
     >
     
      
@@ -972,7 +971,7 @@ className="
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 1, delay: 1 }}
-        className="mt-24 flex flex-col items-center text-gray-400"
+        className="mt-24 hidden flex-col items-center text-gray-400 lg:flex"
       >
 
         <p className="rotate-90 text-[10px] tracking-[0.5em]">
@@ -997,7 +996,7 @@ className="
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 1 }}
-      className="relative h-[760px] overflow-hidden"
+      className="relative aspect-[4/3] overflow-hidden lg:h-[760px] lg:aspect-auto"
     >
 
       <img
@@ -1017,7 +1016,7 @@ className="
 
 </section>
 
-<section className="bg-[#ffffff] py-14 lg:py-28 overflow-hidden mt-[-100px]">
+<section className="bg-[#ffffff] py-36 lg:py-28 overflow-hidden mt-[-100px]">
 
   {/* Testimonials */}
       <motion.p
@@ -1132,7 +1131,7 @@ className="
 
 {/* FABRIC SWATCHES SECTION */}
 
-<section className="bg-[#f8f8f8] py-16 lg:py-32 overflow-hidden flex flex-col">
+<section className="bg-[#f8f8f8] py-28 lg:py-32 overflow-hidden flex flex-col">
 
   <div className="mx-auto max-w-7xl px-6 text-center">
 
@@ -1166,7 +1165,7 @@ className="
         transition={{ duration: 0.8, delay: 0.2 }}
         className="heading-h2 text-center"
       >
-        Discover The Best In <br/>
+        Discover The Best In <br className="hidden md:block"/>
         <span className="italic">Fabric Swatches</span>
       </motion.h2>
 
@@ -1193,26 +1192,26 @@ className="
   <div className="mt-[40px] md:mt-[90px] overflow-hidden w-full relative order-2 md:order-3">
     <div className="animate-marquee items-center py-10">
       {[
-        { src: cloth2, w: "w-[350px]" },
-        { src: cloth3, w: "w-[350px]" },
-        { src: cloth4, w: "w-[350px]" },
-        { src: cloth2, w: "w-[350px]" },
-        { src: cloth3, w: "w-[350px]" },
-        { src: cloth4, w: "w-[350px]" },
+        { src: cloth2, w: "w-[150px] md:w-[350px]" },
+        { src: cloth3, w: "w-[150px] md:w-[350px]" },
+        { src: cloth4, w: "w-[150px] md:w-[350px]" },
+        { src: cloth2, w: "w-[150px] md:w-[350px]" },
+        { src: cloth3, w: "w-[150px] md:w-[350px]" },
+        { src: cloth4, w: "w-[150px] md:w-[350px]" },
       ].concat([
-        { src: cloth2, w: "w-[350px]" },
-        { src: cloth3, w: "w-[350px]" },
-        { src: cloth4, w: "w-[350px]" },
-        { src: cloth2, w: "w-[350px]" },
-        { src: cloth3, w: "w-[350px]" },
-        { src: cloth4, w: "w-[350px]" },
+        { src: cloth2, w: "w-[150px] md:w-[350px]" },
+        { src: cloth3, w: "w-[150px] md:w-[350px]" },
+        { src: cloth4, w: "w-[150px] md:w-[350px]" },
+        { src: cloth2, w: "w-[150px] md:w-[350px]" },
+        { src: cloth3, w: "w-[150px] md:w-[350px]" },
+        { src: cloth4, w: "w-[150px] md:w-[350px]" },
       ]).map((swatch, idx) => (
-        <div key={idx} className="flex-shrink-0 pr-[52px]">
+        <div key={idx} className="flex-shrink-0 pr-[24px] md:pr-[52px]">
           <div
             className={`
               relative
               flex
-              h-[350px]
+              h-[150px] md:h-[350px]
               items-center
               justify-center
               ${swatch.w}
@@ -1235,7 +1234,7 @@ className="
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
     transition={{ duration: 0.8, delay: 0.6 }}
-    className="mt-10 flex justify-center order-3 md:order-2"
+    className="mt-4 flex justify-center order-3 md:order-2"
   >
     <motion.button
       whileHover={{ scale: 1.05, backgroundColor: "black", color: "white" }}
