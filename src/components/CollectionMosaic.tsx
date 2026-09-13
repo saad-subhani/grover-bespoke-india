@@ -61,7 +61,7 @@ const CollectionMosaic = ({
       <div className="mx-auto max-w-7xl">
         {/* Small Heading */}
         <p
-          className="mb-[10px] text-center text-[14px] text-[#8f8f8f]"
+          className="mb-1 text-center text-[14px] text-[#8f8f8f] lg:mb-[10px]"
           style={{ fontFamily: "Open Sans", fontWeight: 700 }}
         >
           {eyebrow}
@@ -75,7 +75,7 @@ const CollectionMosaic = ({
 
         {/* Subtitle */}
         <p
-          className="mx-auto mb-[-22px] mt-[22px] max-w-[520px] text-center text-[14px] leading-[1.7] tracking-[-1.3px] text-[#9a9a9a] font-[600]"
+          className="mx-auto mb-[-8px] mt-2 max-w-[520px] text-center text-[14px] leading-[1.7] tracking-[-1.3px] text-[#9a9a9a] font-[600] lg:mb-[-22px] lg:mt-[22px]"
           style={{ fontFamily: "Open Sans" }}
         >
           {subtitle}
