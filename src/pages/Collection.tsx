@@ -182,9 +182,27 @@ const Collection = () => {
 {/* filler */}
   <div className="bg-gradient-to-b from-[#F0F1F6] to-[#EBECF1] min-h-screen flex flex-col lg:flex-row items-center justify-center gap-8 px-4 py-8 overflow-hidden">
 
-  {/* Left Model */}
+  {/* Mobile Pic Row: both models side-by-side, equal size (hidden on lg) */}
+  <div className="flex w-full items-center justify-center gap-4 lg:hidden">
+    <div className="min-w-0 w-1/2 flex justify-center">
+      <img
+        src={modelblue}
+        alt="Model in blue suit"
+        className="w-full max-h-[300px] object-contain"
+      />
+    </div>
+    <div className="min-w-0 w-1/2 flex justify-center">
+      <img
+        src={modelBrown}
+        alt="Model in brown suit"
+        className="w-full max-h-[300px] object-contain"
+      />
+    </div>
+  </div>
+
+  {/* Left Model (desktop only) */}
   {/* The flex-1 wrapper is restored here so it shares space equally with the right model */}
-  <div className="flex-1 flex justify-center lg:justify-end min-w-0 w-full">
+  <div className="hidden flex-1 lg:flex justify-center lg:justify-end min-w-0 w-full">
     <img
       src={modelblue}
       alt="Model in blue suit"
@@ -218,9 +236,9 @@ const Collection = () => {
 </button>
   </div>
 
-  {/* Right Model */}
+  {/* Right Model (desktop only) */}
   {/* The flex-1 wrapper is restored here as well */}
-  <div className="flex-1 flex justify-center lg:justify-start min-w-0 w-full">
+  <div className="hidden flex-1 lg:flex justify-center lg:justify-start min-w-0 w-full">
     <img
       src={modelBrown}
       alt="Model in brown suit"

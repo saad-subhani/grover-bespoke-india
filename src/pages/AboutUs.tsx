@@ -459,9 +459,9 @@ export default function AboutUs() {
               { char: "G", cls: "absolute top-[24%] left-[19%] sm:top-[16%] sm:left-[16%] text-[20px] sm:text-[88px] md:text-[130px] leading-none" },
               { char: "r", cls: "absolute bottom-[24%] left-[26%] sm:bottom-[12%] sm:left-[21%] text-[20px] sm:text-[88px] md:text-[130px] leading-none" },
               { char: "o", cls: "absolute top-[24%] left-[46%] sm:top-[33%] sm:left-[45%] text-[20px] sm:text-[88px] md:text-[130px] leading-none" },
-              { char: "v", cls: "absolute top-[24%] left-[51%] sm:top-[2%] sm:left-[50%] text-[20px] sm:text-[88px] md:text-[130px] leading-none" },
-              { char: "e", cls: "absolute bottom-[24%] right-[25%] sm:bottom-[28%] sm:right-[22%] text-[20px] sm:text-[88px] md:text-[130px] leading-none" },
-              { char: "r", cls: "absolute top-[24%] left-[75%] sm:top-[34%] sm:right-[0%] text-[20px] sm:text-[88px] md:text-[130px] leading-none" },
+              { char: "v", cls: "absolute bottom-[24%] left-[51%] sm:top-[2%] sm:left-[50%] text-[20px] sm:text-[88px] md:text-[130px] leading-none" },
+              { char: "e", cls: "absolute top-[24%] right-[25%] sm:bottom-[28%] sm:right-[22%] text-[20px] sm:text-[88px] md:text-[130px] leading-none" },
+              { char: "r", cls: "absolute bottom-[24%] right-[8%] sm:top-[34%] sm:right-[0%] text-[20px] sm:text-[88px] md:text-[130px] leading-none" },
             ].map(({ char, cls }, i) => (
               <span
                 key={char + i}

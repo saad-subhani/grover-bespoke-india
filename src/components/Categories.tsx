@@ -20,7 +20,7 @@ const Categories = ({ categories = [] }: CategoriesProps) => {
           body="Explore our diverse clothing categories featuring timeless essentials, modern trends, and versatile styles designed to elevate your everyday wardrobe effortlessly."
         />
 
-        <Stagger className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <Stagger className="mt-14 grid grid-cols-2 gap-4 md:grid-cols-2">
           {categories.map((category) => (
             <Link
               key={category.id}
