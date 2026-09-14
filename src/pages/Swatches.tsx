@@ -151,15 +151,15 @@ const Swatches = () => {
             </section>
 
             {/* trust section  */}
-            <div className='max-w-7xl px-24 mx-auto'>
+            <div>
                 <FitAndComfortSection img={"/collections/coat2.png"} preHeading={"Crafted With Care"} heading={"Every Outfit Starts With Fabric."} body={"Every well-made outfit begins with the right fabric. It affects how the garment feels, how it moves, and how it looks over time. At Grover, we offer a curated selection of fabrics so you can choose what suits your style, your comfort, and the occasion."} Button={HexaButton} />
             </div>
-            <div className='max-w-7xl px-24 mx-auto'>
+            <div>
                 <hr className="border-black/10" />
             </div>
            {/* fabric categories */}
            <FabricCategories />
-           <div ref={bannerSectionRef} className="relative mx-auto flex w-full max-w-[1920px] h-[700px] justify-center overflow-hidden bg-white">
+           <div ref={bannerSectionRef} className="relative mx-auto flex w-full max-w-[1920px] h-[320px] md:h-[700px] justify-center overflow-hidden bg-white">
              <div ref={bannerImgRef} className="absolute top-0 left-0 w-full h-[135%]">
                <img src="/collections/fabric-banner.png" alt="Fabric Banner" className="w-full h-full object-cover" />
              </div>
