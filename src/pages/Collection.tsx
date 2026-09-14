@@ -257,7 +257,7 @@ const Collection = () => {
   )}
   {/* random shot */}
   {/* random shot */}
-  <div className="relative w-full max-w-[1920px] h-[700px] mx-auto flex items-center justify-center bg-black overflow-hidden my-20">
+  <div className="relative w-full max-w-[1920px] h-[320px] md:h-[700px] mx-auto flex items-center justify-center bg-black overflow-hidden my-10 md:my-20">
 
       {/* 2. Background Blur Layer */}
       {/* 'object-cover' fills the space, 'blur-2xl' creates the effect, 'scale-110' hides the white edges that blur sometimes causes */}
@@ -286,7 +286,7 @@ const Collection = () => {
     </div>
 
     {/* fit and comfort */}
-<div className='max-w-6xl px-24 mx-auto'>
+<div className='w-full md:max-w-6xl md:px-24 mx-auto'>
 <FitAndComfortSection Button={ScrollNowBtn} preHeading={"Fit and comfort"} body={"A good outfit should never feel restrictive. We focus on getting the fit right so you can move comfortably while still looking sharp. Every detail, from the shoulders to the length, is adjusted to suit your body and your preference."} heading={<span style={{ fontWeight: 200 }}>A fit that feels <i>effortless & natural</i></span>} img={"/collections/coat1.png"}/>
 </div>
 {/* booking section  */}
