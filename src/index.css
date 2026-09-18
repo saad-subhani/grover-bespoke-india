@@ -951,3 +951,11 @@
   .pb-28 { padding-bottom: 3.5rem; }
   .pb-48 { padding-bottom: 6rem; }
 }
+
+/* Mobile: blog listing title (overrides global h2 32px, desktop untouched) */
+@media (max-width: 767px) {
+  .blog-title {
+    font-size: 20px !important;
+    line-height: 1.5;
+  }
+}
