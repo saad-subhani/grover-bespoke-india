@@ -48,7 +48,7 @@ export default function BlogListing() {
 
   return (
     <PageShell>
-      <div className="bg-paper-cool">
+      <div className="bg-paper-cool blog-listing-header">
         <Navbar />
         <PageHeader
           eyebrow="Home / Our Blogs"

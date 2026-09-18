@@ -959,3 +959,10 @@
     line-height: 1.5;
   }
 }
+
+/* Mobile: reduce only the gap below the blog listing header (desktop untouched) */
+@media (max-width: 767px) {
+  .blog-listing-header .page-header-section {
+    padding-bottom: 1.25rem;
+  }
+}
