@@ -57,13 +57,13 @@ export default function FabricCategories() {
   );
 
   const staggerClass = (colIndex: number) =>
-    colIndex === 1 || colIndex === 2 ? "mt-12 lg:mt-16" : "-mt-3 lg:-mt-5";
+    colIndex === 1 || colIndex === 2 ? "mt-0 lg:mt-16" : "mt-0 lg:-mt-5";
 
   return (
     <section className="w-full min-h-screen bg-[#F4F4F6] py-24 px-6 md:px-12 lg:px-24">
 
       {/* Section Header */}
-      <div className="text-center mb-1">
+      <div className="text-center mb-16">
         <motion.span
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -113,7 +113,7 @@ export default function FabricCategories() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8, delay: 0.4 }}
-        className="mt-20 flex justify-center"
+        className="mt-8 flex justify-center"
       >
         <button className="button-base button-outline">
           Load More

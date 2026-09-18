@@ -51,7 +51,7 @@ export default function BlogListing() {
       <div className="bg-paper-cool">
         <Navbar />
         <PageHeader
-          eyebrow="Home / Grover Blog"
+          eyebrow="Home / Our Blogs"
           title="Fashion Insights"
           subtitle="More Than 100+ pulse insights about trending fashion"
         />
@@ -82,14 +82,14 @@ export default function BlogListing() {
                 initial="hidden"
                 whileInView="show"
                 viewport={motionViewport}
-                className="group"
+                className="group sm:block"
               >
                 <Link to={`/blog-detail/${post.slug}`} className="block">
-                  <div className="image-frame aspect-[1.48]">
+                  <div className="image-frame aspect-[1.48] sm:aspect-[1.48] overflow-hidden">
                     <img
                       src={post.image_url}
                       alt={post.title}
-                      className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
+                      className="w-full h-full object-cover transition duration-700 group-hover:scale-[1.03]"
                     />
                   </div>
                 </Link>
@@ -97,14 +97,14 @@ export default function BlogListing() {
                 <div className="pt-4">
                   <p className="body-copy-sm">{post.published_date ? new Date(post.published_date).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "—"}</p>
                   <Link to={`/blog-detail/${post.slug}`}>
-                    <h2 className="blog-title mt-2 max-w-[330px]">
+                    <h2 className="blog-title mt-2 max-w-none sm:max-w-[330px]">
                       {post.title}
                     </h2>
                   </Link>
-                  <p className="body-copy-sm mt-3 max-w-[330px]">{post.excerpt}</p>
+                  <p className="body-copy-sm mt-3 max-w-none sm:max-w-[330px]">{post.excerpt}</p>
                   <Link
                     to={`/blog-detail/${post.slug}`}
-                    className="mt-5 text-xs font-semibold text-ink underline underline-offset-2 transition hover:text-ink-muted"
+                    className="mt-5 text-xs font-bold text-ink underline underline-offset-4 transition hover:text-ink-muted"
                   >
                     Read More
                   </Link>

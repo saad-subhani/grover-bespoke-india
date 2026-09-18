@@ -118,7 +118,7 @@ const Swatches = () => {
                             MozOsxFontSmoothing: "grayscale",
                         }}
                     >
-                        Explore a range of carefully selected fabrics, each chosen for its <br /> comfort, finish, and lasting quality.
+                        Explore a range of carefully selected fabrics, each chosen for its comfort, finish, and lasting quality.
                     </motion.p>
 
                     {/* Buttons */}

@@ -182,9 +182,9 @@ export default function BlogDetail() {
             dangerouslySetInnerHTML={{ __html: post.content }}
           />
 
-          <div className="mt-14 grid grid-cols-1 gap-x-4 gap-y-10 sm:grid-cols-2">
+          <div className="mt-14 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-2 sm:gap-x-4 sm:gap-y-10 sm:overflow-visible sm:pb-0 sm:snap-none">
             {relatedProducts.map((product, idx) => (
-              <article key={idx} className="group">
+              <article key={idx} className="group w-[62%] shrink-0 snap-center sm:w-auto sm:shrink sm:snap-none">
                 <Link to="/detail-page" className="block">
                   <div className="image-frame aspect-[0.82]">
                     <img
@@ -214,9 +214,9 @@ export default function BlogDetail() {
             </div>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 gap-x-4 gap-y-10 sm:grid-cols-2">
+          <div className="mt-14 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-2 sm:gap-x-4 sm:gap-y-10 sm:overflow-visible sm:pb-0 sm:snap-none">
             {secondProducts.map((product, idx) => (
-              <article key={idx} className="group">
+              <article key={idx} className="group w-[62%] shrink-0 snap-center sm:w-auto sm:shrink sm:snap-none">
                 <Link to="/detail-page" className="block">
                   <div className="image-frame aspect-[0.82]">
                     <img
@@ -247,9 +247,11 @@ export default function BlogDetail() {
             Related <span className="italic">Blogs</span>
           </h2>
 
-          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div className="mt-8 flex gap-5 overflow-x-auto snap-x snap-mandatory pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:pb-0 md:snap-none">
             {relatedPosts.map((blog, index) => (
-              <BlogCard key={blog.slug} blog={blog} index={index} />
+              <div key={blog.slug} className="w-[78%] shrink-0 snap-center md:w-auto md:shrink md:snap-none">
+                <BlogCard blog={blog} index={index} />
+              </div>
             ))}
             {relatedPosts.length === 0 && (
               <p className="col-span-full text-center text-gray-400">No related posts.</p>
