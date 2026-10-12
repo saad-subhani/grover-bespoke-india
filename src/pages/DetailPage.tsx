@@ -126,7 +126,7 @@ export default function DetailPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2">
         <section className="grid grid-cols-1 bg-white">
           {product.images && product.images.length > 0 ? (
-            product.images.map((image) => (
+            product.images.map((image, idx) => (
               <div
                 key={image.id}
                 className="h-[880px] overflow-hidden border-b border-white bg-[#f2f2f2]"
@@ -134,6 +134,8 @@ export default function DetailPage() {
                 <img
                   src={image.image_url}
                   alt={`${product.name} view`}
+                  loading={idx === 0 ? "eager" : "lazy"}
+                  decoding="async"
                   className="h-full w-full object-cover object-top"
                 />
               </div>
@@ -189,6 +191,8 @@ export default function DetailPage() {
                           <img
                             src={color.image_url}
                             alt={`${color.name} suit color`}
+                            loading="lazy"
+                            decoding="async"
                             className="h-full w-full object-cover"
                           />
                         ) : (
@@ -483,6 +487,8 @@ export default function DetailPage() {
             <img
               src={product.size_chart}
               alt={`${product.name} size chart`}
+              loading="lazy"
+              decoding="async"
               className="mx-auto max-h-[80vh] w-auto object-contain"
             />
           </div>

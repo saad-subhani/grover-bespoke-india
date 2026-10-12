@@ -38,4 +38,21 @@ export default defineConfig({
       },
     },
   },
+  build: {
+    target: "es2020",
+    assetsInlineLimit: 4096,
+    chunkSizeWarningLimit: 800,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return undefined;
+          if (id.includes("@tiptap") || id.includes("tiptap")) return "editor";
+          if (id.includes("react-router")) return "router";
+          if (id.includes("framer-motion") || id.includes("gsap") || id.includes("lenis")) return "motion";
+          if (id.includes("react-dom") || id.includes("react-is") || id.includes("scheduler")) return "react";
+          return "vendor";
+        },
+      },
+    },
+  },
 })

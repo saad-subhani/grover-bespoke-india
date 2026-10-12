@@ -23,6 +23,8 @@ export default function FitAndComfortSection({preHeading,heading,body,img,Button
           ref={imgRef}
           src={img}
           alt="Tailored suit jacket" 
+          loading="lazy"
+          decoding="async"
           className="relative z-10 h-auto w-full max-w-[320px] object-contain aspect-square lg:max-w-md"
         />
         

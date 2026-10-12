@@ -49,6 +49,8 @@ export default function SideCart() {
                           <img
                             src={item.image_url}
                             alt={item.name}
+                            loading="lazy"
+                            decoding="async"
                             className="h-full w-full object-cover"
                           />
                         ) : (

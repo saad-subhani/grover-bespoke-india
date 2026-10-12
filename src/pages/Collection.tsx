@@ -188,6 +188,8 @@ const Collection = () => {
       <img
         src={modelblue}
         alt="Model in blue suit"
+        loading="lazy"
+        decoding="async"
         className="w-full max-h-[300px] object-contain"
       />
     </div>
@@ -195,6 +197,8 @@ const Collection = () => {
       <img
         src={modelBrown}
         alt="Model in brown suit"
+        loading="lazy"
+        decoding="async"
         className="w-full max-h-[300px] object-contain"
       />
     </div>
@@ -206,6 +210,8 @@ const Collection = () => {
     <img
       src={modelblue}
       alt="Model in blue suit"
+      loading="lazy"
+      decoding="async"
       className="w-full max-h-[600px] object-contain"
     />
   </div>
@@ -242,6 +248,8 @@ const Collection = () => {
     <img
       src={modelBrown}
       alt="Model in brown suit"
+      loading="lazy"
+      decoding="async"
       className="w-full max-h-[600px] object-contain"
     />
   </div>
@@ -265,6 +273,8 @@ const Collection = () => {
         <img
           src="/collections/modeling.png"
           alt="Background blur"
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover blur-2xl scale-110 opacity-80"
           aria-hidden="true"
         />
@@ -279,6 +289,8 @@ const Collection = () => {
         <img
           src="/collections/modeling.png"
           alt="Fashion portrait"
+          loading="lazy"
+          decoding="async"
           className="h-[135%] w-auto object-contain drop-shadow-2xl"
         />
       </div>

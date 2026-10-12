@@ -241,7 +241,7 @@ export default function OrderOnline() {
                         }`}
                       >
                         {active && <CheckBadge />}
-                        <img src={item.image} alt={item.label} className="h-16 w-16 object-contain" />
+                        <img src={item.image} alt={item.label} loading="lazy" decoding="async" className="h-16 w-16 object-contain" />
                         <span className="mt-2 text-[11px] text-[#555]" style={{ fontFamily: "Open Sans", fontWeight: 500 }}>
                           {item.label}
                         </span>
@@ -371,7 +371,7 @@ export default function OrderOnline() {
             viewport={motionViewport}
             className="rounded-[18px] bg-white px-8 py-9 text-center shadow-[0_18px_60px_rgba(0,0,0,0.08)] lg:sticky lg:top-8"
           >
-            <img src={teleBooking} alt="Tele-booking illustration" className="mx-auto h-[170px] w-full object-contain" />
+            <img src={teleBooking} alt="Tele-booking illustration" loading="lazy" decoding="async" className="mx-auto h-[170px] w-full object-contain" />
             <h2 className="mt-5" style={{ fontSize: 32 }}>Tele-Booking</h2>
             <p className="mx-auto mt-3 max-w-[220px] text-[12px] leading-[1.5] text-[#9a9a9a]" style={{ fontFamily: "Open Sans", fontWeight: 500 }}>
               You can also make a booking with us directly through the telephone

@@ -34,6 +34,8 @@ const Categories = ({ categories = [] }: CategoriesProps) => {
                 <img
                   src={category.image_url ?? undefined}
                   alt={category.name}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105"
                 />
 

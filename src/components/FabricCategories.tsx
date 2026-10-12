@@ -39,6 +39,8 @@ export default function FabricCategories() {
           <img
             src={item.image_url}
             alt={item.title}
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-contain drop-shadow-2xl"
           />
         ) : (

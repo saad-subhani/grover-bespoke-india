@@ -72,6 +72,8 @@ export default function Cart() {
                           <img
                             src={item.image_url ?? "/placeholder.png"}
                             alt={item.name}
+                            loading="lazy"
+                            decoding="async"
                             className="h-16 w-16 flex-shrink-0 rounded-lg object-cover"
                           />
                           <div>
@@ -149,6 +151,8 @@ export default function Cart() {
                     <img
                       src={item.image_url ?? "/placeholder.png"}
                       alt={item.name}
+                      loading="lazy"
+                      decoding="async"
                       className="h-12 w-12 flex-shrink-0 rounded-lg object-cover"
                     />
                     <div className="min-w-0 flex-1">

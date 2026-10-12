@@ -1,49 +1,61 @@
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { ReactLenis, useLenis } from "lenis/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CartProvider } from "./context/CartContext";
 import SideCart from "./components/SideCart";
+// Home is the landing route, so it is imported eagerly to avoid an extra
+// round-trip before first paint. Everything else is split into its own
+// chunk and only downloaded when the user navigates to it.
 import Home from "./pages/home";
-import AboutUs from "./pages/AboutUs";
-import Collection from "./pages/Collection";
-import Swatches from "./pages/Swatches";
-import BookAppointment from "./pages/BookAppointment";
-import BusinessWear from "./pages/BusinessWear";
-import DetailPage from "./pages/DetailPage";
-import BlogListing from "./pages/BlogListing";
-import BlogDetail from "./pages/BlogDetail";
-import OrderOnline from "./pages/OrderOnline";
-import Cart from "./pages/Cart";
-import Checkout from "./pages/Checkout";
-import ThankYou from "./pages/ThankYou";
-import DashboardLogin from "./pages/dashboard/Login";
-import Dashboard from "./pages/dashboard/Dashboard";
-import DashboardOrders from "./pages/dashboard/Orders";
-import DashboardAppointments from "./pages/dashboard/Appointments";
-import DashboardProducts from "./pages/dashboard/Products";
-import DashboardProductForm from "./pages/dashboard/ProductForm";
-import DashboardCategories from "./pages/dashboard/Categories";
-import DashboardTestimonials from "./pages/dashboard/Testimonials";
-import DashboardUsers from "./pages/dashboard/Users";
-import DashboardBlogs from "./pages/dashboard/Blogs";
-import DashboardBlogForm from "./pages/dashboard/BlogForm";
-import DashboardVideos from "./pages/dashboard/Videos";
-import DashboardVideoForm from "./pages/dashboard/VideoForm";
-import DashboardSocialLinks from "./pages/dashboard/SocialLinks";
-import DashboardFounders from "./pages/dashboard/Founders";
-import DashboardFounderForm from "./pages/dashboard/FounderForm";
-import DashboardSwatches from "./pages/dashboard/Swatches";
-import DashboardSwatchForm from "./pages/dashboard/SwatchForm";
-import AccountLogin from "./pages/account/AccountLogin";
-import Account from "./pages/account/Account";
 import UserRoute from "./components/UserRoute";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { PageTransition } from "./components/design-system";
 
+const AboutUs = lazy(() => import("./pages/AboutUs"));
+const Collection = lazy(() => import("./pages/Collection"));
+const Swatches = lazy(() => import("./pages/Swatches"));
+const BookAppointment = lazy(() => import("./pages/BookAppointment"));
+const BusinessWear = lazy(() => import("./pages/BusinessWear"));
+const DetailPage = lazy(() => import("./pages/DetailPage"));
+const BlogListing = lazy(() => import("./pages/BlogListing"));
+const BlogDetail = lazy(() => import("./pages/BlogDetail"));
+const OrderOnline = lazy(() => import("./pages/OrderOnline"));
+const Cart = lazy(() => import("./pages/Cart"));
+const Checkout = lazy(() => import("./pages/Checkout"));
+const ThankYou = lazy(() => import("./pages/ThankYou"));
+const DashboardLogin = lazy(() => import("./pages/dashboard/Login"));
+const Dashboard = lazy(() => import("./pages/dashboard/Dashboard"));
+const DashboardOrders = lazy(() => import("./pages/dashboard/Orders"));
+const DashboardAppointments = lazy(() => import("./pages/dashboard/Appointments"));
+const DashboardProducts = lazy(() => import("./pages/dashboard/Products"));
+const DashboardProductForm = lazy(() => import("./pages/dashboard/ProductForm"));
+const DashboardCategories = lazy(() => import("./pages/dashboard/Categories"));
+const DashboardTestimonials = lazy(() => import("./pages/dashboard/Testimonials"));
+const DashboardUsers = lazy(() => import("./pages/dashboard/Users"));
+const DashboardBlogs = lazy(() => import("./pages/dashboard/Blogs"));
+const DashboardBlogForm = lazy(() => import("./pages/dashboard/BlogForm"));
+const DashboardVideos = lazy(() => import("./pages/dashboard/Videos"));
+const DashboardVideoForm = lazy(() => import("./pages/dashboard/VideoForm"));
+const DashboardSocialLinks = lazy(() => import("./pages/dashboard/SocialLinks"));
+const DashboardFounders = lazy(() => import("./pages/dashboard/Founders"));
+const DashboardFounderForm = lazy(() => import("./pages/dashboard/FounderForm"));
+const DashboardSwatches = lazy(() => import("./pages/dashboard/Swatches"));
+const DashboardSwatchForm = lazy(() => import("./pages/dashboard/SwatchForm"));
+const AccountLogin = lazy(() => import("./pages/account/AccountLogin"));
+const Account = lazy(() => import("./pages/account/Account"));
+
 gsap.registerPlugin(ScrollTrigger);
+
+function RouteFallback() {
+  return (
+    <div className="flex min-h-screen w-full items-center justify-center bg-[#fdfbf8]">
+      <div className="h-8 w-8 animate-spin rounded-full border-2 border-black/15 border-t-black/70" />
+    </div>
+  );
+}
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -80,6 +92,7 @@ function AnimatedRoutes() {
 
   return (
     <AnimatePresence mode="wait">
+      <Suspense fallback={<RouteFallback />}>
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<PageTransition><Home /></PageTransition>} />
         <Route path="/about" element={<PageTransition><AboutUs /></PageTransition>} />
@@ -120,6 +133,7 @@ function AnimatedRoutes() {
         <Route path="/account/login" element={<PageTransition><AccountLogin /></PageTransition>} />
         <Route path="/account" element={<UserRoute><PageTransition><Account /></PageTransition></UserRoute>} />
       </Routes>
+      </Suspense>
     </AnimatePresence>
   );
 }

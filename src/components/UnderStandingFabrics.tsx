@@ -134,6 +134,8 @@ export default function UnderstandingFabric() {
                 <img
                   src="/collections/scissors.png"
                   alt="Tailor cutting fabric"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -163,6 +165,8 @@ export default function UnderstandingFabric() {
                 <img
                   src="/collections/tailor.png"
                   alt="Tailor measuring client"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
@@ -180,7 +184,7 @@ export default function UnderstandingFabric() {
             {thumbVideos.length === 0 && (
               <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full border-[3px] border-gray-900 p-[2px] relative cursor-pointer group">
                 <div className="w-full h-full rounded-full overflow-hidden relative">
-                  <img src="/collections/tailor.png" alt="Thumbnail 1" className="w-full h-full object-cover" />
+                  <img src="/collections/tailor.png" alt="Thumbnail 1" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                   <div className="absolute inset-0 bg-black/30 flex items-center justify-center group-hover:bg-black/40 transition-colors">
                     <Play className="w-5 h-5 text-white fill-current ml-0.5" strokeWidth={1} />
                   </div>
@@ -197,7 +201,7 @@ export default function UnderstandingFabric() {
               >
                 <div className="w-full h-full rounded-full overflow-hidden relative">
                   {video.cover_image ? (
-                    <img src={video.cover_image} alt={video.title} className="w-full h-full object-cover" />
+                    <img src={video.cover_image} alt={video.title} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                   ) : (
                     <div className="w-full h-full bg-gray-200" />
                   )}

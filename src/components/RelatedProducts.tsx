@@ -66,6 +66,8 @@ export default function RelatedProducts({ categoryId, gender, excludeId }: Relat
                   <img
                     src={product.image_url || ""}
                     alt={product.name}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
                   />
                 </div>

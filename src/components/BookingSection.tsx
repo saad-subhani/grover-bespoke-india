@@ -27,6 +27,8 @@ export default function BookingSection() {
             <img
               src="/collections/artboard3.png"
               alt="Model in brown suit"
+              loading="lazy"
+              decoding="async"
               className="h-full w-full rounded-card object-cover shadow-floating"
             />
           </motion.div>
@@ -42,6 +44,8 @@ export default function BookingSection() {
             <img
               src="/collections/artboard1.png"
               alt="Models in yellow suits"
+              loading="lazy"
+              decoding="async"
               className="h-full w-full rounded-card object-cover shadow-floating"
             />
           </motion.div>
@@ -93,6 +97,8 @@ export default function BookingSection() {
             <img
               src="/collections/artboard2.png"
               alt="Model in tan suit"
+              loading="lazy"
+              decoding="async"
               className="h-full w-full rounded-card object-cover shadow-floating"
             />
           </motion.div>

@@ -24,6 +24,8 @@ function ProductGrid({ products, prefix = "" }: { products: ProductListItem[]; p
               <img
                 src={product.image_url || ""}
                 alt={product.name}
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
               />
             </div>
@@ -158,6 +160,8 @@ export default function BusinessWear() {
             src={featureImage}
             alt=""
             aria-hidden="true"
+            loading="lazy"
+            decoding="async"
             className="w-full h-full scale-110 object-cover object-center blur-[14px]"
           />
         </div>
@@ -172,6 +176,8 @@ export default function BusinessWear() {
             ref={featureFrontImgRef}
             src={featureImage}
             alt="Business wear editorial"
+            loading="lazy"
+            decoding="async"
             className="h-[130%] object-cover object-center"
           />
         </div>

@@ -161,7 +161,7 @@ const Swatches = () => {
            <FabricCategories />
            <div ref={bannerSectionRef} className="relative mx-auto flex w-full max-w-[1920px] h-[320px] md:h-[700px] justify-center overflow-hidden bg-white">
              <div ref={bannerImgRef} className="absolute top-0 left-0 w-full h-[135%]">
-               <img src="/collections/fabric-banner.png" alt="Fabric Banner" className="w-full h-full object-cover" />
+               <img src="/collections/fabric-banner.png" alt="Fabric Banner" loading="lazy" decoding="async" className="w-full h-full object-cover" />
              </div>
            </div>
 {/* understanding the fabric */}

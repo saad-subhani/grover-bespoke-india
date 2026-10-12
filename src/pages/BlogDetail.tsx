@@ -28,6 +28,8 @@ const BlogCard = ({ blog, index }: { blog: BlogListItem; index: number }) => {
           <img
             src={blog.image_url}
             alt={blog.title}
+            loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
           />
         </div>
@@ -190,6 +192,8 @@ export default function BlogDetail() {
                     <img
                       src={product.image}
                       alt={product.name}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
                     />
                   </div>
@@ -209,6 +213,8 @@ export default function BlogDetail() {
               <img
                 src="/assets/image 237.png"
                 alt="Navy semi formal suit"
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover"
               />
             </div>
@@ -222,6 +228,8 @@ export default function BlogDetail() {
                     <img
                       src={product.image}
                       alt={product.name}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
                     />
                   </div>

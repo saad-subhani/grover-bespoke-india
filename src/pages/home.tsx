@@ -246,6 +246,8 @@ export default function Home() {
               <img
                 src={grovershop}
                 alt="Store"
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
               />
             </div>
@@ -689,6 +691,8 @@ className="
     <img
       src={layermen1}
       alt="Blur Background"
+      loading="lazy"
+      decoding="async"
       className="w-full h-full scale-110 object-cover blur-md opacity-100"
     />
   </div>
@@ -703,6 +707,8 @@ className="
       ref={featureFrontImgRef}
       src={layermen2}
       alt="Fashion"
+      loading="lazy"
+      decoding="async"
       className="h-full w-full object-contain md:h-[135%] md:w-auto md:object-cover"
     />
 
@@ -732,6 +738,8 @@ className="
     <img
       src={layerwomen1}
       alt="Blur Background"
+      loading="lazy"
+      decoding="async"
       className="w-full h-full scale-110 object-cover blur-md opacity-100"
     />
   </div>
@@ -746,6 +754,8 @@ className="
       ref={featureWomenFrontImgRef}
       src={layerwomen1}
       alt="Fashion"
+      loading="lazy"
+      decoding="async"
       className="h-full w-full object-contain md:h-[135%] md:w-auto md:object-cover"
     />
 
@@ -809,6 +819,8 @@ className="
             transition={{ duration: 0.7 }}
             src={suit2}
             alt="Business Wear"
+            loading="lazy"
+            decoding="async"
             className="
               h-[420px]
               md:h-[600px]
@@ -837,6 +849,8 @@ className="
             transition={{ duration: 0.7 }}
             src={suit1}
             alt="Evening Wear"
+            loading="lazy"
+            decoding="async"
             className="
               h-[420px]
               md:h-[600px]
@@ -865,6 +879,8 @@ className="
             transition={{ duration: 0.7 }}
             src={suit3}
             alt="Wedding Wear"
+            loading="lazy"
+            decoding="async"
             className="
               h-[420px]
               md:h-[600px]
@@ -906,6 +922,8 @@ className="
       <img
         src={tailor2}
         alt="Craftsmanship"
+        loading="lazy"
+        decoding="async"
         className="h-full w-full object-cover"
       />
 
@@ -1002,6 +1020,8 @@ className="
       <img
         src={tailor1}
         alt="Tailor"
+        loading="lazy"
+        decoding="async"
         className="h-full w-full object-cover"
       />
 
@@ -1081,6 +1101,8 @@ className="
             <img
               src={client.image_url}
               alt={client.name}
+              loading="lazy"
+              decoding="async"
               className="h-full w-full object-cover object-center transition-all duration-300 grayscale md:grayscale-0 md:group-hover/card:grayscale"
             />
 
@@ -1220,6 +1242,8 @@ className="
             <motion.img
               src={swatch.src}
               alt="Fabric"
+              loading="lazy"
+              decoding="async"
               className="h-full w-full object-contain drop-shadow-2xl"
             />
           </div>

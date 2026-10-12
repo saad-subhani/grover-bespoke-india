@@ -146,12 +146,12 @@ export default function AboutUs() {
           <div className="order-1 grid md:hidden grid-cols-2 gap-3">
             <div className="relative w-full aspect-square overflow-hidden">
               <div className="absolute top-0 left-0 w-full h-[115%]">
-                <img src={rootsTailor} alt="Tailoring" className="w-full h-full object-cover" />
+                <img src={rootsTailor} alt="Tailoring" loading="lazy" decoding="async" className="w-full h-full object-cover" />
               </div>
             </div>
             <div className="relative w-full aspect-square overflow-hidden">
               <div className="absolute top-0 left-0 w-full h-[115%]">
-                <img src={rootsShop} alt="Grover Shop" className="w-full h-full object-cover" />
+                <img src={rootsShop} alt="Grover Shop" loading="lazy" decoding="async" className="w-full h-full object-cover" />
               </div>
             </div>
           </div>
@@ -167,7 +167,7 @@ export default function AboutUs() {
             {/* Desktop-only: tailoring pic above text (hidden on mobile) */}
             <div ref={rootsTailorContainerRef} className="hidden md:block relative h-[413px] w-[344px] overflow-hidden mb-8 md:mb-12">
               <div ref={rootsTailorRef} className="absolute top-0 left-0 w-full h-[115%]">
-                <img src={rootsTailor} alt="Tailoring" className="w-full h-full object-cover" />
+                <img src={rootsTailor} alt="Tailoring" loading="lazy" decoding="async" className="w-full h-full object-cover" />
               </div>
             </div>
             <p className="section-kicker mb-3 md:mb-6">Where It All Began</p>
@@ -192,7 +192,7 @@ export default function AboutUs() {
           >
             <div ref={rootsShopContainerRef} className="relative h-[720px] w-full overflow-hidden">
               <div ref={rootsShopRef} className="absolute top-0 left-0 w-full h-[115%]">
-                <img src={rootsShop} alt="Grover Shop" className="w-full h-full object-cover" />
+                <img src={rootsShop} alt="Grover Shop" loading="lazy" decoding="async" className="w-full h-full object-cover" />
               </div>
             </div>
           </motion.div>
@@ -203,7 +203,7 @@ export default function AboutUs() {
       <section className="section-block bg-paper-warm px-6">
         <div className="container-page grid grid-cols-1 md:grid-cols-[1fr_1.2fr] gap-10 md:gap-20 items-center">
           <div>
-            <img src={slides[currentSlide].image_url || founderImg} alt={slides[currentSlide].name} className="h-[620px] w-full object-cover" />
+            <img src={slides[currentSlide].image_url || founderImg} alt={slides[currentSlide].name} loading="lazy" decoding="async" className="h-[620px] w-full object-cover" />
           </div>
           <div className="md:pl-10 relative">
                 <p className="section-kicker mb-3 md:mb-6">Our Commitment</p>
@@ -366,6 +366,8 @@ export default function AboutUs() {
                 <img
                   src={buttonCenter}
                   alt="Button Fabric"
+                  loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 w-full h-full object-cover opacity-50"
                 />
                 <div className="grid grid-cols-2 gap-5 relative z-10">
@@ -384,7 +386,7 @@ export default function AboutUs() {
       {/* ─── 6. CONTINUING THE JOURNEY ───────────────────────────────────────── */}
       <section ref={journeyContainerRef} className="relative w-full h-[520px] md:h-[700px] flex items-center z-20 overflow-hidden">
         <div ref={journeyBgRef} className="absolute top-0 left-0 w-full h-[135%]">
-          <img src={journeyBg} alt="Sewing Machine" className="w-full h-full object-cover object-center" />
+          <img src={journeyBg} alt="Sewing Machine" loading="lazy" decoding="async" className="w-full h-full object-cover object-center" />
         </div>
         <div className="absolute inset-0 bg-black/40" />
         <div className="relative z-10 mx-auto max-w-7xl px-6 w-full">
@@ -481,7 +483,7 @@ export default function AboutUs() {
             className="relative flex-1 max-w-[90px] h-[105px] sm:max-w-none sm:absolute sm:top-[22%] sm:left-[2%] sm:w-[150px] sm:h-[210px] md:w-[200px] md:h-[280px] shadow-xl z-10 overflow-hidden"
           >
             <div ref={scatter1Ref} className="absolute inset-0 w-full h-[115%]">
-              <img src={scatter1} alt="Craft" className="w-full h-full object-cover" />
+              <img src={scatter1} alt="Craft" loading="lazy" decoding="async" className="w-full h-full object-cover" />
             </div>
           </motion.div>
 
@@ -494,7 +496,7 @@ export default function AboutUs() {
             className="relative flex-1 max-w-[90px] h-[105px] sm:max-w-none sm:absolute sm:top-[38%] sm:left-[24%] sm:w-[200px] sm:h-[260px] md:w-[280px] md:h-[360px] shadow-xl z-10 overflow-hidden"
           >
             <div ref={scatter2Ref} className="absolute inset-0 w-full h-[115%]">
-              <img src={scatter2} alt="Style" className="w-full h-full object-cover" />
+              <img src={scatter2} alt="Style" loading="lazy" decoding="async" className="w-full h-full object-cover" />
             </div>
           </motion.div>
 
@@ -507,7 +509,7 @@ export default function AboutUs() {
             className="relative flex-1 max-w-[90px] h-[105px] sm:max-w-none sm:absolute sm:top-[8%] sm:right-[22%] sm:w-[220px] sm:h-[350px] md:w-[300px] md:h-[480px] shadow-xl z-10 overflow-hidden"
           >
             <div ref={scatter3Ref} className="absolute inset-0 w-full h-[115%]">
-              <img src={scatter3} alt="Menswear" className="w-full h-full object-cover" />
+              <img src={scatter3} alt="Menswear" loading="lazy" decoding="async" className="w-full h-full object-cover" />
             </div>
           </motion.div>
 
@@ -520,7 +522,7 @@ export default function AboutUs() {
             className="relative flex-1 max-w-[90px] h-[105px] sm:max-w-none sm:absolute sm:top-[40%] sm:right-[2%] sm:w-[150px] sm:h-[180px] md:w-[200px] md:h-[240px] shadow-xl z-10 overflow-hidden"
           >
             <div ref={scatter4Ref} className="absolute inset-0 w-full h-[115%]">
-              <img src={scatter4} alt="Detail" className="w-full h-full object-cover" />
+              <img src={scatter4} alt="Detail" loading="lazy" decoding="async" className="w-full h-full object-cover" />
             </div>
           </motion.div>
         </div>
