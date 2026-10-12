@@ -166,7 +166,7 @@ export default function Testimonials() {
                   <tr key={t.id} className="border-b border-gray-50 text-sm hover:bg-gray-50 transition">
                     <td className="px-5 py-3">
                       <div className="h-14 w-14 overflow-hidden rounded bg-gray-100">
-                        <img src={t.image_url} alt={t.name} className="h-full w-full object-cover" />
+                        <img src={t.image_url} alt={t.name} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                       </div>
                     </td>
                     <td className="px-5 py-3 font-medium text-gray-800">{t.name}</td>

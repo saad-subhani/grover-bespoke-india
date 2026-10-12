@@ -6,6 +6,7 @@ import type { FabricCategory } from '../services/api';
 export default function FabricCategories() {
   const [fabrics, setFabrics] = useState<FabricCategory[]>([]);
   const [loading, setLoading] = useState(true);
+  const [visibleCount, setVisibleCount] = useState(8);
 
   useEffect(() => {
     let active = true;
@@ -19,12 +20,8 @@ export default function FabricCategories() {
   }, []);
 
   // Helper to split items into 4 distinct columns for the masonry/staggered effect
-  const cols = [
-    fabrics.slice(0, 3),
-    fabrics.slice(3, 6),
-    fabrics.slice(6, 9),
-    fabrics.slice(9, 12),
-  ];
+  const visibleFabrics = fabrics.slice(0, visibleCount);
+  const cols = [0, 1, 2, 3].map((ci) => visibleFabrics.filter((_, idx) => idx % 4 === ci));
 
   // Reusable card component
   const FabricCard = ({ item }: { item: FabricCategory }) => (
@@ -110,17 +107,19 @@ export default function FabricCategories() {
       </div>
 
       {/* Load More Button */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8, delay: 0.4 }}
-        className="mt-8 flex justify-center"
-      >
-        <button className="button-base button-outline">
-          Load More
-        </button>
-      </motion.div>
+      {visibleCount < fabrics.length && (
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+          className="mt-8 flex justify-center"
+        >
+          <button onClick={() => setVisibleCount((count) => count + 4)} className="button-base button-outline">
+            Load More
+          </button>
+        </motion.div>
+      )}
 
     </section>
   );

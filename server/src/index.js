@@ -39,7 +39,7 @@ const mediaCacheHeaders = (res, filePath) => {
     ".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg", ".avif",
   ].includes(ext);
   if (isCacheable) {
-    res.setHeader("Cache-Control", "public, max-age=2592000, stale-while-revalidate=86400");
+    res.setHeader("Cache-Control", "public, max-age=31536000, stale-while-revalidate=86400");
   }
 };
 app.use(

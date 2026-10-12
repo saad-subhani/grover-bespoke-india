@@ -68,7 +68,7 @@ export default function Swatches() {
                     <td className="px-5 py-3">
                       <div className="h-14 w-11 overflow-hidden rounded bg-gray-100">
                         {item.image_url ? (
-                          <img src={item.image_url} alt="" className="h-full w-full object-cover" />
+                          <img src={item.image_url} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
                         ) : (
                           <div className="flex h-full w-full items-center justify-center text-gray-300"><ImageOff size={16} /></div>
                         )}

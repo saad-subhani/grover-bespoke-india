@@ -96,7 +96,7 @@ export default function Blogs() {
                   <tr key={blog.id} className="border-b border-gray-50 text-sm hover:bg-gray-50 transition">
                     <td className="px-5 py-3">
                       <div className="h-14 w-20 overflow-hidden rounded bg-gray-100">
-                        <img src={blog.image_url} alt="" className="h-full w-full object-cover" />
+                        <img src={blog.image_url} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
                       </div>
                     </td>
                     <td className="px-5 py-3 font-medium text-gray-800 max-w-[300px] truncate">{blog.title}</td>

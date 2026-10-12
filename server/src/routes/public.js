@@ -5,6 +5,37 @@ import { optionalUser } from "../middleware/auth.js";
 
 const router = Router();
 
+// Storage for the in-memory server-side cache of public GET responses.
+const cacheStore = new Map();
+
+// Server-side cache for public GET endpoints.
+// Stores the resolved JSON for `ttlMs` and tags responses with a matching
+// Cache-Control so browsers reuse the payload too. Admin writes still appear as
+// soon as the TTL expires (defaults: 5 min for content, 60s for products).
+function publicCache(ttlMs) {
+  return (req, res, next) => {
+    const maxAge = Math.max(1, Math.round(ttlMs / 1000));
+    if (req.method !== "GET") return next();
+
+    const key = req.originalUrl;
+    const hit = cacheStore.get(key);
+    if (hit && Date.now() - hit.ts < ttlMs) {
+      res.set("Cache-Control", `public, max-age=${maxAge}, stale-while-revalidate=86400`);
+      return res.type("json").send(hit.body);
+    }
+
+    const json = res.json.bind(res);
+    res.json = (body) => {
+      if (res.statusCode >= 200 && res.statusCode < 400) {
+        cacheStore.set(key, { ts: Date.now(), body });
+      }
+      res.set("Cache-Control", `public, max-age=${maxAge}, stale-while-revalidate=86400`);
+      return json(body);
+    };
+    next();
+  };
+}
+
 // Rate limiters for public forms
 const formLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -15,7 +46,7 @@ const formLimiter = rateLimit({
 // ─── Categories ───────────────────────────────────────────────
 
 // GET /categories
-router.get("/categories", async (req, res) => {
+router.get("/categories", publicCache(5 * 60 * 1000), async (req, res) => {
   try {
     const { gender, parent_id, page = "1", limit = "100" } = req.query;
     const where = {};
@@ -62,7 +93,7 @@ router.get("/categories", async (req, res) => {
 });
 
 // GET /categories/:slug
-router.get("/categories/:slug", async (req, res) => {
+router.get("/categories/:slug", publicCache(5 * 60 * 1000), async (req, res) => {
   try {
     const category = await prisma.category.findUnique({ where: { slug: req.params.slug } });
     if (!category) return res.status(404).json({ success: false, error: { message: "Category not found" } });
@@ -86,7 +117,7 @@ router.get("/categories/:slug", async (req, res) => {
 // ─── Testimonials ─────────────────────────────────────────────
 
 // GET /testimonials — only active
-router.get("/testimonials", async (_req, res) => {
+router.get("/testimonials", publicCache(5 * 60 * 1000), async (_req, res) => {
   try {
     const testimonials = await prisma.testimonial.findMany({
       where: { isActive: true },
@@ -112,7 +143,7 @@ router.get("/testimonials", async (_req, res) => {
 // ─── Blog Posts ───────────────────────────────────────────────
 
 // GET /blogs — published only, with pagination
-router.get("/blogs", async (req, res) => {
+router.get("/blogs", publicCache(5 * 60 * 1000), async (req, res) => {
   try {
     const { page = "1", limit = "100" } = req.query;
     const pageNum = Math.max(1, Number(page));
@@ -152,7 +183,7 @@ router.get("/blogs", async (req, res) => {
 });
 
 // GET /blogs/:slug — full blog post
-router.get("/blogs/:slug", async (req, res) => {
+router.get("/blogs/:slug", publicCache(5 * 60 * 1000), async (req, res) => {
   try {
     const blog = await prisma.blog.findUnique({ where: { slug: req.params.slug, status: "published" } });
     if (!blog) return res.status(404).json({ success: false, error: { message: "Blog not found" } });
@@ -180,7 +211,7 @@ router.get("/blogs/:slug", async (req, res) => {
 // ─── Social Links ─────────────────────────────────────────────
 
 // GET /social-links — only platforms that have a url filled in
-router.get("/social-links", async (_req, res) => {
+router.get("/social-links", publicCache(5 * 60 * 1000), async (_req, res) => {
   try {
     const links = await prisma.socialLink.findMany({
       where: { isActive: true, url: { not: null } },
@@ -199,7 +230,7 @@ router.get("/social-links", async (_req, res) => {
 // ─── Videos ───────────────────────────────────────────────────
 
 // GET /videos — active only
-router.get("/videos", async (_req, res) => {
+router.get("/videos", publicCache(5 * 60 * 1000), async (_req, res) => {
   try {
     const videos = await prisma.video.findMany({
       where: { isActive: true },
@@ -223,7 +254,7 @@ router.get("/videos", async (_req, res) => {
 // ─── Founders ────────────────────────────────────────────────
 
 // GET /founders — active only, ordered by sort order
-router.get("/founders", async (_req, res) => {
+router.get("/founders", publicCache(5 * 60 * 1000), async (_req, res) => {
   try {
     const founders = await prisma.founder.findMany({
       where: { isActive: true },
@@ -246,7 +277,7 @@ router.get("/founders", async (_req, res) => {
 });
 
 // GET /fabric-categories — active fabric categories for the Sample Swatches page
-router.get("/fabric-categories", async (_req, res) => {
+router.get("/fabric-categories", publicCache(5 * 60 * 1000), async (_req, res) => {
   try {
     const items = await prisma.fabricCategory.findMany({
       where: { isActive: true },
@@ -269,7 +300,7 @@ router.get("/fabric-categories", async (_req, res) => {
 // GET /collections — active collections for the home page
 //   ?gender=male|female → 6 per-gender Browse Collection mosaics (excludes featured)
 //   ?featured=true       → featured collections ("Featured Collections" section)
-router.get("/collections", async (req, res) => {
+router.get("/collections", publicCache(5 * 60 * 1000), async (req, res) => {
   try {
     const { gender, featured } = req.query;
     const where = { isActive: true };
@@ -302,7 +333,7 @@ router.get("/collections", async (req, res) => {
 
 // ─── Products ─────────────────────────────────────────────────
 // GET /products — only active products
-router.get("/products", async (req, res) => {
+router.get("/products", publicCache(60 * 1000), async (req, res) => {
   try {
     const { category_id, category_slug, gender, page = "1", limit = "100" } = req.query;
     const where = { status: "active" };
@@ -350,7 +381,7 @@ router.get("/products", async (req, res) => {
 });
 
 // GET /products/:slug — full detail, only active
-router.get("/products/:slug", async (req, res) => {
+router.get("/products/:slug", publicCache(60 * 1000), async (req, res) => {
   try {
     const product = await prisma.product.findUnique({
       where: { slug: req.params.slug, status: "active" },

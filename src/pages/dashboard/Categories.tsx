@@ -132,7 +132,7 @@ export default function Categories() {
                       <td className="px-5 py-3">
                         <div className="h-12 w-14 overflow-hidden rounded bg-gray-100">
                           {cat.imageUrl ? (
-                            <img src={cat.imageUrl} alt={cat.name} className="h-full w-full object-cover" />
+                            <img src={cat.imageUrl} alt={cat.name} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                           ) : (
                             <div className="flex h-full items-center justify-center text-xs text-gray-400">—</div>
                           )}
@@ -160,7 +160,7 @@ export default function Categories() {
                         <td className="px-5 py-3">
                           <div className="h-12 w-14 overflow-hidden rounded bg-gray-100">
                             {cat.imageUrl ? (
-                              <img src={cat.imageUrl} alt={cat.name} className="h-full w-full object-cover" />
+                              <img src={cat.imageUrl} alt={cat.name} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                             ) : (
                               <div className="flex h-full items-center justify-center text-xs text-gray-400">—</div>
                             )}
@@ -267,7 +267,7 @@ export default function Categories() {
               </div>
               {(editImageUrl || editCat?.imageUrl) && (
                 <div>
-                  <img src={editImageUrl || editCat.imageUrl || ""} alt="" className="mt-1 h-24 w-32 rounded-lg object-cover border" onError={(e) => { (e.target as HTMLImageElement).style.display = "none" }} />
+                  <img src={editImageUrl || editCat.imageUrl || ""} alt="" loading="lazy" decoding="async" className="mt-1 h-24 w-32 rounded-lg object-cover border" onError={(e) => { (e.target as HTMLImageElement).style.display = "none" }} />
                 </div>
               )}
             </div>

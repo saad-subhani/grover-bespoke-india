@@ -150,7 +150,7 @@ export default function Products() {
                       <button type="button" onClick={() => handleViewGallery(product.id, product.name)} className="block">
                         <div className="h-12 w-10 overflow-hidden rounded bg-gray-100 hover:ring-2 hover:ring-gray-300 transition">
                           {product.image_url ? (
-                            <img src={product.image_url} alt={product.name} className="h-full w-full object-cover" />
+                            <img src={product.image_url} alt={product.name} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                           ) : (
                             <div className="flex h-full items-center justify-center text-xs text-gray-400">—</div>
                           )}
@@ -227,7 +227,7 @@ export default function Products() {
               <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
                 {galleryProduct.images.map((img) => (
                   <div key={img.id} className="group relative overflow-hidden rounded-lg border border-gray-200 bg-gray-50">
-                    <img src={img.image_url} alt="" className="h-32 w-full object-cover" />
+                    <img src={img.image_url} alt="" loading="lazy" decoding="async" className="h-32 w-full object-cover" />
                     {img.sort_order === 0 && <span className="absolute left-1 top-1 rounded bg-black/60 px-1.5 py-0.5 text-[10px] text-white">Featured</span>}
                   </div>
                 ))}

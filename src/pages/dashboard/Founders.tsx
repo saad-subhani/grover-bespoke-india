@@ -69,7 +69,7 @@ export default function Founders() {
                     <td className="px-5 py-3">
                       <div className="h-14 w-14 overflow-hidden rounded-full bg-gray-100">
                         {founder.image_url ? (
-                          <img src={founder.image_url} alt="" className="h-full w-full object-cover" />
+                          <img src={founder.image_url} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
                         ) : (
                           <div className="flex h-full w-full items-center justify-center text-gray-300"><Crown size={18} /></div>
                         )}

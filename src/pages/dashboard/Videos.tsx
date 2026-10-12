@@ -78,7 +78,7 @@ export default function Videos() {
                       <td className="px-5 py-3">
                         <div className="h-14 w-20 overflow-hidden rounded bg-gray-100">
                           {video.cover_image ? (
-                            <img src={video.cover_image} alt="" className="h-full w-full object-cover" />
+                            <img src={video.cover_image} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
                           ) : (
                             <div className="flex h-full w-full items-center justify-center text-gray-300"><VideoIcon size={18} /></div>
                           )}
