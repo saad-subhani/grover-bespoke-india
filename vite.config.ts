@@ -39,6 +39,8 @@ export default defineConfig({
     },
   },
   build: {
+    // Keep prior hashed chunks so already-open SPA sessions can finish lazy route imports after deploys.
+    emptyOutDir: false,
     target: "es2020",
     assetsInlineLimit: 4096,
     chunkSizeWarningLimit: 800,
