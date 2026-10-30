@@ -96,7 +96,7 @@ export default function BookAppointment() {
         <div className="bg-paper-cool">
           <Navbar />
           <PageHeader
-            eyebrow="Home / Enquire Now"
+            eyebrow="Home / Book an appointment"
             title={<>Book an appointment</>}
             subtitle="Get fitted at your convenience"
           />
@@ -123,7 +123,7 @@ export default function BookAppointment() {
       <div className="bg-paper-cool">
         <Navbar />
         <PageHeader
-          eyebrow="Home / Enquire Now"
+          eyebrow="Home / Book an appointment"
           title={<>Book an appointment</>}
           subtitle="Get fitted at your convenience"
         />
