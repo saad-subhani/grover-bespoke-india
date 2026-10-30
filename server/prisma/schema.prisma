@@ -315,3 +315,13 @@ model Collection {
   @@index([sortOrder])
   @@map("collections")
 }
+
+model BookingSectionImage {
+  id             Int      @id @default(1)
+  topImageUrl    String?  @map("top_image_url") @db.VarChar(500)
+  leftImageUrl   String?  @map("left_image_url") @db.VarChar(500)
+  bottomImageUrl String?  @map("bottom_image_url") @db.VarChar(500)
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  @@map("booking_section_images")
+}

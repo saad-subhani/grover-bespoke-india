@@ -21,6 +21,7 @@ export default function DetailPage() {
   );
   const [openSections, setOpenSections] = useState<string[]>(["Description", "Materials"]);
   const [selectedColor, setSelectedColor] = useState<number | null>(null);
+  const [selectedImageId, setSelectedImageId] = useState<number | null>(null);
   const [selectedSize, setSelectedSize] = useState<number | null>(null);
   const [quantity, setQuantity] = useState(1);
   const [sizeChartOpen, setSizeChartOpen] = useState(false);
@@ -40,6 +41,7 @@ export default function DetailPage() {
     fetchProductBySlug(slug)
       .then((data) => {
         setProduct(data);
+        setSelectedImageId(data.images?.[0]?.id ?? null);
         // Set default selections
         const defaultColor = data.colors?.find((c) => c.is_default) || data.colors?.[0];
         if (defaultColor) setSelectedColor(defaultColor.id);
@@ -124,27 +126,60 @@ export default function DetailPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2">
-        <section className="grid grid-cols-1 bg-white">
-          {product.images && product.images.length > 0 ? (
-            product.images.map((image, idx) => (
-              <div
-                key={image.id}
-                className="h-[880px] overflow-hidden border-b border-white bg-[#f2f2f2]"
-              >
-                <img
-                  src={image.image_url}
-                  alt={`${product.name} view`}
-                  loading={idx === 0 ? "eager" : "lazy"}
-                  decoding="async"
-                  className="h-full w-full object-cover object-top"
-                />
+        <section className="bg-white px-4 pb-8 lg:px-6">
+          <div className="mx-auto max-w-[850px]">
+            {product.images && product.images.length > 0 ? (
+              <>
+                {(() => {
+                  const activeImage = product.images.find((image) => image.id === selectedImageId) ?? product.images[0];
+                  return (
+                    <div className="relative mx-auto aspect-[4/5] max-h-[880px] overflow-hidden bg-[#f2f2f2]">
+                      <img
+                        key={activeImage.id}
+                        src={activeImage.image_url}
+                        alt={`${product.name} ? main view`}
+                        loading="eager"
+                        fetchPriority="high"
+                        decoding="async"
+                        className="h-full w-full object-contain object-top"
+                      />
+                    </div>
+                  );
+                })()}
+
+                {product.images.length > 1 && (
+                  <div className="mt-5 max-w-full overflow-x-auto pb-2" aria-label="Product image thumbnails">
+                    <div className="flex w-max min-w-full justify-center gap-3">
+                      {product.images.map((image, index) => (
+                        <button
+                          key={image.id}
+                          type="button"
+                          onClick={() => setSelectedImageId(image.id)}
+                          aria-label={`Show product image ${index + 1}`}
+                          aria-pressed={selectedImageId === image.id}
+                          className={`h-20 w-16 shrink-0 overflow-hidden rounded border bg-[#f2f2f2] transition sm:h-24 sm:w-20 ${
+                            selectedImageId === image.id ? "border-black ring-1 ring-black" : "border-transparent hover:border-black/40"
+                          }`}
+                        >
+                          <img
+                            src={image.image_url}
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                            className="h-full w-full object-cover"
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </>
+            ) : (
+              <div className="flex aspect-[4/5] max-h-[880px] items-center justify-center bg-[#f2f2f2]">
+                <p className="text-gray-400">No images available</p>
               </div>
-            ))
-          ) : (
-            <div className="flex h-[880px] items-center justify-center bg-[#f2f2f2]">
-              <p className="text-gray-400">No images available</p>
-            </div>
-          )}
+            )}
+          </div>
         </section>
 
         <aside className="bg-white">

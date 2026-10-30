@@ -78,7 +78,7 @@ function CheckBadge() {
 export default function OrderOnline() {
   const [firstName, setFirstName] = useState("");
   usePageMeta(
-    "Order Online | Grover Bespoke",
+    "Enquire Now | Grover Bespoke",
     "Order bespoke tailored clothing online at Grover Bespoke. Tell us your measurements and preferences - we craft a perfect fit for you."
   );
   const [lastName, setLastName] = useState("");
@@ -136,9 +136,9 @@ export default function OrderOnline() {
         <section className="bg-paper-cool">
           <Navbar />
           <div className="order-page-header mx-auto max-w-[1180px] px-6 pb-24 pt-16 lg:px-12">
-            <Breadcrumb items="Home / Order Online" />
+            <Breadcrumb items="Home / Enquire Now" />
             <h1 className="mobile-page-title mt-8 text-[36px] leading-none tracking-[-0.04em] md:text-[68px]" style={{ fontFamily: "EditorsNote", fontWeight: 300 }}>
-              Order Online
+              Enquire Now
             </h1>
           </div>
         </section>
@@ -166,7 +166,7 @@ export default function OrderOnline() {
 
         <div className="order-page-header mx-auto max-w-[1180px] px-6 pb-24 pt-16 lg:px-12">
           <motion.div variants={motionVariants.fadeUp} initial="hidden" animate="show">
-            <Breadcrumb items="Home / Order Online" />
+            <Breadcrumb items="Home / Enquire Now" />
           </motion.div>
 
           <motion.h1
@@ -176,7 +176,7 @@ export default function OrderOnline() {
             className="mobile-page-title mt-8 text-[36px] leading-none tracking-[-0.04em] md:text-[68px]"
             style={{ fontFamily: "EditorsNote", fontWeight: 300 }}
           >
-            Order Online
+            Enquire Now
           </motion.h1>
 
           <motion.p

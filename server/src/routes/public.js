@@ -297,6 +297,32 @@ router.get("/fabric-categories", publicCache(5 * 60 * 1000), async (_req, res) =
   }
 });
 
+const defaultBookingSectionImages = {
+  topImageUrl: "/collections/artboard3.png",
+  leftImageUrl: "/collections/artboard1.png",
+  bottomImageUrl: "/collections/artboard2.png",
+};
+
+// GET /booking-images ? images for the pre-footer booking section
+router.get("/booking-images", async (_req, res) => {
+  try {
+    const settings = await prisma.bookingSectionImage.findUnique({ where: { id: 1 } });
+    const images = settings ?? defaultBookingSectionImages;
+    res.set("Cache-Control", "no-store");
+    res.json({
+      success: true,
+      data: {
+        top_image_url: images.topImageUrl,
+        left_image_url: images.leftImageUrl,
+        bottom_image_url: images.bottomImageUrl,
+      },
+    });
+  } catch (err) {
+    console.error("GET /booking-images error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
 // GET /collections — active collections for the home page
 //   ?gender=male|female → 6 per-gender Browse Collection mosaics (excludes featured)
 //   ?featured=true       → featured collections ("Featured Collections" section)

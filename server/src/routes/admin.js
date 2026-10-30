@@ -1873,4 +1873,61 @@ router.get("/users/:id", async (req, res) => {
   }
 });
 
+
+// ??? Booking section images ??????????????????????????????????
+
+const defaultBookingSectionImages = {
+  topImageUrl: "/collections/artboard3.png",
+  leftImageUrl: "/collections/artboard1.png",
+  bottomImageUrl: "/collections/artboard2.png",
+};
+
+const mapBookingSectionImages = (images) => ({
+  top_image_url: images.topImageUrl,
+  left_image_url: images.leftImageUrl,
+  bottom_image_url: images.bottomImageUrl,
+});
+
+router.get("/booking-images", async (_req, res) => {
+  try {
+    const settings = await prisma.bookingSectionImage.findUnique({ where: { id: 1 } });
+    res.json({ success: true, data: mapBookingSectionImages(settings ?? defaultBookingSectionImages) });
+  } catch (err) {
+    console.error("GET /admin/booking-images error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
+router.put("/booking-images", async (req, res) => {
+  try {
+    const fields = {
+      top_image_url: "topImageUrl",
+      left_image_url: "leftImageUrl",
+      bottom_image_url: "bottomImageUrl",
+    };
+    const updates = {};
+    for (const [field, dbField] of Object.entries(fields)) {
+      if (req.body[field] === undefined) continue;
+      const value = req.body[field];
+      if (value !== null && (typeof value !== "string" || value.length > 500)) {
+        return res.status(400).json({ success: false, error: { message: `Invalid ${field}` } });
+      }
+      updates[dbField] = value;
+    }
+    if (Object.keys(updates).length === 0) {
+      return res.status(400).json({ success: false, error: { message: "At least one image URL is required" } });
+    }
+
+    const settings = await prisma.bookingSectionImage.upsert({
+      where: { id: 1 },
+      update: updates,
+      create: { id: 1, ...defaultBookingSectionImages, ...updates },
+    });
+    res.json({ success: true, data: mapBookingSectionImages(settings) });
+  } catch (err) {
+    console.error("PUT /admin/booking-images error:", err);
+    res.status(500).json({ success: false, error: { message: "Internal server error" } });
+  }
+});
+
 export default router;

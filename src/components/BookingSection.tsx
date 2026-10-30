@@ -1,7 +1,23 @@
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Button, Container, SectionHeader } from "./design-system";
+import { fetchBookingSectionImages, type BookingSectionImages } from "../services/api";
 
 export default function BookingSection() {
+  const [images, setImages] = useState<BookingSectionImages | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetchBookingSectionImages()
+      .then((data) => { if (active) setImages(data); })
+      .catch((error) => console.error("Failed to load booking section images:", error));
+    return () => { active = false; };
+  }, []);
+
+  const topImage = images?.top_image_url || "/collections/artboard3.png";
+  const leftImage = images?.left_image_url || "/collections/artboard1.png";
+  const bottomImage = images?.bottom_image_url || "/collections/artboard2.png";
+
   return (
     <motion.div
       initial="hidden"
@@ -25,7 +41,7 @@ export default function BookingSection() {
             className="booking-cta-image booking-cta-image-top absolute -top-60 -right-2 z-20 hidden aspect-[3/4] w-40 overflow-hidden md:block md:-top-72 md:right-2 md:w-60 lg:right-8 lg:w-68"
           >
             <img
-              src="/collections/artboard3.png"
+              src={topImage}
               alt="Model in brown suit"
               loading="lazy"
               decoding="async"
@@ -42,7 +58,7 @@ export default function BookingSection() {
             className="booking-cta-image booking-cta-image-left relative z-20 mx-auto mb-7 aspect-[4/5] w-44 overflow-hidden md:absolute md:left-0 md:top-1/2 md:mx-0 md:mb-0 md:w-52 md:-translate-y-1/2 lg:left-12 lg:w-68"
           >
             <img
-              src="/collections/artboard1.png"
+              src={leftImage}
               alt="Models in yellow suits"
               loading="lazy"
               decoding="async"
@@ -95,7 +111,7 @@ export default function BookingSection() {
             className="booking-cta-image booking-cta-image-bottom relative z-20 mx-auto mt-9 aspect-[3/4] w-44 overflow-hidden md:absolute md:-bottom-24 md:mt-0 md:right-1/4 lg:right-[10%] lg:w-52"
           >
             <img
-              src="/collections/artboard2.png"
+              src={bottomImage}
               alt="Model in tan suit"
               loading="lazy"
               decoding="async"

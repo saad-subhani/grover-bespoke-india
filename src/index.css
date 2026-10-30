@@ -912,8 +912,10 @@
   }
 
   .business-wear-page .business-product-grid {
+    width: min(calc(100% - 32px), 720px);
+    margin-inline: auto;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 0.4rem;
+    column-gap: 0.75rem;
     row-gap: 1.45rem;
   }
 
@@ -935,6 +937,13 @@
 ::-webkit-scrollbar {
   width: 0;
   background: transparent;
+}
+
+/* Admin dashboard: keep page controls readable on narrow screens. */
+@media (max-width: 767px) {
+  .dashboard-main > .p-8 {
+    padding: 1rem;
+  }
 }
 
 /* Global mobile: reduce vertical section spacing (desktop untouched) */
@@ -963,4 +972,21 @@
   .blog-listing-header .page-header-section {
     padding-bottom: 1.25rem;
   }
+}
+
+
+/* Site-wide image loading shimmer */
+img[data-asset-loading="true"] {
+  color: transparent;
+  background: linear-gradient(100deg, #eeece9 25%, #f8f7f5 45%, #eeece9 65%);
+  background-size: 220% 100%;
+  animation: grover-image-loading 1.4s ease-in-out infinite;
+}
+
+@keyframes grover-image-loading {
+  to { background-position-x: -220%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  img[data-asset-loading="true"] { animation: none; }
 }

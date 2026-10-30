@@ -20,6 +20,8 @@ import {
   Share2,
   Crown,
   Layers,
+  Image,
+  Menu,
 } from "lucide-react";
 
 const sidebarItems = [
@@ -33,6 +35,7 @@ const sidebarItems = [
   { icon: Newspaper, label: "Blogs", path: "/dashboard/blogs" },
   { icon: Clapperboard, label: "Videos", path: "/dashboard/videos" },
   { icon: Layers, label: "Swatches", path: "/dashboard/swatches" },
+  { icon: Image, label: "Booking Images", path: "/dashboard/booking-images" },
   { icon: Crown, label: "Founders", path: "/dashboard/founders" },
   { icon: Share2, label: "Social Links", path: "/dashboard/social-links" },
 ];
@@ -54,6 +57,7 @@ export default function DashboardLayout({
 }) {
   const navigate = useNavigate();
   const [showNotifications, setShowNotifications] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const notifRef = useRef<HTMLDivElement>(null);
 
   const unreadCount = notifications.filter((n) => !n.read).length;
@@ -75,8 +79,17 @@ export default function DashboardLayout({
 
   return (
     <div className="flex min-h-screen bg-[#f8f8f8]" style={{ fontFamily: "var(--font-sans)" }}>
+      {mobileNavOpen && (
+        <button
+          type="button"
+          aria-label="Close dashboard menu"
+          onClick={() => setMobileNavOpen(false)}
+          className="fixed inset-0 z-40 bg-black/50 md:hidden"
+        />
+      )}
+
       {/* Sidebar */}
-      <aside className="fixed left-0 top-0 z-40 flex h-screen w-[220px] flex-col bg-[#1a1a1a]">
+      <aside className={`fixed left-0 top-0 z-50 flex h-screen w-[240px] flex-col bg-[#1a1a1a] transition-transform duration-300 md:w-[220px] ${mobileNavOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}`}>
         <div className="px-6 py-6">
           <h1 className="text-white text-2xl tracking-tight" style={{ fontFamily: "var(--font-display)" }}>
             Grover
@@ -88,7 +101,7 @@ export default function DashboardLayout({
           {sidebarItems.map((item) => (
             <button
               key={item.label}
-              onClick={() => navigate(item.path)}
+              onClick={() => { setMobileNavOpen(false); navigate(item.path); }}
               className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition ${
                 activePage === item.label
                   ? "bg-white/10 text-white"
@@ -116,12 +129,23 @@ export default function DashboardLayout({
       </aside>
 
       {/* Main Content */}
-      <main className="ml-[220px] flex-1">
+      <main className="dashboard-main ml-0 min-w-0 flex-1 md:ml-[220px]">
         {/* Top Bar */}
-        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-gray-200 bg-white px-8 py-4">
-          <h2 className="text-lg font-medium text-gray-800">{activePage}</h2>
-          <div className="flex items-center gap-6">
-            <div className="relative">
+        <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-gray-200 bg-white px-4 py-3 sm:px-8 sm:py-4">
+          <div className="flex min-w-0 items-center gap-3">
+            <button
+              type="button"
+              aria-label="Open dashboard menu"
+              aria-expanded={mobileNavOpen}
+              onClick={() => setMobileNavOpen(true)}
+              className="rounded-md p-2 text-gray-600 hover:bg-gray-100 md:hidden"
+            >
+              <Menu size={20} />
+            </button>
+            <h2 className="truncate text-base font-medium text-gray-800 sm:text-lg">{activePage}</h2>
+          </div>
+          <div className="flex shrink-0 items-center gap-3 md:gap-6">
+            <div className="relative hidden lg:block">
               <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
               <input type="text" placeholder="Search anything..." className="w-[280px] rounded-lg border border-gray-200 bg-gray-50 py-2 pl-10 pr-4 text-sm outline-none transition focus:border-gray-400 focus:bg-white" />
             </div>
@@ -141,7 +165,7 @@ export default function DashboardLayout({
               </button>
 
               {showNotifications && (
-                <div className="absolute right-0 top-full mt-2 w-[360px] rounded-xl border border-gray-200 bg-white shadow-lg">
+                <div className="absolute right-0 top-full mt-2 w-[min(360px,calc(100vw-2rem))] rounded-xl border border-gray-200 bg-white shadow-lg">
                   <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
                     <h3 className="text-sm font-medium text-gray-800">Notifications</h3>
                     <button className="text-xs text-[#c9a96e] hover:underline">Mark all read</button>
@@ -178,7 +202,7 @@ export default function DashboardLayout({
               )}
             </div>
 
-            <button className="flex items-center gap-2 text-gray-500 hover:text-gray-700">
+            <button className="hidden items-center gap-2 text-gray-500 hover:text-gray-700 md:flex">
               <MessageSquare size={20} />
               <span className="text-sm">Messages</span>
             </button>
@@ -187,7 +211,7 @@ export default function DashboardLayout({
               <div className="h-9 w-9 overflow-hidden rounded-full bg-[#c9a96e] flex items-center justify-center text-white text-sm font-medium">
                 AB
               </div>
-              <div className="flex items-center gap-1">
+              <div className="hidden items-center gap-1 sm:flex">
                 <span className="text-sm font-medium text-gray-700">Aryan Bajaj</span>
                 <ChevronDown size={14} className="text-gray-400" />
               </div>

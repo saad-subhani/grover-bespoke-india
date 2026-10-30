@@ -232,6 +232,12 @@ export interface Collection {
   updated_at?: string;
 }
 
+export interface BookingSectionImages {
+  top_image_url: string | null;
+  left_image_url: string | null;
+  bottom_image_url: string | null;
+}
+
 // ─── API helpers ──────────────────────────────────────────────
 
 async function fetchAllPaginated<T>(url: string): Promise<T[]> {
@@ -459,6 +465,13 @@ export async function fetchCollections(params?: { gender?: string }): Promise<Co
     const json = await res.json();
     return json.data as Collection[];
   });
+}
+
+export async function fetchBookingSectionImages(): Promise<BookingSectionImages> {
+  const res = await fetch(`${API_BASE}/booking-images`, { cache: "no-store" });
+  if (!res.ok) throw new Error(`Failed to fetch booking images: ${res.status}`);
+  const json = await res.json();
+  return json.data as BookingSectionImages;
 }
 
 // ─── User (customer) API functions ────────────────────────────
@@ -1120,6 +1133,27 @@ export async function adminDeleteFabricCategory(id: number): Promise<void> {
 }
 
 // ─── Admin: Collections (Home Page Browse Collection Mosaic) ─
+
+export async function adminGetBookingSectionImages(): Promise<BookingSectionImages> {
+  const res = await fetch(`${API_BASE}/admin/booking-images`, { headers: getAuthHeaders() });
+  if (!res.ok) throw new Error("Failed to fetch booking section images");
+  const json = await res.json();
+  return json.data as BookingSectionImages;
+}
+
+export async function adminUpdateBookingSectionImages(images: BookingSectionImages): Promise<BookingSectionImages> {
+  const res = await fetch(`${API_BASE}/admin/booking-images`, {
+    method: "PUT",
+    headers: { ...getAuthHeaders(), "Content-Type": "application/json" },
+    body: JSON.stringify(images),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: { message: "Failed to update booking images" } }));
+    throw new Error(err.error?.message || "Failed to update booking images");
+  }
+  const json = await res.json();
+  return json.data as BookingSectionImages;
+}
 
 export async function adminGetCollections(gender?: string): Promise<Collection[]> {
   const qs = gender ? `?gender=${encodeURIComponent(gender)}` : "";

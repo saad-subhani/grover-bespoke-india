@@ -5,55 +5,56 @@ import { Link } from "react-router-dom";
 import FeatureStrip from "./FeatureStrip";
 import logo from "../assets/Store logo black.png";
 import { Container, motionVariants, motionViewport } from "./design-system";
-import { fetchSocialLinks } from "../services/api";
+import { fetchCollections, fetchSocialLinks } from "../services/api";
 import { SocialBrandIcon } from "./SocialIcons";
-import type { PublicSocialLink } from "../services/api";
+import type { Collection, PublicSocialLink } from "../services/api";
 
 type FooterProps = {
   variant?: "default" | "plain";
 };
 
-const linkGroups = [
-  {
-    title: "Important links",
-    links: [
-      { label: "Home", to: "/" },
-      { label: "About us", to: "/about" },
-      { label: "Order Online", to: "/order-online" },
-      { label: "Sample Swatches", to: "/swatches" },
-      { label: "Blog", to: "/blog-listing" },
-      { label: "Enquire Now", to: "/enquire-now" },
-    ],
-  },
-  {
-    title: "Men's Bespoke",
-    links: [
-      { label: "Suits", to: "/category/men" },
-      { label: "Overcoats", to: "/category/men" },
-      { label: "Blazers", to: "/category/men" },
-      { label: "Shirts & Trousers", to: "/category/men" },
-      { label: "Tuxedos", to: "/category/men" },
-      { label: "Ethnic Wear", to: "/category/men" },
-    ],
-  },
-  {
-    title: "Women's Bespoke",
-    links: [
-      { label: "Ladies Overcoats", to: "/category/women" },
-      { label: "Ladies Formal Dresses", to: "/category/women" },
-    ],
-  },
+const importantLinks = [
+  { label: "Home", to: "/" },
+  { label: "About us", to: "/about" },
+  { label: "Order Online", to: "/order-online" },
+  { label: "Sample Swatches", to: "/swatches" },
+  { label: "Blog", to: "/blog-listing" },
+  { label: "Enquire Now", to: "/enquire-now" },
 ];
 
 export default function Footer({ variant = "default" }: FooterProps) {
   const isPlain = variant === "plain";
   const [socialLinks, setSocialLinks] = useState<PublicSocialLink[]>([]);
+  const [collections, setCollections] = useState<Collection[]>([]);
+  const [collectionsLoading, setCollectionsLoading] = useState(true);
 
   useEffect(() => {
+    let active = true;
     fetchSocialLinks()
-      .then(setSocialLinks)
-      .catch(() => setSocialLinks([]));
+      .then((data) => { if (active) setSocialLinks(data); })
+      .catch(() => { if (active) setSocialLinks([]); });
+    fetchCollections()
+      .then((data) => { if (active) setCollections(data); })
+      .catch((error) => console.error("Failed to load footer collections:", error))
+      .finally(() => { if (active) setCollectionsLoading(false); });
+    return () => { active = false; };
   }, []);
+
+  const linkGroups = [
+    { title: "Important links", links: importantLinks },
+    {
+      title: "Men's Bespoke",
+      links: collections
+        .filter((collection) => collection.gender === "male")
+        .map((collection) => ({ label: collection.name, to: "/category/men" })),
+    },
+    {
+      title: "Women's Bespoke",
+      links: collections
+        .filter((collection) => collection.gender === "female")
+        .map((collection) => ({ label: collection.name, to: "/category/women" })),
+    },
+  ];
 
   return (
     <motion.footer
@@ -120,11 +121,15 @@ export default function Footer({ variant = "default" }: FooterProps) {
                     {group.title}
                   </h3>
                   <div className="footer-links body-copy lg:space-y-4" style={{ fontWeight: 400 }}>
-                    {group.links.map((link) => (
-                      <Link key={link.label} to={link.to} className="block transition-colors hover:text-ink">
+                    {group.links.length ? group.links.map((link, index) => (
+                      <Link key={`${link.to}-${link.label}-${index}`} to={link.to} className="block transition-colors hover:text-ink">
                         {link.label}
                       </Link>
-                    ))}
+                    )) : (
+                      <span className="text-ink-muted">
+                        {collectionsLoading ? "Loading collections?" : "No collections available"}
+                      </span>
+                    )}
                   </div>
                 </div>
               ))}

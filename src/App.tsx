@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CartProvider } from "./context/CartContext";
 import SideCart from "./components/SideCart";
+import AssetPreloader from "./components/AssetPreloader";
 // Home is the landing route, so it is imported eagerly to avoid an extra
 // round-trip before first paint. Everything else is split into its own
 // chunk and only downloaded when the user navigates to it.
@@ -44,6 +45,7 @@ const DashboardFounders = lazy(() => import("./pages/dashboard/Founders"));
 const DashboardFounderForm = lazy(() => import("./pages/dashboard/FounderForm"));
 const DashboardSwatches = lazy(() => import("./pages/dashboard/Swatches"));
 const DashboardSwatchForm = lazy(() => import("./pages/dashboard/SwatchForm"));
+const DashboardBookingImages = lazy(() => import("./pages/dashboard/BookingImages"));
 const AccountLogin = lazy(() => import("./pages/account/AccountLogin"));
 const Account = lazy(() => import("./pages/account/Account"));
 
@@ -126,6 +128,7 @@ function AnimatedRoutes() {
         <Route path="/dashboard/swatches" element={<ProtectedRoute><DashboardSwatches /></ProtectedRoute>} />
         <Route path="/dashboard/swatches/new" element={<ProtectedRoute><DashboardSwatchForm /></ProtectedRoute>} />
         <Route path="/dashboard/swatches/:id/edit" element={<ProtectedRoute><DashboardSwatchForm /></ProtectedRoute>} />
+        <Route path="/dashboard/booking-images" element={<ProtectedRoute><DashboardBookingImages /></ProtectedRoute>} />
         <Route path="/dashboard/social-links" element={<ProtectedRoute><DashboardSocialLinks /></ProtectedRoute>} />
         <Route path="/dashboard/founders" element={<ProtectedRoute><DashboardFounders /></ProtectedRoute>} />
         <Route path="/dashboard/founders/new" element={<ProtectedRoute><DashboardFounderForm /></ProtectedRoute>} />
@@ -144,6 +147,7 @@ function App() {
       <CartProvider>
         <ReactLenis root>
           <ScrollToTop />
+          <AssetPreloader />
           <GsapLenisSync />
           <SideCart />
           <AnimatedRoutes />

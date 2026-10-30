@@ -97,7 +97,7 @@ export default function BookAppointment() {
           <Navbar />
           <PageHeader
             eyebrow="Home / Enquire Now"
-            title={<>Enquire Now</>}
+            title={<>Book an appointment</>}
             subtitle="Get fitted at your convenience"
           />
         </div>
@@ -124,7 +124,7 @@ export default function BookAppointment() {
         <Navbar />
         <PageHeader
           eyebrow="Home / Enquire Now"
-          title={<>Enquire Now</>}
+          title={<>Book an appointment</>}
           subtitle="Get fitted at your convenience"
         />
       </div>

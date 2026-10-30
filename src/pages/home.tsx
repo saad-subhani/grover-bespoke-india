@@ -13,12 +13,10 @@ import suit2 from "../assets/suit2.jpg"
 import suit3 from "../assets/suit3.jpg"
 import tailor1 from "../assets/tailor1.png"
 import tailor2 from "../assets/tailor2.png"
-import cloth2 from "../assets/cloth2.png"
-import cloth3 from "../assets/cloth3.png"
-import cloth4 from "../assets/cloth4.png"
 
 import BookingSection from "../components/BookingSection";
 import CollectionMosaic from "../components/CollectionMosaic";
+import HomeFabricSwatches from "../components/HomeFabricSwatches";
 import Footer from "../components/footer";
 import { usePageMeta } from "../lib/usePageMeta";
 import { fetchTestimonials } from "../services/api";
@@ -1151,124 +1149,7 @@ className="
 </section>
 
 
-{/* FABRIC SWATCHES SECTION */}
-
-<section className="bg-[#f8f8f8] py-28 lg:py-32 overflow-hidden flex flex-col">
-
-  <div className="mx-auto max-w-7xl px-6 text-center">
-
-    {/* Small Heading */}
-      <motion.p
-        initial={{ opacity: 0, y: 10 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-         className="
-                    text-center
-                    mb-[15px]
-
-                    text-[14px] 
-
-                    text-[#8f8f8f]
-                  "
-                  style={{
-                    fontFamily: "Open Sans",
-                    fontWeight: 700,
-                  }}
-            >
-        Sample Swatches
-      </motion.p>
-
-      {/* Main Title */}
-      <motion.h2
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8, delay: 0.2 }}
-        className="heading-h2 text-center"
-      >
-        Discover The Best In <br className="hidden md:block"/>
-        <span className="italic">Fabric Swatches</span>
-      </motion.h2>
-
-      {/* Subtitle */}
-      <motion.p
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8, delay: 0.6 }}
-        className="mx-auto mt-6 max-w-2xl text-center text-lg text-[#8f8f8f] tracking-[-0.03em] font-[600] text-[15px] leading-[1.7]"
-        style={{
-          fontFamily: "open sans",
-          WebkitFontSmoothing: "antialiased",
-          MozOsxFontSmoothing: "grayscale",
-        }}
-      >
-        Explore our premium fabric swatches to discover
-        the perfect texture, color, and quality.
-      </motion.p>
-
-  </div>
-
-  {/* FABRIC SWATCH SLIDER */}
-  <div className="mt-[40px] md:mt-[90px] overflow-hidden w-full relative order-2 md:order-3">
-    <div className="animate-marquee items-center py-10">
-      {[
-        { src: cloth2, w: "w-[150px] md:w-[350px]" },
-        { src: cloth3, w: "w-[150px] md:w-[350px]" },
-        { src: cloth4, w: "w-[150px] md:w-[350px]" },
-        { src: cloth2, w: "w-[150px] md:w-[350px]" },
-        { src: cloth3, w: "w-[150px] md:w-[350px]" },
-        { src: cloth4, w: "w-[150px] md:w-[350px]" },
-      ].concat([
-        { src: cloth2, w: "w-[150px] md:w-[350px]" },
-        { src: cloth3, w: "w-[150px] md:w-[350px]" },
-        { src: cloth4, w: "w-[150px] md:w-[350px]" },
-        { src: cloth2, w: "w-[150px] md:w-[350px]" },
-        { src: cloth3, w: "w-[150px] md:w-[350px]" },
-        { src: cloth4, w: "w-[150px] md:w-[350px]" },
-      ]).map((swatch, idx) => (
-        <div key={idx} className="flex-shrink-0 pr-[24px] md:pr-[52px]">
-          <div
-            className={`
-              relative
-              flex
-              h-[150px] md:h-[350px]
-              items-center
-              justify-center
-              ${swatch.w}
-            `}
-          >
-            <motion.img
-              src={swatch.src}
-              alt="Fabric"
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-contain drop-shadow-2xl"
-            />
-          </div>
-        </div>
-      ))}
-    </div>
-  </div>
-
-  {/* Button */}
-  <motion.div
-    initial={{ opacity: 0, y: 20 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    transition={{ duration: 0.8, delay: 0.6 }}
-    className="mt-4 flex justify-center order-3 md:order-2"
-  >
-    <motion.button
-      whileHover={{ scale: 1.05, backgroundColor: "black", color: "white" }}
-      whileTap={{ scale: 0.95 }}
-      className="button-base button-outline"
-    >
-      View All
-    </motion.button>
-  </motion.div>
-</section>
+<HomeFabricSwatches />
 
 {/* BOOK APPOINTMENT SECTION */}
 <BookingSection />

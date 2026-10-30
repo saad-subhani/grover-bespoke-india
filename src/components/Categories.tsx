@@ -29,21 +29,26 @@ const Categories = ({ categories = [] }: CategoriesProps) => {
             >
               <motion.div
                 variants={motionVariants.scaleIn}
-                className="group image-frame relative aspect-[4/5] cursor-pointer"
+                className="group image-frame relative aspect-[4/5] cursor-pointer overflow-hidden"
               >
-                <img
-                  src={category.image_url ?? undefined}
-                  alt={category.name}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105"
-                />
+                {category.image_url ? (
+                  <img
+                    src={category.image_url}
+                    alt={category.name}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105"
+                  />
+                ) : (
+                  <div className="h-full w-full bg-neutral-200" aria-hidden="true" />
+                )}
 
-                <div className="absolute bottom-0 left-0 flex w-full items-center justify-between p-6">
-                  <h3 className="heading-h3 font-sans">
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/85 via-black/40 to-transparent md:hidden" />
+                <div className="absolute bottom-0 left-0 flex w-full min-w-0 items-center justify-between gap-2 p-3 sm:p-6">
+                  <h3 className="heading-h3 min-w-0 flex-1 font-sans text-[13px] leading-tight text-white sm:text-base md:text-ink">
                     {category.name}
                   </h3>
-                  <div className="rounded-sm border border-ink/30 p-1 text-ink-muted opacity-70 transition-opacity group-hover:opacity-100">
+                  <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-sm border border-white/75 text-white opacity-100 transition-colors group-hover:bg-white/15 md:border-ink/30 md:text-ink-muted md:opacity-70 md:group-hover:opacity-100">
                     <ArrowRight size={16} strokeWidth={1.5} />
                   </div>
                 </div>
