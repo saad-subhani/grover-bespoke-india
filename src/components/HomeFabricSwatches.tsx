@@ -44,7 +44,8 @@ export default function HomeFabricSwatches() {
     };
   }, []);
 
-  const carouselItems = [...fabrics, ...fabrics];
+  const featuredFabrics = fabrics.slice(0, 3);
+  const carouselItems = [...featuredFabrics, ...featuredFabrics];
 
   return (
     <section
@@ -89,7 +90,7 @@ export default function HomeFabricSwatches() {
       </div>
 
       <div className="relative order-2 mt-[40px] w-full overflow-hidden md:mt-[90px]" aria-busy={loading}>
-        <div className="animate-marquee items-center py-10">
+        <div className="animate-marquee items-center py-10" style={{ animationDuration: "65s" }}>
           {loading ? (
             Array.from({ length: 6 }, (_, index) => (
               <div key={index} className="flex-shrink-0 pr-[24px] md:pr-[52px]" aria-hidden="true">
