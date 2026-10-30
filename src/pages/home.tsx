@@ -19,8 +19,48 @@ import CollectionMosaic from "../components/CollectionMosaic";
 import HomeFabricSwatches from "../components/HomeFabricSwatches";
 import Footer from "../components/footer";
 import { usePageMeta } from "../lib/usePageMeta";
-import { fetchTestimonials } from "../services/api";
-import type { Testimonial } from "../services/api";
+import { fetchCollections, fetchTestimonials } from "../services/api";
+import type { Collection, Testimonial } from "../services/api";
+
+
+function useLazyCollectionImages(sectionRef: { current: HTMLElement | null }, gender: "male" | "female") {
+  const [items, setItems] = useState<Collection[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    let observer: IntersectionObserver | undefined;
+    let fallbackTimer: number | undefined;
+
+    const load = () => {
+      fetchCollections({ gender })
+        .then((collections) => {
+          if (active) setItems(collections.filter((collection) => collection.image_url).slice(0, 2));
+        })
+        .catch((error) => console.error(`Failed to load ${gender} collection images:`, error));
+    };
+
+    const section = sectionRef.current;
+    if (!section || !("IntersectionObserver" in window)) {
+      fallbackTimer = window.setTimeout(load, 0);
+    } else {
+      observer = new IntersectionObserver(([entry]) => {
+        if (entry?.isIntersecting) {
+          observer?.disconnect();
+          load();
+        }
+      }, { rootMargin: "400px 0px" });
+      observer.observe(section);
+    }
+
+    return () => {
+      active = false;
+      observer?.disconnect();
+      if (fallbackTimer !== undefined) window.clearTimeout(fallbackTimer);
+    };
+  }, [sectionRef, gender]);
+
+  return items;
+}
 
 export default function Home() {
   const [showPreloader, setShowPreloader] = useState(true)
@@ -50,6 +90,8 @@ export default function Home() {
   const featureWomenSectionRef = useRef<HTMLElement>(null);
   const featureWomenBgImgRef = useRef<HTMLDivElement>(null);
   const featureWomenFrontImgRef = useRef<HTMLImageElement>(null);
+  const menFeatureImages = useLazyCollectionImages(featureSectionRef, "male");
+  const womenFeatureImages = useLazyCollectionImages(featureWomenSectionRef, "female");
 
   useParallax(featureWomenSectionRef, [
     { ref: featureWomenBgImgRef },
@@ -687,7 +729,7 @@ className="
     className="absolute top-0 left-0 w-full h-[135%]"
   >
     <img
-      src={layermen1}
+      src={menFeatureImages[0]?.image_url || layermen1}
       alt="Blur Background"
       loading="lazy"
       decoding="async"
@@ -703,7 +745,7 @@ className="
 
     <img
       ref={featureFrontImgRef}
-      src={layermen2}
+      src={menFeatureImages[1]?.image_url || menFeatureImages[0]?.image_url || layermen2}
       alt="Fashion"
       loading="lazy"
       decoding="async"
@@ -734,7 +776,7 @@ className="
     className="absolute top-0 left-0 w-full h-[135%]"
   >
     <img
-      src={layerwomen1}
+      src={womenFeatureImages[0]?.image_url || layerwomen1}
       alt="Blur Background"
       loading="lazy"
       decoding="async"
@@ -750,7 +792,7 @@ className="
 
     <img
       ref={featureWomenFrontImgRef}
-      src={layerwomen1}
+      src={womenFeatureImages[1]?.image_url || womenFeatureImages[0]?.image_url || layerwomen1}
       alt="Fashion"
       loading="lazy"
       decoding="async"
