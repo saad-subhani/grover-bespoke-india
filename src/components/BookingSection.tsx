@@ -29,8 +29,8 @@ export default function BookingSection() {
       }}
       className="w-full"
     >
-      <section className="booking-cta-section relative bg-charcoal py-32 text-white md:py-44 lg:pt-[20rem] lg:pb-44">
-        <Container size="wide" className="booking-cta-container relative flex min-h-[400px] items-center justify-center">
+      <section className="booking-cta-section relative bg-charcoal py-32 text-white md:py-44">
+        <Container size="wide" className="booking-cta-container relative flex min-h-[400px] items-center justify-center lg:px-8">
 
           <motion.div
             variants={{
