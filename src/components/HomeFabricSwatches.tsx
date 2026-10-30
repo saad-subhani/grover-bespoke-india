@@ -45,7 +45,7 @@ export default function HomeFabricSwatches() {
   }, []);
 
   const featuredFabrics = fabrics.slice(0, 3);
-  const carouselItems = [...featuredFabrics, ...featuredFabrics];
+  const carouselItems = Array.from({ length: 4 }, () => featuredFabrics).flat();
 
   return (
     <section
@@ -90,9 +90,9 @@ export default function HomeFabricSwatches() {
       </div>
 
       <div className="relative order-2 mt-[40px] w-full overflow-hidden md:mt-[90px]" aria-busy={loading}>
-        <div className="animate-marquee items-center py-10" style={{ animationDuration: "65s" }}>
+        <div className="swatches-marquee-track items-center py-10">
           {loading ? (
-            Array.from({ length: 6 }, (_, index) => (
+            Array.from({ length: 12 }, (_, index) => (
               <div key={index} className="flex-shrink-0 pr-[24px] md:pr-[52px]" aria-hidden="true">
                 <div className="h-[150px] w-[150px] animate-pulse bg-[#e9e7e4] md:h-[350px] md:w-[350px]" />
               </div>

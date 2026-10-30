@@ -975,6 +975,22 @@
 }
 
 
+/* Seamless homepage swatch loop: four identical groups, advancing one group per cycle. */
+.swatches-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: swatches-marquee 55s linear infinite;
+}
+
+@keyframes swatches-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-25%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swatches-marquee-track { animation: none; }
+}
+
 /* Site-wide image loading shimmer */
 img[data-asset-loading="true"] {
   color: transparent;
