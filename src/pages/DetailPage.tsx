@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { TouchEvent } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { Heart, Minus, Plus, Ruler, Share2, Truck, X } from "lucide-react";
 import Navbar from "../components/navbar";
@@ -25,6 +26,7 @@ export default function DetailPage() {
   const [selectedSize, setSelectedSize] = useState<number | null>(null);
   const [quantity, setQuantity] = useState(1);
   const [sizeChartOpen, setSizeChartOpen] = useState(false);
+  const galleryTouchStart = useRef<{ x: number; y: number } | null>(null);
   const navigate = useNavigate();
   const { addItem, openSideCart } = useCart();
 
@@ -40,6 +42,10 @@ export default function DetailPage() {
 
     fetchProductBySlug(slug)
       .then((data) => {
+        if (data.slug !== slug) {
+          navigate(`/detail-page/${data.slug}`, { replace: true });
+          return;
+        }
         setProduct(data);
         setSelectedImageId(data.images?.[0]?.id ?? null);
         // Set default selections
@@ -52,7 +58,7 @@ export default function DetailPage() {
         setError(err.message || "Failed to load product");
       })
       .finally(() => setLoading(false));
-  }, [slug]);
+  }, [slug, navigate]);
 
   const toggleSection = (title: string) => {
     setOpenSections((current) =>
@@ -60,6 +66,30 @@ export default function DetailPage() {
         ? current.filter((item) => item !== title)
         : [...current, title]
     );
+  };
+
+  const moveMobileGallery = (direction: -1 | 1) => {
+    const images = product?.images ?? [];
+    if (images.length < 2) return;
+    const currentIndex = Math.max(0, images.findIndex((image) => image.id === selectedImageId));
+    const nextIndex = (currentIndex + direction + images.length) % images.length;
+    setSelectedImageId(images[nextIndex].id);
+  };
+
+  const handleGalleryTouchStart = (event: TouchEvent<HTMLDivElement>) => {
+    if (event.touches.length !== 1) return;
+    galleryTouchStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+  };
+
+  const handleGalleryTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
+    const start = galleryTouchStart.current;
+    galleryTouchStart.current = null;
+    if (!start || event.changedTouches.length !== 1) return;
+
+    const deltaX = event.changedTouches[0].clientX - start.x;
+    const deltaY = event.changedTouches[0].clientY - start.y;
+    if (Math.abs(deltaX) < 45 || Math.abs(deltaX) < Math.abs(deltaY) * 1.2) return;
+    moveMobileGallery(deltaX < 0 ? 1 : -1);
   };
 
   const isOutOfStock = product?.inventory_mode === "tracked" && (product.stock_quantity ?? 0) <= 0;
@@ -112,7 +142,6 @@ export default function DetailPage() {
     { title: "Description", content: product.description },
     { title: "Materials", content: product.materials },
     { title: "Details", content: product.details },
-    { title: "Packaging", content: product.packaging },
   ].filter((s) => s.content);
 
   return (
@@ -135,11 +164,19 @@ export default function DetailPage() {
                   {(() => {
                     const activeImage = product.images.find((image) => image.id === selectedImageId) ?? product.images[0];
                     return (
-                      <div className="relative mx-auto aspect-[4/5] max-h-[880px] overflow-hidden bg-[#f2f2f2]">
+                      <div
+                        className="relative mx-auto aspect-[4/5] max-h-[880px] select-none overflow-hidden bg-[#f2f2f2]"
+                        onTouchStart={handleGalleryTouchStart}
+                        onTouchEnd={handleGalleryTouchEnd}
+                        onTouchCancel={() => { galleryTouchStart.current = null; }}
+                        style={{ touchAction: "pan-y" }}
+                        aria-label="Swipe to browse product images"
+                      >
                         <img
                           key={activeImage.id}
                           src={activeImage.image_url}
                           alt={`${product.name} ? main view`}
+                          draggable={false}
                           loading="eager"
                           fetchPriority="high"
                           decoding="async"
@@ -331,22 +368,24 @@ export default function DetailPage() {
               </div>
             )}
 
-            <div className="relative mt-9 border-t border-[#e3e3e3] py-8">
-              <h2 className="" style={{ fontFamily: "EditorsNote", fontSize: 24, fontWeight: 400 }}>
-                Need help before you buy?
-              </h2>
-              <p
-                className="mt-4 max-w-[330px] text-[14px] leading-[1.35] text-[#9a9a9a]"
-                style={{ fontFamily: "Open Sans", fontWeight: 600 }}
-              >
-                Questions about size, customisation, or delivery? WhatsApp us for instant help.
-              </p>
+            <div className="mt-9 flex items-start justify-between gap-4 border-t border-[#e3e3e3] py-8">
+              <div className="min-w-0 flex-1">
+                <h2 style={{ fontFamily: "EditorsNote", fontSize: 24, fontWeight: 400 }}>
+                  Need help before you buy?
+                </h2>
+                <p
+                  className="mt-4 max-w-[330px] text-[14px] leading-[1.35] text-[#9a9a9a]"
+                  style={{ fontFamily: "Open Sans", fontWeight: 600 }}
+                >
+                  Questions about size, customisation, or delivery? WhatsApp us for instant help.
+                </p>
+              </div>
               <a
-                href="https://wa.me/919999999999?text=Hi%20Grover%20Bespoke"
+                href="https://wa.me/919999974444?text=Hi%20Grover%20Bespoke"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Chat on WhatsApp"
-                className="absolute right-0 top-8 flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white hover:opacity-90 transition-opacity"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white transition-opacity hover:opacity-90"
               >
                 <svg width="20" height="20" viewBox="0 0 448 512" fill="white" xmlns="http://www.w3.org/2000/svg">
                   <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.4-13.2 37-26 4.6-12.8 4.6-23.8 3.2-26.1-1.3-2.3-3.5-3.7-9-6.5z"/>
@@ -431,13 +470,14 @@ export default function DetailPage() {
                 </div>
               )}
 
-              <p
-                className="mt-6 flex items-center gap-2 text-[12px] text-[#999]"
-                style={{ fontFamily: "Open Sans", fontWeight: 500 }}
-              >
-                <Truck className="h-4 w-4" />
-                *Free shipping and 30 days to return
-              </p>
+              <div className="mt-6 flex items-start gap-2 text-[12px] leading-[1.6] text-[#999]" style={{ fontFamily: "Open Sans", fontWeight: 500 }}>
+                <Truck className="mt-0.5 h-4 w-4 shrink-0" />
+                <div>
+                  <p>Free shipping.</p>
+                  <p className="mt-1">Custom-made orders cannot be returned or exchanged.</p>
+                  <p className="mt-1">After your order, our team will contact you to arrange measurements.</p>
+                </div>
+              </div>
 
               {/* Custom Fabric */}
               <div className="mt-10 border-t border-[#e3e3e3] pt-10">

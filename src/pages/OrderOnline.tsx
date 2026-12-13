@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Check, MessageCircle } from "lucide-react";
 import Navbar from "../components/navbar";
 import BookingSection from "../components/BookingSection";
 import Footer from "../components/footer";
+import PublicSocialLinks from "../components/PublicSocialLinks";
 import blazers from "../assets/blazers.png";
 import ethnicWear from "../assets/ethnic-wear.png";
 import formalWoman from "../assets/formal-woman.png";
@@ -44,25 +45,31 @@ const patterns = [
   "Self Striped", "Sharkskin", "Hopsack", "Hound's Tooth", "Chalk Strips",
 ];
 
-function FormInput({ label, placeholder, value, onChange, full = false }: {
+function FormInput({ label, placeholder, value, onChange, full = false, field, error, type = "text" }: {
   label: string;
   placeholder: string;
   value: string;
   onChange: (v: string) => void;
   full?: boolean;
+  field: string;
+  error?: string;
+  type?: string;
 }) {
   return (
-    <label className={full ? "md:col-span-2" : ""}>
+    <label data-form-field={field} className={full ? "md:col-span-2" : ""}>
       <span className="block min-h-[18px] text-[12px] text-[#111]" style={{ fontFamily: "Open Sans", fontWeight: 700 }}>
         {label}
       </span>
       <input
+        type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
+        aria-invalid={Boolean(error)}
         className="mt-3 h-[34px] w-full border-b border-[#cfcfcf] bg-transparent text-[11px] outline-none placeholder:text-[#9a9a9a] focus:border-black"
         style={{ fontFamily: "Open Sans", fontWeight: 500 }}
       />
+      {error && <span role="alert" className="mt-1 block text-[10px] text-red-600">{error}</span>}
     </label>
   );
 }
@@ -86,14 +93,24 @@ export default function OrderOnline() {
   const [contactNumber, setContactNumber] = useState("");
   const [address, setAddress] = useState("");
   const [message, setMessage] = useState("");
-  const [selectedTailoring, setSelectedTailoring] = useState<Set<string>>(new Set(["Women"]));
-  const [selectedInterests, setSelectedInterests] = useState<Set<string>>(new Set(["Blazers"]));
-  const [selectedColors, setSelectedColors] = useState<Set<string>>(new Set(["Others"]));
-  const [selectedPatterns, setSelectedPatterns] = useState<Set<string>>(new Set(["Pinstrips"]));
+  const [selectedTailoring, setSelectedTailoring] = useState<Set<string>>(new Set());
+  const [selectedInterests, setSelectedInterests] = useState<Set<string>>(new Set());
+  const [selectedColors, setSelectedColors] = useState<Set<string>>(new Set());
+  const [selectedPatterns, setSelectedPatterns] = useState<Set<string>>(new Set());
   const navigate = useNavigate();
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const errorRef = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const websiteRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!error) return;
+    errorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    errorRef.current?.focus({ preventScroll: true });
+  }, [error]);
 
   const toggleItem = (setter: React.Dispatch<React.SetStateAction<Set<string>>>, value: string) => {
     setter((prev) => {
@@ -104,8 +121,43 @@ export default function OrderOnline() {
     });
   };
 
+  const clearFieldError = (field: string) => {
+    setFieldErrors((current) => {
+      if (!current[field]) return current;
+      const next = { ...current };
+      delete next[field];
+      return next;
+    });
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const validation: Record<string, string> = {};
+    if (!firstName.trim()) validation.firstName = "Enter your first name.";
+    if (!email.trim()) validation.email = "Enter your email address.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) validation.email = "Enter a valid email address.";
+    if (!contactNumber.trim()) validation.contactNumber = "Enter a contact number.";
+    else {
+      const digits = contactNumber.replace(/\D/g, "");
+      if (digits.length < 10 || digits.length > 15 || /^(\d)\1+$/.test(digits)) validation.contactNumber = "Enter a valid phone number.";
+    }
+    if (address.trim().length < 5) validation.address = "Enter your full address with PIN code.";
+    if (selectedTailoring.size === 0) validation.tailoringFor = "Choose Men or Women.";
+    if (selectedInterests.size === 0) validation.interests = "Choose at least one item.";
+    if (selectedColors.size === 0) validation.colors = "Choose at least one color.";
+    if (selectedPatterns.size === 0) validation.patterns = "Choose at least one pattern.";
+    if (!message.trim()) validation.message = "Enter a message for our team.";
+    setFieldErrors(validation);
+    const firstInvalidField = Object.keys(validation)[0];
+    if (firstInvalidField) {
+      requestAnimationFrame(() => {
+        const field = formRef.current?.querySelector<HTMLElement>(`[data-form-field="${firstInvalidField}"]`);
+        field?.scrollIntoView({ behavior: "smooth", block: "center" });
+        field?.querySelector<HTMLElement>("input, textarea, button")?.focus({ preventScroll: true });
+      });
+      return;
+    }
+
     setSubmitting(true);
     setError("");
 
@@ -121,6 +173,7 @@ export default function OrderOnline() {
         colors: Array.from(selectedColors),
         patterns: Array.from(selectedPatterns),
         message,
+        website: websiteRef.current?.value || "",
       });
       navigate("/thank-you", { state: { reference: result.reference, type: "order" } });
     } catch (err: any) {
@@ -138,7 +191,7 @@ export default function OrderOnline() {
           <div className="order-page-header mx-auto max-w-[1180px] px-6 pb-24 pt-16 lg:px-12">
             <Breadcrumb items="Home / Enquire Now" />
             <h1 className="mobile-page-title mt-8 text-[36px] leading-none tracking-[-0.04em] md:text-[68px]" style={{ fontFamily: "EditorsNote", fontWeight: 300 }}>
-              Enquire Now
+              Place Your Order
             </h1>
           </div>
         </section>
@@ -176,7 +229,7 @@ export default function OrderOnline() {
             className="mobile-page-title mt-8 text-[36px] leading-none tracking-[-0.04em] md:text-[68px]"
             style={{ fontFamily: "EditorsNote", fontWeight: 300 }}
           >
-            Enquire Now
+            Place Your Order
           </motion.h1>
 
           <motion.p
@@ -200,31 +253,35 @@ export default function OrderOnline() {
             viewport={motionViewport}
             className="rounded-[18px] bg-white px-8 py-10 shadow-[0_18px_60px_rgba(0,0,0,0.04)] md:px-12 md:py-12"
           >
-            <h2 className="heading-h2">
-              Place your <span className="italic">order</span>
-            </h2>
+            <h2 className="heading-h2">Enquire Now</h2>
             <p className="mt-4 text-[12px] text-[#777]" style={{ fontFamily: "Open Sans", fontWeight: 500 }}>
               Once we receive your details, our team will get back to you on your order shortly.
             </p>
 
             {error && (
-              <div className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-600">{error}</div>
+              <div ref={errorRef} role="alert" tabIndex={-1} className="scroll-mt-24 mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-600 outline-none">{error}</div>
             )}
 
-            <form onSubmit={handleSubmit} className="mt-10">
+            <form ref={formRef} noValidate onSubmit={handleSubmit} className="mt-10">
+              <div className="sr-only" aria-hidden="true">
+                <label>
+                  Leave this field blank
+                  <input ref={websiteRef} type="text" name="website" tabIndex={-1} autoComplete="off" />
+                </label>
+              </div>
               <div className="grid grid-cols-1 gap-x-6 gap-y-8 md:grid-cols-2">
-                <FormInput label="First Name*" placeholder="First Name" value={firstName} onChange={setFirstName} />
-                <FormInput label="" placeholder="Last Name" value={lastName} onChange={setLastName} />
-                <FormInput label="Email Address*" placeholder="Ex. jhon.doe@example.com" value={email} onChange={setEmail} />
-                <FormInput label="Contact Number*" placeholder="Eg. 9808080885" value={contactNumber} onChange={setContactNumber} />
-                <FormInput label="Address*" placeholder="Eg. New Delhi" value={address} onChange={setAddress} full />
+                <FormInput field="firstName" error={fieldErrors.firstName} label="First Name*" placeholder="First Name" value={firstName} onChange={(value) => { setFirstName(value); clearFieldError("firstName"); }} />
+                <FormInput field="lastName" label="" placeholder="Last Name" value={lastName} onChange={setLastName} />
+                <FormInput field="email" error={fieldErrors.email} label="Email Address*" placeholder="Ex. jhon.doe@example.com" type="email" value={email} onChange={(value) => { setEmail(value); clearFieldError("email"); }} />
+                <FormInput field="contactNumber" error={fieldErrors.contactNumber} label="Contact Number*" placeholder="Eg. 9808080885" value={contactNumber} onChange={(value) => { setContactNumber(value); clearFieldError("contactNumber"); }} />
+                <FormInput field="address" error={fieldErrors.address} label="Address*" placeholder="Eg. New Delhi" value={address} onChange={(value) => { setAddress(value); clearFieldError("address"); }} full />
               </div>
 
               <p className="mt-2 text-[9px] text-[#9a9a9a]" style={{ fontFamily: "Open Sans", fontWeight: 500 }}>
                 Please enter your full address with pin code
               </p>
 
-              <div className="mt-10">
+              <div className="mt-10" data-form-field="tailoringFor">
                 <p className="text-[12px] text-[#111]" style={{ fontFamily: "Open Sans", fontWeight: 700 }}>
                   Bespoke Tailoring For*
                 </p>
@@ -235,7 +292,7 @@ export default function OrderOnline() {
                       <button
                         key={item.label}
                         type="button"
-                        onClick={() => toggleItem(setSelectedTailoring, item.label)}
+                        onClick={() => { toggleItem(setSelectedTailoring, item.label); clearFieldError("tailoringFor"); }}
                         className={`relative flex h-[112px] w-[110px] flex-col items-center justify-center rounded-[6px] border bg-white transition ${
                           active ? "border-black" : "border-[#d8d8d8]"
                         }`}
@@ -249,9 +306,10 @@ export default function OrderOnline() {
                     );
                   })}
                 </div>
+                {fieldErrors.tailoringFor && <p role="alert" className="mt-2 text-[10px] text-red-600">{fieldErrors.tailoringFor}</p>}
               </div>
 
-              <div className="mt-10">
+              <div className="mt-10" data-form-field="interests">
                 <div className="flex flex-wrap items-end justify-between gap-3">
                   <p className="text-[12px] text-[#111]" style={{ fontFamily: "Open Sans", fontWeight: 700 }}>
                     Interested In?*
@@ -267,7 +325,7 @@ export default function OrderOnline() {
                       <button
                         key={item.label}
                         type="button"
-                        onClick={() => toggleItem(setSelectedInterests, item.label)}
+                        onClick={() => { toggleItem(setSelectedInterests, item.label); clearFieldError("interests"); }}
                         className={`relative flex h-[102px] flex-col items-center justify-center rounded-[6px] border bg-white transition ${
                           active ? "border-black" : "border-[#d8d8d8]"
                         }`}
@@ -281,9 +339,10 @@ export default function OrderOnline() {
                     );
                   })}
                 </div>
+                {fieldErrors.interests && <p role="alert" className="mt-2 text-[10px] text-red-600">{fieldErrors.interests}</p>}
               </div>
 
-              <div className="mt-10">
+              <div className="mt-10" data-form-field="colors">
                 <p className="text-[12px] text-[#111]" style={{ fontFamily: "Open Sans", fontWeight: 700 }}>
                   Colors*
                 </p>
@@ -294,7 +353,7 @@ export default function OrderOnline() {
                       <button
                         key={color}
                         type="button"
-                        onClick={() => toggleItem(setSelectedColors, color)}
+                        onClick={() => { toggleItem(setSelectedColors, color); clearFieldError("colors"); }}
                         className={`flex h-[28px] items-center gap-2 rounded-[3px] border px-3 text-[10px] ${
                           active ? "border-black" : "border-[#d8d8d8]"
                         }`}
@@ -308,9 +367,10 @@ export default function OrderOnline() {
                     );
                   })}
                 </div>
+                {fieldErrors.colors && <p role="alert" className="mt-2 text-[10px] text-red-600">{fieldErrors.colors}</p>}
               </div>
 
-              <div className="mt-10">
+              <div className="mt-10" data-form-field="patterns">
                 <p className="text-[12px] text-[#111]" style={{ fontFamily: "Open Sans", fontWeight: 700 }}>
                   Patterns*
                 </p>
@@ -321,7 +381,7 @@ export default function OrderOnline() {
                       <button
                         key={pattern}
                         type="button"
-                        onClick={() => toggleItem(setSelectedPatterns, pattern)}
+                        onClick={() => { toggleItem(setSelectedPatterns, pattern); clearFieldError("patterns"); }}
                         className={`flex h-[28px] items-center gap-2 rounded-[3px] border px-3 text-[10px] ${
                           active ? "border-black" : "border-[#d8d8d8]"
                         }`}
@@ -335,23 +395,25 @@ export default function OrderOnline() {
                     );
                   })}
                 </div>
+                {fieldErrors.patterns && <p role="alert" className="mt-2 text-[10px] text-red-600">{fieldErrors.patterns}</p>}
                 <p className="mt-3 text-[9px] text-[#9a9a9a]" style={{ fontFamily: "Open Sans", fontWeight: 500 }}>
                   Select the kind of pattern(s) you'd want to look at.
                 </p>
               </div>
 
-              <label className="mt-10 block">
+              <label className="mt-10 block" data-form-field="message">
                 <span className="text-[12px] text-[#111]" style={{ fontFamily: "Open Sans", fontWeight: 700 }}>
                   Message*
                 </span>
                 <textarea
                   value={message}
-                  onChange={(e) => setMessage(e.target.value)}
+                  onChange={(e) => { setMessage(e.target.value); clearFieldError("message"); }}
                   placeholder="Eg. New Delhi"
                   className="mt-3 min-h-[78px] w-full resize-none border-b border-[#cfcfcf] bg-transparent text-[11px] outline-none placeholder:text-[#9a9a9a] focus:border-black"
                   style={{ fontFamily: "Open Sans", fontWeight: 500 }}
-                  required
+                  aria-invalid={Boolean(fieldErrors.message)}
                 />
+                {fieldErrors.message && <span role="alert" className="mt-1 block text-[10px] text-red-600">{fieldErrors.message}</span>}
               </label>
 
               <button
@@ -376,19 +438,11 @@ export default function OrderOnline() {
             <p className="mx-auto mt-3 max-w-[220px] text-[12px] leading-[1.5] text-[#9a9a9a]" style={{ fontFamily: "Open Sans", fontWeight: 500 }}>
               You can also make a booking with us directly through the telephone
             </p>
-            <div className="mt-5 flex items-center justify-center gap-2">
-              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#45d36a] text-white">
-                <MessageCircle className="h-2.5 w-2.5" />
-              </span>
-              <span className="contact-phone-text">+91 7777011110, +91 9810026788</span>
+            <div className="mt-5 space-y-1 text-[11px] text-[#777]">
+              <p><strong>Khan Market:</strong> <a className="underline underline-offset-2" href="tel:+917777011110">+91 7777011110</a>, <a className="underline underline-offset-2" href="tel:+919810026788">+91 9810026788</a></p>
+              <p><strong>Aerocity:</strong> <a className="underline underline-offset-2" href="tel:+919999974444">+91 9999974444</a></p>
             </div>
-            <div className="mt-7 flex justify-center gap-3">
-              {["f", "x", "in", "ig", "p"].map((item) => (
-                <button key={item} type="button" className="flex h-8 w-8 items-center justify-center rounded-full border border-[#d8d8d8] text-[10px] font-bold text-black transition hover:border-black" style={{ fontFamily: "Open Sans" }}>
-                  {item}
-                </button>
-              ))}
-            </div>
+            <PublicSocialLinks className="mt-7 flex justify-center gap-3" linkClassName="flex h-8 w-8 items-center justify-center rounded-full border border-[#d8d8d8] text-black transition hover:border-black hover:bg-black hover:text-white" />
           </motion.aside>
         </div>
       </section>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { fetchCollections, type Collection } from "../services/api";
+import { fetchCategories, fetchCollections, genderDbToSlug, type Category, type Collection } from "../services/api";
 
 interface CollectionMosaicProps {
   gender: "male" | "female";
@@ -22,6 +22,24 @@ const POSITIONS = [
   "col-start-2 row-start-4 lg:col-start-3 lg:row-start-2 h-[240px] sm:h-[300px] lg:h-[370px]",
 ];
 
+function normalizeCategoryName(name: string) {
+  return name
+    .toLowerCase()
+    .replace(/[’']/g, "")
+    .replace(/\b(womens|mens)\b/g, (match) => match.slice(0, -1))
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function findCollectionCategory(name: string, gender: string, categories: Category[]) {
+  const normalizedName = normalizeCategoryName(name);
+  const matches = categories.filter(
+    (category) => category.gender === gender && normalizeCategoryName(category.name) === normalizedName,
+  );
+
+  return matches.find((category) => category.parent_id !== null) ?? matches[0] ?? null;
+}
+
 const CollectionMosaic = ({
   gender,
   eyebrow = "Browse Collection",
@@ -33,33 +51,44 @@ const CollectionMosaic = ({
 }: CollectionMosaicProps) => {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [collections, setCollections] = useState<Collection[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let cancelled = false;
-    const load = () => {
-      fetchCollections({ gender })
-        .then((data) => {
-          if (!cancelled) setCollections(data.slice(0, POSITIONS.length));
-        })
-        .catch((error) => {
-          if (!cancelled) console.error("Failed to load collections:", error);
-        })
-        .finally(() => {
-          if (!cancelled) setLoading(false);
-        });
+    const load = async () => {
+      const [collectionResult, categoryResult] = await Promise.allSettled([
+        fetchCollections({ gender }),
+        fetchCategories({ gender }),
+      ]);
+
+      if (cancelled) return;
+
+      if (collectionResult.status === "fulfilled") {
+        setCollections(collectionResult.value.slice(0, POSITIONS.length));
+      } else {
+        console.error("Failed to load collections:", collectionResult.reason);
+      }
+
+      if (categoryResult.status === "fulfilled") {
+        setCategories(categoryResult.value);
+      } else {
+        console.error("Failed to load collection categories:", categoryResult.reason);
+      }
+
+      setLoading(false);
     };
 
     const section = sectionRef.current;
     if (!section || !("IntersectionObserver" in window)) {
-      load();
+      void load();
       return () => { cancelled = true; };
     }
 
     const observer = new IntersectionObserver(([entry]) => {
       if (entry?.isIntersecting) {
         observer.disconnect();
-        load();
+        void load();
       }
     }, { rootMargin: "500px 0px" });
     observer.observe(section);
@@ -96,12 +125,16 @@ const CollectionMosaic = ({
         <div className="mt-14 grid grid-cols-2 gap-2 sm:gap-4 lg:mt-20 lg:grid-cols-4 lg:grid-rows-2" aria-busy={loading}>
           {POSITIONS.map((position, index) => {
             const item = collections[index];
+            const category = item ? findCollectionCategory(item.name, gender, categories) : null;
+            const itemLinkTo = category
+              ? `/category/${genderDbToSlug(category.gender)}/${category.slug}`
+              : linkTo;
             return (
               <div key={item?.id ?? `collection-slot-${index}`} className={`${position} overflow-hidden`}>
                 {loading ? (
                   <div className="h-full w-full animate-pulse bg-[#eeece9]" aria-hidden="true" />
                 ) : item ? (
-                  <Link to={linkTo} className="group relative block h-full w-full bg-neutral-100">
+                  <Link to={itemLinkTo} className="group relative block h-full w-full bg-neutral-100">
                     {item.image_url && (
                       <img
                         src={item.image_url}

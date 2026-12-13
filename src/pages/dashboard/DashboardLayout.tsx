@@ -21,6 +21,7 @@ import {
   Crown,
   Layers,
   Image,
+  Images,
   Menu,
 } from "lucide-react";
 
@@ -30,6 +31,7 @@ const sidebarItems = [
   { icon: Calendar, label: "Appointments", path: "/dashboard/appointments" },
   { icon: Package, label: "Products", path: "/dashboard/products" },
   { icon: FolderTree, label: "Categories", path: "/dashboard/categories" },
+  { icon: Images, label: "Home Collections", path: "/dashboard/collections" },
   { icon: Quote, label: "Testimonials", path: "/dashboard/testimonials" },
   { icon: Users, label: "Users", path: "/dashboard/users" },
   { icon: Newspaper, label: "Blogs", path: "/dashboard/blogs" },

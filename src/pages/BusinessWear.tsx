@@ -11,8 +11,14 @@ import featureImage from "../assets/image 261.png";
 import { usePageMeta } from "../lib/usePageMeta";
 
 function ProductGrid({ products, prefix = "" }: { products: ProductListItem[]; prefix?: string }) {
+  const gridLayout = products.length === 1
+    ? "mx-auto w-full max-w-lg grid-cols-1"
+    : products.length === 2
+      ? "mx-auto w-full max-w-5xl grid-cols-1 sm:grid-cols-2"
+      : "mx-auto w-full max-w-[1400px] grid-cols-1 sm:grid-cols-2 lg:grid-cols-3";
+
   return (
-    <Stagger className="business-product-grid grid grid-cols-1 gap-x-4 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+    <Stagger className={`business-product-grid grid gap-x-4 gap-y-10 ${gridLayout}`}>
       {products.map((product) => (
         <motion.article
           key={`${prefix}${product.id}`}

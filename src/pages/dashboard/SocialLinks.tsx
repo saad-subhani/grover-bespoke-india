@@ -6,13 +6,13 @@ import { SocialBrandIcon } from "../../components/SocialIcons";
 import type { SocialLink } from "../../services/api";
 
 const platformMeta: Record<string, { label: string; placeholder: string }> = {
-  instagram: { label: "Instagram", placeholder: "https://instagram.com/groverbrand" },
+  instagram: { label: "Instagram", placeholder: "Paste Grover Bespoke’s official Instagram URL" },
   facebook: { label: "Facebook", placeholder: "https://facebook.com/groverbrand" },
   youtube: { label: "YouTube", placeholder: "https://youtube.com/@groverbrand" },
   twitter: { label: "X (Twitter)", placeholder: "https://x.com/groverbrand" },
   linkedin: { label: "LinkedIn", placeholder: "https://linkedin.com/company/groverbrand" },
   pinterest: { label: "Pinterest", placeholder: "https://pinterest.com/groverbrand" },
-  whatsapp: { label: "WhatsApp", placeholder: "https://wa.me/919876543210" },
+  whatsapp: { label: "WhatsApp (Aerocity)", placeholder: "https://wa.me/919999974444" },
 };
 
 export default function SocialLinks() {

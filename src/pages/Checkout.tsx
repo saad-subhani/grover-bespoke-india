@@ -1,12 +1,88 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
+import PhoneInput, { isValidPhoneNumber } from "react-phone-number-input";
+import flags from "react-phone-number-input/flags";
+import "react-phone-number-input/style.css";
 import { useCart } from "../context/CartContext";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import { PageHeader, Field, PageShell } from "../components/design-system";
-import { submitCheckout } from "../services/api";
+import {
+  createRazorpayCheckoutOrder,
+  verifyRazorpayCheckoutPayment,
+} from "../services/api";
 import { usePageMeta } from "../lib/usePageMeta";
+
+type RazorpayPaymentResponse = {
+  razorpay_order_id: string;
+  razorpay_payment_id: string;
+  razorpay_signature: string;
+};
+
+type RazorpayFailureResponse = {
+  error?: { description?: string };
+};
+
+type RazorpayOptions = {
+  key: string;
+  amount: number;
+  currency: string;
+  name: string;
+  description: string;
+  order_id: string;
+  prefill: { name: string; email: string; contact: string };
+  notes: { reference: string };
+  theme: { color: string };
+  modal: { ondismiss: () => void };
+  handler: (response: RazorpayPaymentResponse) => void;
+};
+
+type RazorpayCheckout = {
+  open: () => void;
+  on: (event: "payment.failed", handler: (response: RazorpayFailureResponse) => void) => void;
+};
+
+declare global {
+  interface Window {
+    Razorpay?: new (options: RazorpayOptions) => RazorpayCheckout;
+  }
+}
+
+let razorpayScriptPromise: Promise<void> | null = null;
+
+function RazorpayMark() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 text-[#3395ff]" fill="currentColor">
+      <path d="M22.436 0 10.526 7.773l-1.174 4.276 6.625-4.297L11.65 24h4.391l6.395-24ZM14.26 10.098 3.389 17.166 1.564 24h9.008l3.688-13.902Z" />
+    </svg>
+  );
+}
+
+function loadRazorpayCheckout() {
+  if (window.Razorpay) return Promise.resolve();
+  if (razorpayScriptPromise) return razorpayScriptPromise;
+
+  razorpayScriptPromise = new Promise<void>((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+    script.async = true;
+    script.onload = () => {
+      if (window.Razorpay) resolve();
+      else {
+        razorpayScriptPromise = null;
+        reject(new Error("Razorpay Checkout could not be loaded."));
+      }
+    };
+    script.onerror = () => {
+      razorpayScriptPromise = null;
+      reject(new Error("Could not load Razorpay Checkout. Please try again."));
+    };
+    document.body.appendChild(script);
+  });
+
+  return razorpayScriptPromise;
+}
 
 export default function Checkout() {
   usePageMeta("Checkout | Grover Bespoke", "Complete your bespoke order securely at Grover Bespoke.");
@@ -16,7 +92,7 @@ export default function Checkout() {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
-  const [contactNumber, setContactNumber] = useState("");
+  const [contactNumber, setContactNumber] = useState<string | undefined>();
   const [address, setAddress] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
@@ -30,6 +106,10 @@ export default function Checkout() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!contactNumber || !isValidPhoneNumber(contactNumber)) {
+      setError("Enter a valid phone number and select its country code.");
+      return;
+    }
     setLoading(true);
     setError("");
 
@@ -51,12 +131,54 @@ export default function Checkout() {
           sizeLabel: i.sizeLabel,
         })),
       };
-      const result = await submitCheckout(payload);
-      navigate("/thank-you", { state: { reference: result.reference, type: "order" } });
-      clearCart();
+      const order = await createRazorpayCheckoutOrder(payload);
+      await loadRazorpayCheckout();
+      const Razorpay = window.Razorpay;
+      if (!Razorpay) throw new Error("Razorpay Checkout could not be loaded.");
+      const checkout = new Razorpay({
+        key: order.keyId,
+        amount: order.amount,
+        currency: order.currency,
+        name: "Grover Bespoke",
+        description: `Order ${order.reference}`,
+        order_id: order.razorpayOrderId,
+        prefill: {
+          name: `${firstName} ${lastName}`.trim(),
+          email,
+          contact: contactNumber,
+        },
+        notes: { reference: order.reference },
+        theme: { color: "#1a1a1a" },
+        modal: { ondismiss: () => setLoading(false) },
+        handler: (response) => {
+          void (async () => {
+            try {
+              const verification = await verifyRazorpayCheckoutPayment(response);
+              clearCart();
+              navigate("/thank-you", {
+                state: {
+                  reference: verification.reference || order.reference,
+                  type: verification.paymentStatus === "paid" ? "payment" : "payment_pending",
+                },
+              });
+            } catch {
+              clearCart();
+              navigate("/thank-you", { state: { reference: order.reference, type: "payment_pending" } });
+            } finally {
+              setLoading(false);
+            }
+          })();
+        },
+      });
+
+      checkout.on("payment.failed", (response) => {
+        setError(response.error?.description || "Payment failed. Please try again.");
+        setLoading(false);
+      });
+      checkout.open();
+      setLoading(false);
     } catch (err: any) {
       setError(err.message || "Checkout failed. Please try again.");
-    } finally {
       setLoading(false);
     }
   };
@@ -73,7 +195,7 @@ export default function Checkout() {
         <PageHeader
           eyebrow="Home / Checkout"
           title="Checkout"
-          subtitle="Review your order and submit your enquiry"
+          subtitle="Complete your order securely with Razorpay"
         />
       </div>
       <main className="px-6 pb-24 pt-16 lg:px-12 lg:pt-20">
@@ -121,12 +243,22 @@ export default function Checkout() {
                   />
                 </Field>
                 <Field label="Contact Number *">
-                  <input
-                    className={inputClass}
-                    placeholder="Eg. 9808080885"
+                  <PhoneInput
+                    className={`${inputClass} checkout-phone-input`}
+                    defaultCountry="IN"
+                    international
+                    countryCallingCodeEditable={false}
+                    countryOptionsOrder={["IN", "US", "GB", "AE", "CA", "AU", "PK"]}
+                    flags={flags}
                     value={contactNumber}
-                    onChange={(e) => setContactNumber(e.target.value)}
-                    required
+                    onChange={setContactNumber}
+                    countrySelectProps={{ "aria-label": "Select country calling code" }}
+                    numberInputProps={{
+                      autoComplete: "tel",
+                      className: "PhoneInputInput min-w-0 bg-transparent px-3 py-0 text-sm outline-none",
+                      "aria-label": "Contact number",
+                      required: true,
+                    }}
                   />
                 </Field>
                 <Field label="Address *" className="md:col-span-2">
@@ -153,7 +285,17 @@ export default function Checkout() {
                 disabled={loading}
                 className="mt-8 h-[52px] w-full rounded-lg bg-[#1a1a1a] text-sm font-semibold text-white transition hover:bg-[#2a2a2a] disabled:opacity-50"
               >
-                {loading ? "Submitting..." : "Submit Order Enquiry"}
+                {loading ? (
+                  <span className="inline-flex items-center justify-center gap-2">
+                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/35 border-t-white" />
+                    Preparing secure payment...
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center justify-center gap-2">
+                    <RazorpayMark />
+                    Pay with Razorpay
+                  </span>
+                )}
               </button>
             </form>
           </div>

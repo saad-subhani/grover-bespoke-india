@@ -9,6 +9,13 @@ import { requireAuth } from "../middleware/auth.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const uploadsDir = path.join(__dirname, "..", "..", "uploads");
+const slugifyProductName = (name) => name
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "")
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, "-")
+  .replace(/(^-|-$)/g, "");
+const isValidProductSlug = (slug) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug);
 
 // Ensure uploads dir exists
 if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
@@ -217,20 +224,24 @@ router.post("/products", async (req, res) => {
   try {
     const { sku, name, slug, gender, category_id, price, currency, description, materials, details, packaging, status, inventory_mode, stock_quantity, size_chart, images, colors, sizes, sub_category_ids } = req.body;
 
-    if (!sku || !name || !slug || !gender || price === undefined) {
-      return res.status(400).json({ success: false, error: { message: "Missing required fields: sku, name, slug, gender, price" } });
+    if (!sku || !name || !gender || price === undefined) {
+      return res.status(400).json({ success: false, error: { message: "Missing required fields: sku, name, gender, price" } });
+    }
+    const productSlug = typeof slug === "string" && slug.trim() ? slug.trim() : slugifyProductName(name);
+    if (!isValidProductSlug(productSlug)) {
+      return res.status(400).json({ success: false, error: { message: "Slug must contain lowercase letters, numbers, and hyphens only" } });
     }
 
     // Check unique constraints
     const existingSku = await prisma.product.findUnique({ where: { sku } });
     if (existingSku) return res.status(409).json({ success: false, error: { message: "SKU already exists" } });
 
-    const existingSlug = await prisma.product.findUnique({ where: { slug } });
+    const existingSlug = await prisma.product.findUnique({ where: { slug: productSlug } });
     if (existingSlug) return res.status(409).json({ success: false, error: { message: "Slug already exists" } });
 
     const product = await prisma.product.create({
       data: {
-        sku, name, slug, gender,
+        sku, name, slug: productSlug, gender,
         categoryId: category_id || null,
         price: Number(price),
         currency: currency || "INR",
@@ -266,13 +277,23 @@ router.put("/products/:id", async (req, res) => {
 
     const { sku, name, slug, gender, category_id, price, currency, description, materials, details, packaging, status, inventory_mode, stock_quantity, size_chart, images, colors, sizes, sub_category_ids } = req.body;
 
+    const nextName = name?.trim() || existing.name;
+    const nextSlug = typeof slug === "string" && slug.trim()
+      ? slug.trim()
+      : name
+        ? slugifyProductName(nextName)
+        : existing.slug;
+    if (!isValidProductSlug(nextSlug)) {
+      return res.status(400).json({ success: false, error: { message: "Slug must contain lowercase letters, numbers, and hyphens only" } });
+    }
+
     // Check unique constraints if changed
     if (sku && sku !== existing.sku) {
       const dupSku = await prisma.product.findUnique({ where: { sku } });
       if (dupSku) return res.status(409).json({ success: false, error: { message: "SKU already exists" } });
     }
-    if (slug && slug !== existing.slug) {
-      const dupSlug = await prisma.product.findUnique({ where: { slug } });
+    if (nextSlug !== existing.slug) {
+      const dupSlug = await prisma.product.findUnique({ where: { slug: nextSlug } });
       if (dupSlug) return res.status(409).json({ success: false, error: { message: "Slug already exists" } });
     }
 
@@ -280,8 +301,8 @@ router.put("/products/:id", async (req, res) => {
       where: { id },
       data: {
         sku: sku || existing.sku,
-        name: name || existing.name,
-        slug: slug || existing.slug,
+        name: nextName,
+        slug: nextSlug,
         gender: gender || existing.gender,
         categoryId: category_id !== undefined ? (category_id || null) : existing.categoryId,
         price: price !== undefined ? Number(price) : existing.price,

@@ -40,8 +40,32 @@ function publicCache(ttlMs) {
 const formLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
   message: { success: false, error: { message: "Too many submissions, please try again later" } },
 });
+
+const appointmentLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { success: false, error: { message: "Too many appointment requests. Please try again later." } },
+});
+
+function isValidEmail(value) {
+  return typeof value === "string" && value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
+}
+
+function isValidPhone(value) {
+  if (typeof value !== "string") return false;
+  const digits = value.replace(/\D/g, "");
+  return digits.length >= 10 && digits.length <= 15 && !/^(\d)\1+$/.test(digits);
+}
+
+function isHoneypotFilled(value) {
+  return typeof value === "string" && value.trim().length > 0;
+}
 
 // ─── Categories ───────────────────────────────────────────────
 
@@ -406,11 +430,38 @@ router.get("/products", publicCache(60 * 1000), async (req, res) => {
   }
 });
 
+// Preserve the old tagline-based product URLs by resolving them to the new
+// name-based slugs. The product response then exposes its canonical slug so
+// the frontend can replace the old address in the browser.
+const legacyProductSlugAliases = new Map([
+  ["Everything it touches turns to gold.", "the-midas-bandhgala"],
+  ["A statement in simplicity.", "the-blanc-suit"],
+  ["Soft in colour. Sharp in character.", "the-opaline-jacket"],
+  ["Tagline: Tradition, with a modern edge.", "the-sage-line-jacket"],
+  ["A little vintage. A lot of character.", "the-evergreen-jacket"],
+  ["Classic tailoring. Contemporary authority.", "the-mayfair-suit"],
+  ["A statement of effortless sophistication.", "the-monaco-suit"],
+  ["Quiet luxury. Unmistakable presence.", "the-sterling-blazer"],
+  ["Rich in colour. Effortless in character.", "the-merlot-suit"],
+  ["Regal by tradition. Refined by design", "the-sage-royale-bandhgala"],
+  ["Rooted in heritage. Tailored for the future.", "the-modern-heir-bandhgala"],
+  ["A modern twist on timeless tradition", "the-blush-accord-jacket"],
+  ["Defined by detail. Distinguished by design.", "the-rose-contour-bandhgala"],
+  ["An unconventional take on timeless elegance.", "the-bordeaux-statement-suit"],
+  ["Timeless tailoring. Modern authority.", "the-espresso-suit"],
+  ["Tailored confidence, effortlessly worn.", "the-sienna-set"],
+]);
+
 // GET /products/:slug — full detail, only active
 router.get("/products/:slug", publicCache(60 * 1000), async (req, res) => {
   try {
+    const requestedSlug = req.params.slug;
+    const canonicalSlug = legacyProductSlugAliases.get(requestedSlug)
+      || legacyProductSlugAliases.get(requestedSlug.replace(/[.]+$/, ""))
+      || legacyProductSlugAliases.get(`${requestedSlug}.`)
+      || requestedSlug;
     const product = await prisma.product.findUnique({
-      where: { slug: req.params.slug, status: "active" },
+      where: { slug: canonicalSlug, status: "active" },
       include: {
         images: { orderBy: { sortOrder: "asc" } },
         colors: true,
@@ -458,15 +509,20 @@ router.get("/products/:slug", publicCache(60 * 1000), async (req, res) => {
 // ─── Enquiries ────────────────────────────────────────────────
 
 // POST /enquiries
-router.post("/enquiries", formLimiter, async (req, res) => {
+router.post("/enquiries", appointmentLimiter, formLimiter, async (req, res) => {
   try {
-    const { name, email, contactNumber, budget, appointmentMode, service, preferredDate, preferredTime, message, acceptedTerms } = req.body;
+    const { name, email, contactNumber, budget, appointmentMode, service, preferredDate, preferredTime, message, acceptedTerms, website } = req.body;
+
+    // Quietly accept and discard submissions caught by the hidden honeypot.
+    if (isHoneypotFilled(website)) {
+      return res.status(201).json({ success: true, data: { id: 0, reference: "APT-RECEIVED" } });
+    }
 
     // Server-side validation
     const errors = [];
     if (!name || typeof name !== "string" || name.trim().length < 2) errors.push("Name is required (min 2 chars)");
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push("Valid email is required");
-    if (!contactNumber || contactNumber.trim().length < 5) errors.push("Contact number is required");
+    if (!isValidEmail(email)) errors.push("Valid email is required");
+    if (!isValidPhone(contactNumber)) errors.push("Enter a valid phone number with 10 to 15 digits");
     if (!budget || budget.trim().length < 1) errors.push("Budget is required");
     if (!appointmentMode || !["walk-in", "online"].includes(appointmentMode)) errors.push("Appointment mode must be 'walk-in' or 'online'");
     if (!service || service.trim().length < 1) errors.push("Service is required");
@@ -504,12 +560,16 @@ router.post("/enquiries", formLimiter, async (req, res) => {
 // POST /orders — works for guests; attaches to the account when a user token is sent
 router.post("/orders", formLimiter, optionalUser, async (req, res) => {
   try {
-    const { firstName, lastName, email, contactNumber, address, tailoringFor, interestedIn, colors, patterns, message } = req.body;
+    const { firstName, lastName, email, contactNumber, address, tailoringFor, interestedIn, colors, patterns, message, website } = req.body;
+
+    if (isHoneypotFilled(website)) {
+      return res.status(201).json({ success: true, data: { id: 0, reference: "ORD-RECEIVED" } });
+    }
 
     const errors = [];
     if (!firstName || firstName.trim().length < 1) errors.push("First name is required");
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push("Valid email is required");
-    if (!contactNumber || contactNumber.trim().length < 5) errors.push("Contact number is required");
+    if (!isValidEmail(email)) errors.push("Valid email is required");
+    if (!isValidPhone(contactNumber)) errors.push("Enter a valid phone number with 10 to 15 digits");
     if (!address || address.trim().length < 5) errors.push("Address is required");
     if (!tailoringFor || !Array.isArray(tailoringFor) || tailoringFor.length === 0) errors.push("At least one tailoring option is required");
     if (!interestedIn || !Array.isArray(interestedIn) || interestedIn.length === 0) errors.push("At least one interest is required");
@@ -549,12 +609,16 @@ router.post("/orders", formLimiter, optionalUser, async (req, res) => {
 // POST /orders/checkout — guest checkout allowed; logged-in customers get order tracking
 router.post("/orders/checkout", formLimiter, optionalUser, async (req, res) => {
   try {
-    const { firstName, lastName, email, contactNumber, address, message, items } = req.body;
+    const { firstName, lastName, email, contactNumber, address, message, items, website } = req.body;
+
+    if (isHoneypotFilled(website)) {
+      return res.status(201).json({ success: true, data: { id: 0, reference: "ORD-RECEIVED" } });
+    }
 
     const errors = [];
     if (!firstName || firstName.trim().length < 1) errors.push("First name is required");
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push("Valid email is required");
-    if (!contactNumber || contactNumber.trim().length < 5) errors.push("Contact number is required");
+    if (!isValidEmail(email)) errors.push("Valid email is required");
+    if (!isValidPhone(contactNumber)) errors.push("Enter a valid phone number with 10 to 15 digits");
     if (!address || address.trim().length < 5) errors.push("Address is required");
     if (!Array.isArray(items) || items.length === 0) errors.push("At least one item is required");
 

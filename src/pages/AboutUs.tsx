@@ -302,11 +302,10 @@ export default function AboutUs() {
       */}
       <section
         ref={sectionRef}
-        className="relative w-full bg-white overflow-hidden"
-        style={{ height: "100vh" }}
+        className="relative h-auto w-full overflow-hidden bg-white pt-20 pb-12 md:h-screen md:py-0"
       >
         {/* ── Outer container: centres everything using standard flex column ── */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center">
+        <div className="relative flex flex-col items-center justify-center md:absolute md:inset-0">
 
           {/* HEADING and PARAGRAPH — normal document flow above the button */}
           <motion.div

@@ -16,10 +16,12 @@ type FooterProps = {
 const importantLinks = [
   { label: "Home", to: "/" },
   { label: "About us", to: "/about" },
-  { label: "Order Online", to: "/order-online" },
+  { label: "Enquire now", to: "/enquire-now" },
   { label: "Sample Swatches", to: "/swatches" },
   { label: "Blog", to: "/blog-listing" },
-  { label: "Enquire Now", to: "/enquire-now" },
+  { label: "Book an appointment", to: "/book-an-appointment" },
+  { label: "Terms and Conditions", to: "/terms" },
+  { label: "Privacy Policy", to: "/privacy-policy" },
 ];
 
 export default function Footer({ variant = "default" }: FooterProps) {
@@ -99,17 +101,37 @@ export default function Footer({ variant = "default" }: FooterProps) {
                   </a>
                 </div>
 
-                <div className="footer-contact-row flex items-start gap-3">
-                  <Building2 className="footer-contact-icon mt-0.5 h-5 w-5 text-ink shrink-0" strokeWidth={1.5} />
-                  <p className="max-w-[260px] leading-tight">
-                    <strong>Khan Market:</strong> 47A, Khan Market, New Delhi - 110003, India.<br /><br />
-                    <strong>Aerocity:</strong> Shop No.9, The Square, GMR Aerocity, Hospitality District, New Delhi 11003.
-                  </p>
-                </div>
+                <div className="space-y-2">
+                  <div className="space-y-0.5">
+                    <div className="footer-contact-row flex items-start gap-3">
+                      <Building2 className="footer-contact-icon mt-0.5 h-5 w-5 shrink-0" strokeWidth={1.5} />
+                      <p className="leading-tight">
+                        <strong>Khan Market:</strong> 47A, Khan Market, New Delhi - 110003, India.
+                      </p>
+                    </div>
+                    <div className="footer-contact-row footer-phone-row flex items-start gap-3">
+                      <Phone className="footer-contact-icon mt-0.5 h-5 w-5 shrink-0" strokeWidth={1.5} />
+                      <p className="leading-tight">
+                        <a href="tel:+917777011110" className="underline underline-offset-2">+91 7777011110</a>, {" "}
+                        <a href="tel:+919810026788" className="underline underline-offset-2">+91 9810026788</a>
+                      </p>
+                    </div>
+                  </div>
 
-                <div className="footer-contact-row footer-phone-row flex items-center gap-3">
-                  <Phone className="footer-contact-icon h-5 w-5 text-ink" strokeWidth={1.5} />
-                  <p>+91 7777011110, +91 9810026788</p>
+                  <div className="space-y-0.5">
+                    <div className="footer-contact-row flex items-start gap-3">
+                      <Building2 className="footer-contact-icon mt-0.5 h-5 w-5 shrink-0" strokeWidth={1.5} />
+                      <p className="leading-tight">
+                        <strong>Aerocity:</strong> Shop No.9, The Square, GMR Aerocity, Hospitality District, New Delhi 110037.
+                      </p>
+                    </div>
+                    <div className="footer-contact-row footer-phone-row flex items-start gap-3">
+                      <Phone className="footer-contact-icon mt-0.5 h-5 w-5 shrink-0" strokeWidth={1.5} />
+                      <p className="leading-tight">
+                        <a href="tel:+919999974444" className="underline underline-offset-2">+91 9999974444</a>
+                      </p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -152,7 +174,7 @@ export default function Footer({ variant = "default" }: FooterProps) {
           </div>
 
           <div className="footer-socials flex items-center gap-3">
-            {socialLinks.map((s) => (
+            {socialLinks.filter((s) => s.url?.trim()).map((s) => (
               <a
                 key={s.platform}
                 href={s.url}

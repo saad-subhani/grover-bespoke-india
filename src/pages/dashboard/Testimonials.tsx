@@ -100,8 +100,8 @@ export default function Testimonials() {
 
   const handleUpdate = async () => {
     if (!editItem) return;
-    if (!editName.trim() || !editLocation.trim() || !editReview.trim()) {
-      setError("Name, location and review are required.");
+    if (!editName.trim() || !editReview.trim()) {
+      setError("Name and review are required.");
       return;
     }
     setSaving(true); setError("");
@@ -214,7 +214,7 @@ export default function Testimonials() {
           <FormField label="Client Name *">
             <input value={editName} onChange={(e) => setEditName(e.target.value)} className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:border-gray-400" />
           </FormField>
-          <FormField label="Location *">
+          <FormField label="Location (optional)">
             <input value={editLocation} onChange={(e) => setEditLocation(e.target.value)} className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:border-gray-400" />
           </FormField>
           <FormField label="Review *">

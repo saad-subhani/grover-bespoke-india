@@ -28,6 +28,8 @@ interface Order {
   message: string;
   status: string;
   price: number | null;
+  paymentStatus?: string;
+  razorpayPaymentId?: string | null;
   source: string;
   items?: OrderItem[];
   createdAt: string;
@@ -225,6 +227,18 @@ export default function Orders() {
                   <span>{selectedOrder.contactNumber}</span>
                 </div>
               </div>
+
+              {selectedOrder.source === "cart_checkout" && (
+                <div className="bg-gray-50 rounded-xl p-4">
+                  <p className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-2">Payment</p>
+                  <p className="text-sm font-medium text-gray-800">
+                    {selectedOrder.paymentStatus?.replaceAll("_", " ") || "not recorded"}
+                  </p>
+                  {selectedOrder.razorpayPaymentId && (
+                    <p className="mt-1 text-xs text-gray-500">Payment ID: {selectedOrder.razorpayPaymentId}</p>
+                  )}
+                </div>
+              )}
 
               <div className="grid grid-cols-2 gap-6">
                 <div>

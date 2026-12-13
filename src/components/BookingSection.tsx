@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { Button, Container, SectionHeader } from "./design-system";
 import { fetchBookingSectionImages, type BookingSectionImages } from "../services/api";
 
@@ -96,7 +97,7 @@ export default function BookingSection() {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.8 }}
             >
-              <Button variant="lightOutline">
+              <Button as={Link} to="/enquire-now" variant="lightOutline">
                 Book Your Appointment
               </Button>
             </motion.div>

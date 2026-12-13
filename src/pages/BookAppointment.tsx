@@ -1,22 +1,20 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ChevronDown, ChevronLeft, ChevronRight, Mail, MapPin, Phone, Check } from "lucide-react";
 import Navbar from "../components/navbar";
 import BookingSection from "../components/BookingSection";
 import Footer from "../components/footer";
+import PublicSocialLinks from "../components/PublicSocialLinks";
 import { Card, PageHeader, PageShell, motionVariants, motionViewport } from "../components/design-system";
 import { submitEnquiry } from "../services/api";
 import { usePageMeta } from "../lib/usePageMeta";
 
 const days = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
-const dates = [
-  ["1", "2", "3", "4", "5", "6", "7"],
-  ["8", "9", "10", "11", "12", "13", "14"],
-  ["15", "16", "17", "18", "19", "20", "21"],
-  ["22", "23", "24", "25", "26", "27", "28"],
-  ["29", "30", "", "", "", "", ""],
-];
+
+function dateKey(year: number, month: number, day: number) {
+  return `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+}
 const slots = [
   "8:00 AM", "10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM",
   "12:00 PM", "12:30 PM", "1:00 PM", "02:00 PM", "03:00 PM",
@@ -27,13 +25,13 @@ const contactRows = [
   {
     Icon: MapPin,
     title: "Grover Bespoke",
-    text: "Khan Market: 47A, Khan Market, New Delhi - 110003, India.\n\nAerocity: Shop No.9, The Square, GMR\nAerocity, Hospitality District, New Delhi\n110037 next to Aerocity",
+    text: "Khan Market: 47A, Khan Market, New Delhi - 110003, India.\n\nAerocity: Shop No.9, The Square, GMR Aerocity, Hospitality District, New Delhi 110037 next to Modern Baazar.",
     type: "address",
   },
   {
     Icon: Phone,
     title: "Contact Number",
-    text: "+91 7777011110 ,+91 9810026788 (Khan Market)\n+91 9999974444",
+    text: "Khan Market: +91 7777011110, +91 9810026788\nAerocity: +91 9999974444",
     type: "phone",
   },
   {
@@ -45,9 +43,14 @@ const contactRows = [
 ];
 
 export default function BookAppointment() {
-  const [selectedDate, setSelectedDate] = useState<string>("10");
+  const [today] = useState(() => {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  });
+  const [currentMonth, setCurrentMonth] = useState(() => new Date(today.getFullYear(), today.getMonth(), 1));
+  const [selectedDate, setSelectedDate] = useState<string>(() => dateKey(today.getFullYear(), today.getMonth(), today.getDate()));
   usePageMeta(
-    "Book Appointment | Grover Bespoke",
+    "Book an appointment | Grover Bespoke",
     "A better fit starts with a simple step. Book a bespoke tailoring appointment at Grover Bespoke Khan Market or Aerocity, New Delhi."
   );
   const [selectedTime, setSelectedTime] = useState<string>("02:00 PM");
@@ -58,11 +61,32 @@ export default function BookAppointment() {
   const [appointmentMode, setAppointmentMode] = useState("online");
   const [service, setService] = useState("Suits - Men");
   const [message, setMessage] = useState("");
-  const [acceptedTerms, setAcceptedTerms] = useState(true);
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
   const navigate = useNavigate();
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
+  const errorRef = useRef<HTMLDivElement>(null);
+  const websiteRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!error) return;
+    errorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    errorRef.current?.focus({ preventScroll: true });
+  }, [error]);
+
+  const calendarYear = currentMonth.getFullYear();
+  const calendarMonth = currentMonth.getMonth();
+  const calendarStartOffset = new Date(calendarYear, calendarMonth, 1).getDay();
+  const calendarDaysInMonth = new Date(calendarYear, calendarMonth + 1, 0).getDate();
+  const calendarCellCount = Math.ceil((calendarStartOffset + calendarDaysInMonth) / 7) * 7;
+  const calendarCells = Array.from({ length: calendarCellCount }, (_, index) => {
+    const day = index - calendarStartOffset + 1;
+    return day < 1 || day > calendarDaysInMonth ? null : day;
+  });
+  const todayKey = dateKey(today.getFullYear(), today.getMonth(), today.getDate());
+  const canGoToPreviousMonth = calendarYear > today.getFullYear() || (calendarYear === today.getFullYear() && calendarMonth > today.getMonth());
+  const monthLabel = currentMonth.toLocaleDateString("en-US", { month: "long", year: "numeric" });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -81,6 +105,7 @@ export default function BookAppointment() {
         preferredTime: selectedTime,
         message,
         acceptedTerms,
+        website: websiteRef.current?.value || "",
       });
       navigate("/thank-you", { state: { reference: result.reference, type: "enquiry" } });
     } catch (err: any) {
@@ -140,20 +165,23 @@ export default function BookAppointment() {
             className="px-6 py-9 md:px-12 md:py-11"
           >
             <header>
-              <h2 className="heading-h2">
-                Enquire{" "}
-                <span className="inline-block italic">Now</span>
-              </h2>
+              <h2 className="heading-h2">Book an appointment</h2>
               <p className="body-copy-sm mt-4">
                 Choose your preferred date and time for visiting our Khan Market flagship store.
               </p>
             </header>
 
             {error && (
-              <div className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-600">{error}</div>
+              <div ref={errorRef} role="alert" tabIndex={-1} className="scroll-mt-24 mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-600 outline-none">{error}</div>
             )}
 
             <form onSubmit={handleSubmit} className="mt-9">
+              <div className="sr-only" aria-hidden="true">
+                <label>
+                  Leave this field blank
+                  <input ref={websiteRef} type="text" name="website" tabIndex={-1} autoComplete="off" />
+                </label>
+              </div>
               <label className="block">
                 <span className="form-label">Enter Your Name*</span>
                 <input className="appointment-input" placeholder="Full Name" value={name} onChange={(e) => setName(e.target.value)} required />
@@ -209,11 +237,22 @@ export default function BookAppointment() {
               <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-[310px_1fr]">
                 <div>
                   <div className="mb-5 flex items-center justify-between text-xs text-[#2b2b2b]">
-                    <button type="button" className="calendar-arrow" aria-label="Previous month">
+                    <button
+                      type="button"
+                      className={`calendar-arrow ${canGoToPreviousMonth ? "active" : "cursor-not-allowed opacity-40"}`}
+                      aria-label="Previous month"
+                      disabled={!canGoToPreviousMonth}
+                      onClick={() => setCurrentMonth(new Date(calendarYear, calendarMonth - 1, 1))}
+                    >
                       <ChevronLeft className="h-4 w-4" />
                     </button>
-                    <span className="font-medium">June 2025</span>
-                    <button type="button" className="calendar-arrow active" aria-label="Next month">
+                    <span className="font-medium" aria-live="polite">{monthLabel}</span>
+                    <button
+                      type="button"
+                      className="calendar-arrow active"
+                      aria-label="Next month"
+                      onClick={() => setCurrentMonth(new Date(calendarYear, calendarMonth + 1, 1))}
+                    >
                       <ChevronRight className="h-4 w-4" />
                     </button>
                   </div>
@@ -221,19 +260,29 @@ export default function BookAppointment() {
                     {days.map((day) => (
                       <span key={day} className="text-[9px] font-semibold text-ink-muted">{day}</span>
                     ))}
-                    {dates.flat().map((date, index) => (
-                      <button
-                        key={`${date}-${index}`}
-                        type="button"
-                        onClick={() => date && setSelectedDate(date)}
-                        className={`mx-auto flex h-8 w-8 items-center justify-center rounded-full text-[11px] transition ${
-                          date === selectedDate ? "bg-black text-white" : "text-[#505050] hover:bg-[#f0f0f0]"
-                        } ${date === "" ? "pointer-events-none opacity-0" : ""}`}
-                      >
-                        {date}
-                      </button>
-                    ))}
+                    {calendarCells.map((day, index) => {
+                      if (day === null) return <span key={`blank-${index}`} aria-hidden="true" />;
+                      const dayKey = dateKey(calendarYear, calendarMonth, day);
+                      const isPastDate = dayKey < todayKey;
+                      const isSelected = dayKey === selectedDate;
+                      return (
+                        <button
+                          key={dayKey}
+                          type="button"
+                          disabled={isPastDate}
+                          aria-label={`Choose ${new Date(calendarYear, calendarMonth, day).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}`}
+                          aria-pressed={isSelected}
+                          onClick={() => setSelectedDate(dayKey)}
+                          className={`mx-auto flex h-8 w-8 items-center justify-center rounded-full text-[11px] transition ${
+                            isSelected ? "bg-black text-white" : "text-[#505050] hover:bg-[#f0f0f0]"
+                          } ${isPastDate ? "cursor-not-allowed opacity-30" : ""}`}
+                        >
+                          {day}
+                        </button>
+                      );
+                    })}
                   </div>
+                  <p className="mt-3 text-center text-[10px] text-[#8e8e8e]">Selected: {selectedDate}</p>
                 </div>
                 <div className="grid content-start grid-cols-2 gap-3 pt-8 sm:grid-cols-4">
                   {slots.map((slot) => (
@@ -256,9 +305,11 @@ export default function BookAppointment() {
                 <textarea className="appointment-input min-h-[74px] resize-none pt-2" placeholder="Eg. Please mention anything specific about your appointment here." value={message} onChange={(e) => setMessage(e.target.value)} required />
               </label>
 
-              <label className="mt-4 flex items-center gap-2 text-xs font-semibold text-black">
-                <input type="checkbox" checked={acceptedTerms} onChange={(e) => setAcceptedTerms(e.target.checked)} className="h-3 w-3 accent-black" />
-                Accept terms and conditions*
+              <label className="mt-4 flex items-start gap-2 text-xs font-semibold text-black">
+                <input type="checkbox" required checked={acceptedTerms} onChange={(e) => setAcceptedTerms(e.target.checked)} className="mt-0.5 h-3 w-3 accent-black" />
+                <span>
+                  I agree to the <Link to="/terms" className="underline underline-offset-2">Terms and Conditions</Link> and <Link to="/privacy-policy" className="underline underline-offset-2">Privacy Policy</Link>.
+                </span>
               </label>
 
               <div className="mt-7">
@@ -288,18 +339,32 @@ export default function BookAppointment() {
                       <p className={`mt-1.5 max-w-[280px] whitespace-pre-line ${type === "address" ? "contact-detail-text" : type === "phone" ? "contact-phone-text" : "contact-detail-text"}`}>
                         {type === "address" ? text.split("\n\n").map((line, i) => (
                           <span key={i}>{i > 0 && <><br /><br /></>}<strong>{line.split(":")[0]}:</strong>{line.split(":").slice(1).join(":")}</span>
-                        )) : text}
+                        )) : type === "phone" ? text.split("\n").map((line) => {
+                          const separator = line.indexOf(":");
+                          const store = separator >= 0 ? line.slice(0, separator) : "";
+                          const phoneNumbers = (separator >= 0 ? line.slice(separator + 1) : line)
+                            .split(",")
+                            .map((number) => number.trim())
+                            .filter(Boolean);
+                          return (
+                            <span key={line} className="block">
+                              {store && <strong>{store}:</strong>}{" "}
+                              {phoneNumbers.map((number, index) => (
+                                <span key={number}>
+                                  {index > 0 && ", "}
+                                  <a className="whitespace-nowrap underline underline-offset-2" href={`tel:${number.replace(/[^+\d]/g, "")}`}>{number}</a>
+                                </span>
+                              ))}
+                            </span>
+                          );
+                        }) : text}
                       </p>
                     </div>
                   </div>
                 </div>
               ))}
             </div>
-            <div className="mt-5 flex gap-2.5">
-              {["f", "t", "in", "yt", "p"].map((item) => (
-                <button key={item} type="button" className="contact-social-compact">{item}</button>
-              ))}
-            </div>
+            <PublicSocialLinks className="mt-5 flex gap-2.5" linkClassName="contact-social-compact transition hover:border-black" />
           </Card>
         </div>
       </main>

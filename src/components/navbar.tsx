@@ -26,9 +26,9 @@ function Navbar({ variant = "dark" }: NavbarProps) {
     { label: "Women's", to: "/category/women" },
     { label: "About", to: "/about" },
     { label: "Blog", to: "/blog-listing" },
-    { label: "Order Online", to: "/order-online" },
+    { label: "Enquire now", to: "/enquire-now" },
     { label: "Sample Swatches", to: "/swatches" },
-    { label: "Enquire Now", to: "/enquire-now" },
+    { label: "Book an appointment", to: "/book-an-appointment" },
   ];
 
   return (

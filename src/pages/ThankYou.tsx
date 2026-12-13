@@ -10,7 +10,7 @@ export default function ThankYou() {
   const { state } = useLocation();
   const navigate = useNavigate();
   const ref = state?.reference as string | undefined;
-  const type = state?.type as "order" | "enquiry" | undefined;
+  const type = state?.type as "order" | "enquiry" | "payment" | "payment_pending" | undefined;
 
   if (!ref || !type) {
     return (
@@ -52,6 +52,8 @@ export default function ThankYou() {
   const messages: Record<string, string> = {
     order: "Your order has been submitted successfully. Our team will review it and get back to you shortly.",
     enquiry: "Your enquiry has been submitted successfully. Our team will get back to you shortly.",
+    payment: "Your payment is confirmed. Our team will review your order and keep you updated.",
+    payment_pending: "We received your payment response and are confirming its final status. Please keep this reference for support and do not submit another payment.",
   };
 
   return (

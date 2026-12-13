@@ -1,11 +1,12 @@
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { ReactLenis, useLenis } from "lenis/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CartProvider } from "./context/CartContext";
 import SideCart from "./components/SideCart";
+import Chatbot from "./components/Chatbot";
 import AssetPreloader from "./components/AssetPreloader";
 // Home is the landing route, so it is imported eagerly to avoid an extra
 // round-trip before first paint. Everything else is split into its own
@@ -24,6 +25,8 @@ const DetailPage = lazy(() => import("./pages/DetailPage"));
 const BlogListing = lazy(() => import("./pages/BlogListing"));
 const BlogDetail = lazy(() => import("./pages/BlogDetail"));
 const OrderOnline = lazy(() => import("./pages/OrderOnline"));
+const LegalPage = lazy(() => import("./pages/LegalPage"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 const Cart = lazy(() => import("./pages/Cart"));
 const Checkout = lazy(() => import("./pages/Checkout"));
 const ThankYou = lazy(() => import("./pages/ThankYou"));
@@ -34,6 +37,7 @@ const DashboardAppointments = lazy(() => import("./pages/dashboard/Appointments"
 const DashboardProducts = lazy(() => import("./pages/dashboard/Products"));
 const DashboardProductForm = lazy(() => import("./pages/dashboard/ProductForm"));
 const DashboardCategories = lazy(() => import("./pages/dashboard/Categories"));
+const DashboardHomeCollections = lazy(() => import("./pages/dashboard/HomeCollections"));
 const DashboardTestimonials = lazy(() => import("./pages/dashboard/Testimonials"));
 const DashboardUsers = lazy(() => import("./pages/dashboard/Users"));
 const DashboardBlogs = lazy(() => import("./pages/dashboard/Blogs"));
@@ -70,6 +74,24 @@ function ScrollToTop() {
   return null;
 }
 
+function MetaPixelPageTracker() {
+  const { pathname } = useLocation();
+  const previousPath = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (previousPath.current === null) {
+      previousPath.current = pathname;
+      return;
+    }
+    if (previousPath.current === pathname) return;
+    previousPath.current = pathname;
+    const pixel = (window as Window & { fbq?: (command: string, event: string) => void }).fbq;
+    pixel?.("track", "PageView");
+  }, [pathname]);
+
+  return null;
+}
+
 function GsapLenisSync() {
   const lenis = useLenis();
 
@@ -101,14 +123,17 @@ function AnimatedRoutes() {
         <Route path="/category/:gender" element={<PageTransition><Collection /></PageTransition>} />
         <Route path="/category/:gender/:categorySlug" element={<PageTransition><BusinessWear /></PageTransition>} />
         <Route path="/swatches" element={<PageTransition><Swatches /></PageTransition>} />
-        <Route path="/enquire-now" element={<PageTransition><BookAppointment /></PageTransition>} />
+        <Route path="/book-an-appointment" element={<PageTransition><BookAppointment /></PageTransition>} />
+        <Route path="/enquire-now" element={<PageTransition><OrderOnline /></PageTransition>} />
         <Route path="/detail-page/:slug" element={<PageTransition><DetailPage /></PageTransition>} />
         <Route path="/blog-listing" element={<PageTransition><BlogListing /></PageTransition>} />
         <Route path="/blog-detail/:slug" element={<PageTransition><BlogDetail /></PageTransition>} />
-        <Route path="/order-online" element={<PageTransition><OrderOnline /></PageTransition>} />
+        <Route path="/order-online" element={<Navigate to="/enquire-now" replace />} />
         <Route path="/cart" element={<PageTransition><Cart /></PageTransition>} />
         <Route path="/checkout" element={<PageTransition><Checkout /></PageTransition>} />
         <Route path="/thank-you" element={<PageTransition><ThankYou /></PageTransition>} />
+        <Route path="/terms" element={<PageTransition><LegalPage kind="terms" /></PageTransition>} />
+        <Route path="/privacy-policy" element={<PageTransition><LegalPage kind="privacy" /></PageTransition>} />
         <Route path="/dashboard/login" element={<DashboardLogin />} />
         <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
         <Route path="/dashboard/orders" element={<ProtectedRoute><DashboardOrders /></ProtectedRoute>} />
@@ -117,6 +142,7 @@ function AnimatedRoutes() {
         <Route path="/dashboard/products/new" element={<ProtectedRoute><DashboardProductForm /></ProtectedRoute>} />
         <Route path="/dashboard/products/:id/edit" element={<ProtectedRoute><DashboardProductForm /></ProtectedRoute>} />
         <Route path="/dashboard/categories" element={<ProtectedRoute><DashboardCategories /></ProtectedRoute>} />
+        <Route path="/dashboard/collections" element={<ProtectedRoute><DashboardHomeCollections /></ProtectedRoute>} />
         <Route path="/dashboard/testimonials" element={<ProtectedRoute><DashboardTestimonials /></ProtectedRoute>} />
         <Route path="/dashboard/users" element={<ProtectedRoute><DashboardUsers /></ProtectedRoute>} />
         <Route path="/dashboard/blogs" element={<ProtectedRoute><DashboardBlogs /></ProtectedRoute>} />
@@ -135,6 +161,7 @@ function AnimatedRoutes() {
         <Route path="/dashboard/founders/:id/edit" element={<ProtectedRoute><DashboardFounderForm /></ProtectedRoute>} />
         <Route path="/account/login" element={<PageTransition><AccountLogin /></PageTransition>} />
         <Route path="/account" element={<UserRoute><PageTransition><Account /></PageTransition></UserRoute>} />
+        <Route path="*" element={<PageTransition><NotFound /></PageTransition>} />
       </Routes>
       </Suspense>
     </AnimatePresence>
@@ -147,9 +174,11 @@ function App() {
       <CartProvider>
         <ReactLenis root>
           <ScrollToTop />
+          <MetaPixelPageTracker />
           <AssetPreloader />
           <GsapLenisSync />
           <SideCart />
+          <Chatbot />
           <AnimatedRoutes />
         </ReactLenis>
       </CartProvider>

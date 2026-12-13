@@ -1,5 +1,6 @@
 import { motion, useScroll, useTransform } from "framer-motion"
 import { useState, useEffect, useRef } from "react"
+import { useNavigate } from "react-router-dom"
 import { useParallax } from "../components/useParallax"
 import Preloader from "../components/Preloader"
 import Navbar from "../components/navbar"
@@ -24,6 +25,7 @@ import type { Testimonial } from "../services/api";
 
 
 export default function Home() {
+  const navigate = useNavigate()
   const [showPreloader, setShowPreloader] = useState(true)
   const [siteTestimonials, setSiteTestimonials] = useState<Testimonial[]>([])
   usePageMeta(
@@ -199,6 +201,7 @@ export default function Home() {
 
             {/* BUTTON 1 */}
             <motion.button
+              onClick={() => navigate("/enquire-now")}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className="button-base button-light"
@@ -208,6 +211,7 @@ export default function Home() {
 
             {/* BUTTON 2 */}
             <motion.button
+              onClick={() => navigate("/about")}
               whileHover={{
                 scale: 1.02,
                 backgroundColor: "rgba(255,255,255,0.08)",
@@ -355,6 +359,7 @@ export default function Home() {
 
               {/* BUTTON */}
               <motion.button
+                onClick={() => navigate("/about")}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
@@ -651,6 +656,7 @@ className="
 
             {/* BUTTON */}
             <motion.button
+              onClick={() => navigate("/order-online")}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -796,9 +802,10 @@ className="
 
       {/* Button */}
       <motion.button
+        onClick={() => navigate("/category/men")}
         whileHover={{ scale: 1.05, backgroundColor: "black", color: "white" }}
         whileTap={{ scale: 0.95 }}
-        className="button-base button-outline block"
+        className="button-base button-outline block md:mr-20"
       >
         Explore Collections
       </motion.button>
@@ -1134,12 +1141,14 @@ className="
 
           <div className="mt-[24px] text-left pl-[10px]">
             <h3 className="heading-h3 font-sans">{client.name}</h3>
-            <p
-              className="mt-[10px] text-[14px] text-[#8e8e8e]"
-              style={{ fontFamily: "Open Sans" }}
-            >
-              {client.location}
-            </p>
+            {client.location?.trim() && (
+              <p
+                className="mt-[10px] text-[14px] text-[#8e8e8e]"
+                style={{ fontFamily: "Open Sans" }}
+              >
+                {client.location}
+              </p>
+            )}
           </div>
 
         </div>

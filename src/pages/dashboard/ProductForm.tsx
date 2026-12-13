@@ -23,6 +23,14 @@ interface GalleryImage {
   sort_order: number;
 }
 
+const slugifyProductName = (value: string) =>
+  value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+
 export default function ProductForm() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -37,6 +45,7 @@ export default function ProductForm() {
   const [sku, setSku] = useState("");
   const [name, setName] = useState("");
   const [slug, setSlug] = useState("");
+  const [slugEdited, setSlugEdited] = useState(false);
   const [gender, setGender] = useState("male");
   const [categoryId, setCategoryId] = useState<number | "">("");
   const [price, setPrice] = useState("");
@@ -44,7 +53,6 @@ export default function ProductForm() {
   const [description, setDescription] = useState("");
   const [materials, setMaterials] = useState("");
   const [details, setDetails] = useState("");
-  const [packaging, setPackaging] = useState("");
   const [status, setStatus] = useState("active");
   const [inventoryMode, setInventoryMode] = useState("unlimited");
   const [stockQuantity, setStockQuantity] = useState("0");
@@ -88,7 +96,6 @@ export default function ProductForm() {
         setDescription(data.description || "");
         setMaterials(data.materials || "");
         setDetails(data.details || "");
-        setPackaging(data.packaging || "");
         setStatus(data.status || "active");
         setInventoryMode(data.inventory_mode || "unlimited");
         setStockQuantity(String(data.stock_quantity ?? "0"));
@@ -102,9 +109,7 @@ export default function ProductForm() {
   }, [id]);
 
   const autoSlug = (val: string) => {
-    if (!isEdit || !slug) {
-      setSlug(val.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""));
-    }
+    if (!slugEdited) setSlug(slugifyProductName(val));
   };
 
   const addColor = () => setColors([...colors, { name: "", code: "", image_url: "", is_default: false }]);
@@ -218,6 +223,10 @@ export default function ProductForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+      setError("The URL slug must use lowercase letters, numbers, and hyphens only.");
+      return;
+    }
     setSaving(true);
     setError("");
 
@@ -232,7 +241,6 @@ export default function ProductForm() {
       description: description || null,
       materials: materials || null,
       details: details || null,
-      packaging: packaging || null,
       status,
       inventory_mode: inventoryMode,
       stock_quantity: inventoryMode === "tracked" ? Number(stockQuantity) : null,
@@ -327,7 +335,7 @@ export default function ProductForm() {
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Slug</label>
-                <input value={slug} onChange={(e) => setSlug(e.target.value)} className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:border-gray-400" />
+                <input value={slug} onChange={(e) => { setSlug(e.target.value); setSlugEdited(true); }} className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:border-gray-400" />
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Gender</label>
@@ -372,10 +380,6 @@ export default function ProductForm() {
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Details</label>
                 <RichTextEditor value={details} onChange={setDetails} />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Packaging</label>
-                <RichTextEditor value={packaging} onChange={setPackaging} />
               </div>
             </div>
           </div>

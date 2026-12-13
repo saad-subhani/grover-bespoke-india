@@ -228,6 +228,7 @@ export interface Collection {
   image_url: string | null;
   sort_order: number;
   is_active?: boolean;
+  is_featured?: boolean;
   created_at?: string;
   updated_at?: string;
 }
@@ -329,6 +330,7 @@ export async function submitEnquiry(payload: {
   preferredTime?: string;
   message: string;
   acceptedTerms: boolean;
+  website?: string;
 }): Promise<{ id: number; reference: string }> {
   const res = await fetch(`${API_BASE}/enquiries`, {
     method: "POST",
@@ -354,6 +356,7 @@ export async function submitOrder(payload: {
   colors: string[];
   patterns: string[];
   message: string;
+  website?: string;
 }): Promise<{ id: number; reference: string }> {
   const res = await fetch(`${API_BASE}/orders`, {
     method: "POST",
@@ -396,6 +399,64 @@ export async function submitCheckout(payload: {
   }
   const json = await res.json();
   return json.data;
+}
+
+export interface CheckoutPaymentPayload {
+  firstName: string;
+  lastName?: string;
+  email: string;
+  contactNumber: string;
+  address: string;
+  message: string;
+  items: Array<{
+    productId: number;
+    name: string;
+    price: number;
+    currency: string;
+    quantity: number;
+    colorName: string | null;
+    sizeLabel: string | null;
+  }>;
+}
+
+export interface RazorpayCheckoutOrder {
+  orderId: number;
+  reference: string;
+  keyId: string;
+  razorpayOrderId: string;
+  amount: number;
+  currency: string;
+}
+
+export interface RazorpayCheckoutVerification {
+  reference: string;
+  paymentStatus: "paid" | "authorized" | "verification_pending" | "review_required" | "paid_stock_issue" | string;
+}
+
+export async function createRazorpayCheckoutOrder(payload: CheckoutPaymentPayload): Promise<RazorpayCheckoutOrder> {
+  const res = await fetch(`${API_BASE}/payments/checkout/order`, {
+    method: "POST",
+    headers: { ...getUserAuthHeaders(), "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const json = await res.json().catch(() => ({ error: { message: "Could not start the payment" } }));
+  if (!res.ok) throw new Error(json.error?.message || "Could not start the payment");
+  return json.data as RazorpayCheckoutOrder;
+}
+
+export async function verifyRazorpayCheckoutPayment(payload: {
+  razorpay_order_id: string;
+  razorpay_payment_id: string;
+  razorpay_signature: string;
+}): Promise<RazorpayCheckoutVerification> {
+  const res = await fetch(`${API_BASE}/payments/checkout/verify`, {
+    method: "POST",
+    headers: { ...getUserAuthHeaders(), "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const json = await res.json().catch(() => ({ error: { message: "Could not verify the payment" } }));
+  if (!res.ok) throw new Error(json.error?.message || "Could not verify the payment");
+  return json.data as RazorpayCheckoutVerification;
 }
 
 export async function fetchTestimonials(): Promise<Testimonial[]> {

@@ -7,10 +7,14 @@ import publicRoutes from "./routes/public.js";
 import adminRoutes from "./routes/admin.js";
 import authRoutes from "./routes/auth.js";
 import userRoutes from "./routes/users.js";
+import paymentRoutes from "./routes/payments.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 const PORT = process.env.PORT || 4000;
+// Nginx is the single trusted reverse proxy in front of Express. This lets
+// rate limiters key requests by the real client IP from X-Forwarded-For.
+app.set("trust proxy", 1);
 
 // Middleware
 const allowedOrigins = [
@@ -24,7 +28,14 @@ app.use(cors({ origin: (origin, callback) => {
   if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
   callback(new Error("Not allowed by CORS"));
 }, credentials: true }));
-app.use(express.json({ limit: "10mb" }));
+app.use(express.json({
+  limit: "10mb",
+  verify: (req, _res, buffer) => {
+    if (req.originalUrl.startsWith("/api/v1/webhooks/razorpay")) {
+      req.rawBody = Buffer.from(buffer);
+    }
+  },
+}));
 app.use(express.urlencoded({ extended: true }));
 
 // Serve uploaded images with long-lived cache headers
@@ -56,13 +67,14 @@ app.use("/api/v1", publicRoutes);
 app.use("/api/v1/admin", authRoutes);
 app.use("/api/v1/admin", adminRoutes);
 app.use("/api/v1/users", userRoutes);
+app.use("/api/v1", paymentRoutes);
 
 // Health check
 app.get("/api/health", (_req, res) => res.json({ status: "ok" }));
 
 // Global error handler
 app.use((err, _req, res, _next) => {
-  console.error("Unhandled error:", err);
+  console.error("Unhandled error:", err?.stack || err?.message || "Unknown error");
   res.status(500).json({ success: false, error: { message: "Internal server error" } });
 });
 

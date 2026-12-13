@@ -37,12 +37,12 @@ const BlogCard = ({ blog, index }: { blog: BlogListItem; index: number }) => {
       <p className="body-copy-sm mt-3">{blog.published_date ? new Date(blog.published_date).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "—"}</p>
       <h3 className="blog-title mt-2 max-w-[330px]">{blog.title}</h3>
       <p className="body-copy-sm mt-3 max-w-[330px]">{blog.excerpt}</p>
-      <button
-        type="button"
-        className="mt-5 text-xs font-semibold text-ink underline underline-offset-2 transition hover:text-ink-muted"
+      <Link
+        to={`/blog-detail/${blog.slug}`}
+        className="mt-5 inline-block text-xs font-semibold text-ink underline underline-offset-2 transition hover:text-ink-muted"
       >
         Read More
-      </button>
+      </Link>
     </motion.article>
   );
 };
@@ -56,21 +56,19 @@ export default function BlogDetail() {
 
   const heroContainerRef = useRef<HTMLDivElement>(null);
   const heroImgRef = useRef<HTMLDivElement>(null);
-  const middleContainerRef = useRef<HTMLDivElement>(null);
-  const middleImgRef = useRef<HTMLDivElement>(null);
+
+  usePageMeta(
+    post?.meta_title || (post ? `${post.title} | Grover Bespoke` : "Blog | Grover Bespoke"),
+    post?.meta_description || post?.excerpt
+  );
 
   useParallax(heroContainerRef, [{ ref: heroImgRef }]);
-  useParallax(middleContainerRef, [{ ref: middleImgRef }]);
 
   useEffect(() => {
     if (!slug) return;
     fetchBlogBySlug(slug)
       .then((data) => {
         setPost(data);
-        usePageMeta(
-          data.meta_title || `${data.title} | Grover Bespoke`,
-          data.meta_description || data.excerpt
-        );
         return fetchBlogs({ limit: 10 });
       })
       .then((res) => {
@@ -113,16 +111,6 @@ export default function BlogDetail() {
       </div>
     );
   }
-
-  const relatedProducts = [
-    { name: "Slim fit formal two piece suit", price: "₹11,588", image: "/assets/image 232.png" },
-    { name: "Slim fit formal two piece suit", price: "₹11,588", image: "/assets/image 264.png" },
-  ];
-
-  const secondProducts = [
-    { name: "Slim fit formal two piece suit", price: "₹11,588", image: "/assets/Group 480957125.png" },
-    { name: "Slim fit formal two piece suit", price: "₹11,588", image: "/assets/Mask group.png" },
-  ];
 
   return (
     <div className="min-h-screen bg-white text-[#111]">
@@ -184,64 +172,9 @@ export default function BlogDetail() {
             dangerouslySetInnerHTML={{ __html: post.content }}
           />
 
-          <div className="mt-14 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-2 sm:gap-x-4 sm:gap-y-10 sm:overflow-visible sm:pb-0 sm:snap-none">
-            {relatedProducts.map((product, idx) => (
-              <article key={idx} className="group w-[62%] shrink-0 snap-center sm:w-auto sm:shrink sm:snap-none">
-                <Link to="/detail-page" className="block">
-                  <div className="image-frame aspect-[0.82]">
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                </Link>
-                <div className="pt-3">
-                  <Link to="/detail-page">
-                    <h3 className="product-title heading-h3">{product.name}</h3>
-                  </Link>
-                  <p className="body-copy-sm mt-1">{product.price}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div ref={middleContainerRef} className="relative mt-12 overflow-hidden bg-[#f2f2f2] h-[500px] md:h-[800px] w-full">
-            <div ref={middleImgRef} className="absolute top-0 left-0 w-full h-[115%]">
-              <img
-                src="/assets/image 237.png"
-                alt="Navy semi formal suit"
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover"
-              />
-            </div>
-          </div>
-
-          <div className="mt-14 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-2 sm:gap-x-4 sm:gap-y-10 sm:overflow-visible sm:pb-0 sm:snap-none">
-            {secondProducts.map((product, idx) => (
-              <article key={idx} className="group w-[62%] shrink-0 snap-center sm:w-auto sm:shrink sm:snap-none">
-                <Link to="/detail-page" className="block">
-                  <div className="image-frame aspect-[0.82]">
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                </Link>
-                <div className="pt-3">
-                  <Link to="/detail-page">
-                    <h3 className="product-title heading-h3">{product.name}</h3>
-                  </Link>
-                  <p className="body-copy-sm mt-1">{product.price}</p>
-                </div>
-              </article>
-            ))}
+          <div className="mt-14 flex flex-col items-center gap-4 border-y border-line py-10 text-center sm:flex-row sm:justify-center">
+            <p className="body-copy-sm">Explore bespoke tailoring for men and women.</p>
+            <Link to="/category/men" className="text-xs font-semibold text-ink underline underline-offset-4 hover:text-ink-muted">Browse collections</Link>
           </div>
         </section>
       </article>
